@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Qual deck combina com você? · Yu-Gi-Oh!</title>
+  <meta name="description" content="Escolha seu estilo de jogo e descubra quais decks de Yu-Gi-Oh! combinam com você. Dados do meta de dezembro de 2026.">
+  <meta property="og:title" content="Qual deck de Yu-Gi-Oh! combina com você?">
+  <meta property="og:description" content="Toque no que você curte (Fusão, Xyz, negar, destruir…) e veja os decks liberados que combinam com seu perfil.">
+  <meta property="og:image" content="assets/tierlist-imagens.png">
+  <meta name="theme-color" content="#0a0e1a">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="glow" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <header class="hero">
+    <p class="eyebrow">Yu-Gi-Oh! · meta de dezembro de 2026</p>
+    <h1>Qual deck <em>combina</em> com você?</h1>
+    <p class="lead">Toque no que você curte. Não precisa responder tudo: o resultado muda na hora.</p>
+    <nav class="hero-links">
+      <a href="assets/tierlist-imagens.png" target="_blank" rel="noopener">Ver tier list</a>
+      <a href="assets/tierlist-nomes.png" target="_blank" rel="noopener">Tier list só com nomes</a>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <section class="picker" aria-label="Seu estilo de jogo">
+      <div id="groups"></div>
+      <div class="options">
+        <label class="switch">
+          <input type="checkbox" id="showBanned">
+          <span class="track" aria-hidden="true"></span>
+          Mostrar decks proibidos (tier S)
+        </label>
+        <button type="button" class="link-btn" id="clear">Limpar escolhas</button>
+      </div>
+    </section>
+
+    <section class="results" aria-labelledby="resultsTitle">
+      <div class="results-head">
+        <h2 id="resultsTitle">Mais fortes liberados</h2>
+        <p id="resultsInfo" aria-live="polite"></p>
+      </div>
+      <div id="grid" class="grid"></div>
+      <button type="button" id="more" class="more" hidden>Mostrar mais decks</button>
+    </section>
+  </main>
+
+  <a href="#grid" class="jump" id="jump" hidden></a>
+
+  <footer class="foot">
+    <p><strong>Tier S = proibido no presencial.</strong> A, B, C e D são rogues liberados, do mais forte ao mais fraco.</p>
+    <p>Mecânicas estimadas automaticamente a partir das cartas mais usadas nas listas de torneio de cada deck (<a href="https://www.yugiohmeta.com" target="_blank" rel="noopener">yugiohmeta.com</a> e <a href="https://www.masterduelmeta.com" target="_blank" rel="noopener">masterduelmeta.com</a>, 19/12/2026). Pode ter erro: confira a lista antes de montar.</p>
+    <p>Yu-Gi-Oh! e as imagens das cartas pertencem à Konami. Site de fã, sem fins lucrativos.</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
