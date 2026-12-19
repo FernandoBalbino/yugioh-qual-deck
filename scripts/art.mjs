@@ -10,6 +10,7 @@ vm.runInNewContext(readFileSync(`${repo}/data.js`, 'utf8') + readFileSync(`${rep
 const jobs = new Map();
 for (const d of ctx.window.DECKS) jobs.set(d.cover, !!d.pend);
 for (const [id] of Object.values(ctx.window.UI_CARDS)) if (!jobs.has(id)) jobs.set(id, false);
+for (const [id, pend] of Object.values(ctx.window.RACE_CARDS || {})) if (!jobs.has(id)) jobs.set(id, !!pend);
 mkdirSync(`${repo}/art`, { recursive: true });
 const todo = [...jobs].filter(([id]) => !existsSync(`${repo}/art/${id}.webp`));
 console.log(`${jobs.size} artes, ${todo.length} a gerar`);

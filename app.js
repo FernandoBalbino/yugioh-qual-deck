@@ -1,4 +1,4 @@
-// Qual Deck? — perguntas em 5 passos, revelação 3D, resultado e página do deck com lista de exemplo
+// Qual Deck? — perguntas em 6 passos, revelação 3D, resultado e página do deck com lista de exemplo
 const DECKS = window.DECKS || [];
 const UI = window.UI_CARDS || {};
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -14,8 +14,13 @@ let three = null;
 const load3d = () => (three ??= import('./stage3d.js').catch(() => null));
 const webgl = (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } })();
 
-const RACE_ORDER = ['Dragões', 'Guerreiros', 'Magos', 'Fadas e anjos', 'Demônios', 'Máquinas', 'Bestas', 'Zumbis', 'Criaturas do mar', 'Insetos e plantas', 'Dinossauros', 'Psíquicos', 'Elementais'];
-const TIER_RANK = { A: 0, B: 1, C: 2, D: 3, S: 4 };
+const RACE_CARDS = window.RACE_CARDS || {};
+// todos os tipos de monstro do jogo (nome em inglês nos dados, plural em português na tela)
+const RACE_PT = { Dragon: 'Dragões', Spellcaster: 'Magos', Warrior: 'Guerreiros', Fiend: 'Demônios', Fairy: 'Fadas', Machine: 'Máquinas', Zombie: 'Zumbis',
+  Beast: 'Bestas', 'Beast-Warrior': 'Bestas-Guerreiras', 'Winged Beast': 'Bestas Aladas', Aqua: 'Aqua', Fish: 'Peixes', 'Sea Serpent': 'Serpentes Marinhas',
+  Pyro: 'Piros', Thunder: 'Trovões', Rock: 'Rochas', Plant: 'Plantas', Insect: 'Insetos', Dinosaur: 'Dinossauros', Reptile: 'Répteis', Psychic: 'Psíquicos',
+  Wyrm: 'Wyrms', Cyberse: 'Cibersos', Illusion: 'Ilusões', 'Divine-Beast': 'Bestas Divinas', 'Creator God': 'Deus Criador' };
+const TIER_RANK = { A: 0, B: 1, C: 2, D: 3, E: 4, S: 5 };
 const ATTR = { LIGHT: 'LUZ', DARK: 'TREVAS', FIRE: 'FOGO', WATER: 'ÁGUA', EARTH: 'TERRA', WIND: 'VENTO', DIVINE: 'DIVINO' };
 
 // cada passo: chave, título, apoio, tipo de layout, opções [chave, rótulo, explicação]
@@ -28,6 +33,13 @@ const STEPS = [
     ['Ritual', 'Ritual', 'Uma magia de Ritual mais oferendas com níveis suficientes trazem o chefão direto da mão.'],
     ['Pendulum', 'Pêndulo', 'Monstros que também viram magias nas pontas do campo e deixam invocar vários de uma vez, todo turno.'],
     ['Main', 'Só Main Deck', 'Decks que quase não usam o Extra Deck: tudo sai da mão e do deck principal.'],
+    ['Tribute', 'Tributo', 'Monstros fortes de nível 5 ou mais, invocados oferecendo monstros do seu campo.'],
+    ['Flip', 'Virar (Flip)', 'Monstros que entram virados para baixo e ativam o efeito quando são revelados.'],
+    ['Gemini', 'Gêmeos', 'Monstros que precisam ser invocados uma segunda vez para ganhar o efeito.'],
+    ['Spirit', 'Espírito', 'Monstros que voltam para a sua mão no fim do turno e podem ser usados de novo.'],
+    ['Union', 'União', 'Monstros que se equipam em outros como peças de armadura e se juntam em máquinas maiores.'],
+    ['Toon', 'Toon', 'Monstros de desenho animado do Mundo Toon, que costumam atacar direto.'],
+    ['Normal', 'Monstros Normais', 'Monstros sem efeito (os de texto amarelo), como o Dragão Negro de Olhos Vermelhos.'],
   ] },
   { id: 'style', mode: 'all', kind: 'pills', title: 'Qual é o seu jeito de jogar?', sub: 'Pense no que mais te diverte num duelo.', opts: [
     ['combo', 'Combo', 'Invocar muita coisa num turno só e montar um campo forte.'],
@@ -37,6 +49,12 @@ const STEPS = [
     ['otk', 'Bater forte', 'Monstros com ATK alto e ataques que acabam o duelo rápido.'],
     ['burn', 'Dano direto', 'Tirar Pontos de Vida com efeitos, sem precisar atacar.'],
     ['cemiterio', 'Cemitério', 'Reaproveitar as cartas que já foram para o Cemitério.'],
+    ['segundo', 'Jogar segundo', 'Começar depois e quebrar o campo montado do oponente com cartas como Dark Ruler No More.'],
+    ['direto', 'Atacar direto', 'Monstros que passam pelos monstros do oponente e batem direto nos Pontos de Vida.'],
+    ['gigantes', 'Chefões gigantes', 'Monstros com 3000 de ATK ou mais.'],
+    ['tokens', 'Fichas', 'Criar monstros-ficha (Tokens) para defender, oferecer ou usar de matéria.'],
+    ['sorte', 'Sorte', 'Cartas de moeda e dado: dá para ganhar ou perder tudo no cara ou coroa.'],
+    ['banidos', 'Usar os banidos', 'Cartas que voltam ou ganham efeito depois de banidas.'],
   ] },
   { id: 'inter', mode: 'all', kind: 'pills', title: 'E contra as cartas do oponente?', sub: 'Como você prefere lidar com o que ele joga.', opts: [
     ['negar', 'Negar', 'Cancelar efeitos e invocações do oponente.'],
@@ -44,19 +62,36 @@ const STEPS = [
     ['banir', 'Banir', 'Tirar cartas do jogo de vez, sem volta pelo Cemitério.'],
     ['devolver', 'Devolver', 'Mandar as cartas de volta para a mão ou para o deck.'],
     ['roubar', 'Roubar', 'Pegar os monstros do oponente para você.'],
+    ['virar', 'Virar pra baixo', 'Virar os monstros do oponente para baixo, desligando os efeitos deles.'],
+    ['enfraquecer', 'Tirar ATK', 'Diminuir o ATK dos monstros do oponente.'],
+    ['posicao', 'Mudar posição', 'Colocar os monstros dele em defesa ou em ataque quando for bom para você.'],
+    ['mao', 'Atacar a mão', 'Fazer o oponente descartar ou mostrar as cartas da mão.'],
+    ['moinho', 'Moer o deck', 'Mandar as cartas do deck dele direto para o Cemitério.'],
+    ['gyhate', 'Travar o Cemitério', 'Impedir o oponente de usar o Cemitério dele.'],
+    ['bloquear', 'Parar ataques', 'Negar ataques ou encerrar a Fase de Batalha do oponente.'],
   ] },
-  { id: 'race', mode: 'any', kind: 'tiles', title: 'Que monstros você curte?', sub: 'Só o visual. Pode marcar vários.', opts: [] },
+  { id: 'cards', mode: 'all', kind: 'pills', title: 'Que cartas você curte?', sub: 'Detalhes que deixam o duelo do seu jeito.', opts: [
+    ['equip', 'Equipar', 'Magias e monstros que se equipam para deixar outro monstro mais forte.'],
+    ['campo', 'Magia de Campo', 'Uma carta que muda o campo inteiro e dá bônus durante o duelo.'],
+    ['continuas', 'Cartas contínuas', 'Magias e Armadilhas que ficam no campo e funcionam o duelo todo.'],
+    ['contra', 'Armadilhas de Resposta', 'Armadilhas rápidas que respondem na hora a qualquer coisa.'],
+    ['inafetado', 'Monstro inafetado', 'Monstros que ignoram os efeitos das outras cartas.'],
+    ['protecao', 'Difíceis de tirar', 'Monstros que não podem ser destruídos ou escolhidos como alvo.'],
+    ['vida', 'Ganhar PV', 'Recuperar Pontos de Vida e usar isso a seu favor.'],
+    ['pagar', 'Pagar PV', 'Gastar Pontos de Vida em troca de efeitos fortes.'],
+    ['contadores', 'Marcadores', 'Colocar marcadores nas cartas e gastá-los para usar efeitos.'],
+    ['descarte', 'Descartar', 'Descartar cartas da mão para ativar efeitos.'],
+  ] },
+  { id: 'race', mode: 'any', kind: 'tiles', title: 'Que monstros você curte?', sub: 'Só o visual. Pode marcar vários; o número é quantos decks usam aquele tipo.', opts: [] },
   { id: 'dif', mode: 'one', kind: 'rows', title: 'Quanto você quer estudar o deck?', sub: 'Escolha um.', opts: [
     ['1', 'Fácil', 'Dá para jogar bem sem decorar combo.'],
     ['2', 'Médio', 'Algumas linhas para aprender, nada de outro mundo.'],
     ['3', 'Difícil', 'Combos longos e muita decisão a cada turno.'],
   ] },
 ];
-// visual: a arte do deck liberado mais forte de cada tipo de monstro
-STEPS[3].opts = RACE_ORDER.map(r => {
-  const d = DECKS.filter(x => x.r[0] === r).sort((a, b) => (a.t === 'S') - (b.t === 'S') || TIER_RANK[a.t] - TIER_RANK[b.t] || b.lists - a.lists)[0];
-  return d && [r, r, '', d];
-}).filter(Boolean);
+const NSTEPS = STEPS.length;
+// tipos de monstro: imagem e contagem vêm de cards.js (gerado junto com os dados)
+STEPS.find(s => s.id === 'race').opts = Object.keys(RACE_PT).filter(r => RACE_CARDS[r]).map(r => [r, RACE_PT[r], '', RACE_CARDS[r]]);
 const LABEL = Object.fromEntries(STEPS.flatMap(s => s.opts.map(o => [o[0], o[1]])));
 const DIF = ['', 'Fácil', 'Médio', 'Difícil'];
 
@@ -67,7 +102,7 @@ let showBanned = false, limit = 12, lastRank = [], explain = {};
 function stepScore(d, s) {
   const chosen = sel[s.id];
   if (!chosen.size) return null;
-  const v = [...chosen].map(k => s.id === 'race' ? (d.r[0] === k ? 1 : d.r.includes(k) ? 0.75 : 0)
+  const v = [...chosen].map(k => s.id === 'race' ? [1, 0.75, 0.5][d.r.indexOf(k)] || 0
     : s.id === 'dif' ? [1, 0.4, 0][Math.abs(d.dif - Number(k))] : (d.lv[k] || 0) / 2);
   return s.mode === 'all' ? v.reduce((a, b) => a + b, 0) / v.length : Math.max(...v);
 }
@@ -81,10 +116,11 @@ function rank() {
 }
 
 /* ---------- pedaços de interface ---------- */
-const tierBadge = d => `<span class="tier t${d.t}">${d.t === 'S' ? 'S · proibido' : 'Tier ' + d.t}</span>`;
+const tierName = t => t === 'S' ? 'S · proibido' : t === 'E' ? 'Casual' : 'Tier ' + t;
+const tierBadge = d => `<span class="tier t${d.t}">${tierName(d.t)}</span>`;
 const stars = n => `<span class="stars" aria-label="${DIF[n]}">${'★'.repeat(n)}<i>${'★'.repeat(3 - n)}</i></span>`;
-const MECH = ['Fusion', 'Synchro', 'Xyz', 'Link', 'Ritual', 'Pendulum', 'Main'];
-const STYLE = ['combo', 'controle', 'traps', 'stun', 'otk', 'burn', 'cemiterio', 'negar', 'destruir', 'banir', 'devolver', 'roubar'];
+const MECH = STEPS[0].opts.map(o => o[0]);
+const STYLE = STEPS.filter(s => s.kind === 'pills').flatMap(s => s.opts.map(o => o[0]));
 function tags(d, max = 99) {
   const picked = new Set(Object.values(sel).flatMap(s => [...s]));
   const keys = [...MECH, ...STYLE].filter(k => d.lv[k]).sort((a, b) => picked.has(b) - picked.has(a) || d.lv[b] - d.lv[a]);
@@ -92,9 +128,9 @@ function tags(d, max = 99) {
 }
 const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' e ' + a.at(-1);
 function describe(d) {
-  const mech = MECH.slice(0, 6).filter(m => d.lv[m]).sort((a, b) => d.lv[b] - d.lv[a]).map(m => LABEL[m]);
+  const mech = MECH.filter(m => m !== 'Main' && d.lv[m]).sort((a, b) => d.lv[b] - d.lv[a]).slice(0, 4).map(m => LABEL[m]);
   const out = [d.lv.Main ? 'Joga quase só com o Main Deck.' : mech.length ? `Invoca principalmente por ${list(mech)}.` : 'Usa um Extra Deck genérico.'];
-  if (d.r.length) out.push(`Os monstros são ${list(d.r.map(r => r.toLowerCase()))}${d.a ? ` de ${ATTR[d.a] || d.a}` : ''}.`);
+  if (d.r.length) out.push(`Os monstros são ${list(d.r.map(r => (RACE_PT[r] || r).toLowerCase()))}${d.a ? ` de ${ATTR[d.a] || d.a}` : ''}.`);
   const strong = STYLE.filter(k => d.lv[k] === 2).map(k => LABEL[k].toLowerCase());
   if (strong.length) out.push(`É forte em ${list(strong.slice(0, 4))}.`);
   return out.join(' ');
@@ -110,6 +146,8 @@ function renderIntro() {
   const byStrength = (a, b) => b.lists - a.lists;
   $('#railTop').innerHTML = DECKS.filter(d => d.t === 'A').sort(byStrength).map(railCard).join('');
   $('#railBan').innerHTML = DECKS.filter(d => d.t === 'S' && d.b !== 'VAR').map(railCard).join('');
+  $('#railCasual').innerHTML = DECKS.filter(d => d.t === 'E' && !d.old).sort(byStrength).slice(0, 24).map(railCard).join('');
+  $('#casualCount').textContent = `${DECKS.filter(d => d.t === 'E').length} decks`;
   if (UI.hero) $('#ctaArt').style.backgroundImage = `url("${artUrl(UI.hero[0])}")`;
   const heroIds = ['Ritual', 'Fusion', 'Synchro', 'Main', 'Xyz', 'Link', 'Pendulum'].map(k => UI[k]?.[0]).filter(Boolean);
   fallbackFan($('#heroStage .fallback-fan'), heroIds.slice(1, 6));
@@ -128,14 +166,14 @@ async function startHero(ids) {
 function stopHero() { heroStage?.dispose(); heroStage = null; $('#heroStage').classList.remove('live'); }
 
 /* ---------- perguntas ---------- */
-function optionHTML(s, [k, label, hint, deck]) {
+function optionHTML(s, [k, label, hint, race]) {
   const on = sel[s.id].has(k);
   const attrs = `type="button" class="opt" data-s="${s.id}" data-k="${esc(k)}" aria-pressed="${on}"`;
   if (s.kind === 'cards') {
     return `<button ${attrs}><span class="opt-card"><img src="${cardUrl(UI[k][0])}" alt="${esc(UI[k][1])}" loading="lazy" decoding="async"><i class="foil" aria-hidden="true"></i></span><span class="opt-label">${esc(label)}</span></button>`;
   }
   if (s.kind === 'tiles') {
-    return `<button ${attrs}><span class="opt-tile">${art(deck)}<i class="foil" aria-hidden="true"></i></span><span class="opt-label">${esc(label)}</span></button>`;
+    return `<button ${attrs} aria-label="${esc(label)}, ${race[2]} decks"><span class="opt-tile"><img src="${artUrl(race[0])}" alt="" loading="lazy" decoding="async"><i class="count" aria-hidden="true">${race[2]}</i><i class="foil" aria-hidden="true"></i></span><span class="opt-label">${esc(label)}</span></button>`;
   }
   if (s.kind === 'rows') {
     const c = UI['dif' + k];
@@ -158,7 +196,7 @@ function paintExplain(id) {
   if (!el) return;
   const s = STEPS.find(x => x.id === id), o = s.opts.find(x => x[0] === explain[id]);
   el.innerHTML = o ? `<b>${esc(o[1])}</b>${esc(o[2])}<span>Na imagem: ${esc(UI[o[0]][1])}</span>` : `Toque numa opção para ver o que ela significa.`;
-  el.classList.toggle('empty', !o);
+  el.classList.toggle('idle', !o);
 }
 let current = 1;
 function showStep(n) {
@@ -171,18 +209,18 @@ function showStep(n) {
     el.inert = k !== n;
   });
   const p = $('#progress');
-  p.style.setProperty('--p', n / 5);
+  p.style.setProperty('--p', n / NSTEPS);
   p.setAttribute('aria-valuenow', n);
-  p.querySelector('span').textContent = `${n} de 5`;
+  p.querySelector('span').textContent = `${n} de ${NSTEPS}`;
   $('#qBack').href = n === 1 ? '#/' : `#/passo/${n - 1}`;
   updateNext();
   scrollTo(0, 0);
 }
 function updateNext() {
   const btn = $('#qNext'), has = sel[STEPS[current - 1].id].size > 0;
-  btn.href = current === 5 ? '#/revelar' : `#/passo/${current + 1}`;
-  btn.textContent = current === 5 ? 'Revelar meus decks' : has ? 'Continuar' : 'Pular';
-  btn.classList.toggle('ghost', !has && current < 5);
+  btn.href = current === NSTEPS ? '#/revelar' : `#/passo/${current + 1}`;
+  btn.textContent = current === NSTEPS ? 'Revelar meus decks' : has ? 'Continuar' : 'Pular';
+  btn.classList.toggle('ghost', !has && current < NSTEPS);
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('.opt');
@@ -198,8 +236,10 @@ document.addEventListener('click', e => {
 /* ---------- revelação ---------- */
 let revealStage = null;
 async function runReveal() {
-  const top = rank().slice(0, 3);
+  closeReveal();
+  const top = lastRank.slice(0, 3); // o mesmo ranking da tela de resultado (mesma % nos dois lugares)
   const m = !REDUCED && webgl && top.length ? await load3d() : null;
+  if (location.hash !== '#/revelar') return; // a pessoa saiu enquanto carregava
   if (!m) { location.replace('#/resultado'); return; }
   const box = $('#reveal');
   box.hidden = false; box.classList.remove('done');
@@ -207,6 +247,7 @@ async function runReveal() {
   $('#revealSkip').focus();
   $('#revealTitle').textContent = 'Comprando suas cartas…';
   await document.fonts?.ready;
+  if (location.hash !== '#/revelar' || revealStage) return;
   revealStage = m.reveal(box.querySelector('canvas'), top, {
     onDone: () => { box.classList.add('done'); $('#revealTitle').textContent = 'Seus 3 decks mais parecidos com você'; $('#revealGo').focus({ preventScroll: true }); },
     onPick: i => { closeReveal(); history.replaceState(null, '', '#/resultado'); location.hash = `#/deck/${slug(top[i].d.n)}`; },
@@ -265,7 +306,7 @@ async function renderDetail(s) {
     <p class="d-desc">${esc(describe(d))}</p>
     <dl class="facts">
       <div><dt>Dificuldade</dt><dd>${stars(d.dif)} ${DIF[d.dif]}</dd></div>
-      <div><dt>Monstros</dt><dd>${esc(d.r.join(' e ') || '—')}</dd></div>
+      <div><dt>Monstros</dt><dd>${esc(d.r.map(r => RACE_PT[r] || r).join(', ') || '—')}</dd></div>
       <div><dt>Atributo</dt><dd>${esc(ATTR[d.a] || '—')}</dd></div>
     </dl>
     ${d.k.length ? `<h2>Cartas-chave</h2><p class="keys">${d.k.map(esc).join(' · ')}</p>` : ''}
@@ -275,7 +316,16 @@ async function renderDetail(s) {
   const keyIds = keyCards(d, list);
   fallbackFan($('#fanStage .fallback-fan'), keyIds);
   if (webgl) load3d().then(m => { if (m && !$('#detail').hidden && $('#dName')?.textContent === d.n) { fanStage?.dispose(); fanStage = m.fan($('#fanStage canvas'), keyIds); fanStage.ready.then(ok => ok && $('#fanStage').classList.add('live')); } });
-  $('#dList').innerHTML = list ? listHTML(list) : '<p class="loading">Não achamos uma lista de exemplo deste deck.</p>';
+  $('#dList').innerHTML = list ? whyHTML(d, list) + listHTML(list) : '<p class="loading">Não achamos uma lista de exemplo deste deck.</p>';
+}
+// cada tag com as cartas da lista de exemplo que a justificam
+function whyHTML(d, l) {
+  const picked = new Set(Object.values(sel).flatMap(x => [...x]));
+  const keys = [...MECH, ...STYLE].filter(k => d.lv[k] && l.why?.[k]).sort((a, b) => picked.has(b) - picked.has(a) || d.lv[b] - d.lv[a]);
+  if (!keys.length) return '';
+  return `<h2>Por que essas tags</h2>
+    <p class="src">Calculadas com ${l.analysed > 1 ? `as ${l.analysed} listas de torneio mais recentes` : 'a lista de torneio mais recente'} do deck. As cartas citadas estão na lista de exemplo abaixo.</p>
+    <ul class="why">${keys.map(k => `<li class="${picked.has(k) ? 'hit' : ''}"><b>${esc(LABEL[k])}</b><span>${k === 'Main' ? 'Extra Deck só com cartas genéricas ou quase vazio' : l.why[k].map(esc).join(' · ')}</span></li>`).join('')}</ul>`;
 }
 function keyCards(d, list) {
   if (!list) return [d.cover];
@@ -286,7 +336,9 @@ function keyCards(d, list) {
 }
 function listHTML(l) {
   const count = a => a.reduce((n, c) => n + c[2], 0);
-  const grid = a => `<div class="cards">${a.map(([id, name, n]) => `<button type="button" class="c" data-id="${id}" aria-label="${esc(name)}, ${n} cópia${n > 1 ? 's' : ''}"><img src="${cardUrl(id, 200)}" alt="" loading="lazy" decoding="async">${n > 1 ? `<i>×${n}</i>` : ''}</button>`).join('')}</div>`;
+  const picked = Object.values(sel).flatMap(x => [...x]);
+  const hit = new Set(picked.flatMap(k => l.why?.[k] || [])); // cartas que justificam o que a pessoa escolheu
+  const grid = a => `<div class="cards">${a.map(([id, name, n]) => `<button type="button" class="c${hit.has(name) ? ' hit' : ''}" data-id="${id}" aria-label="${esc(name)}, ${n} cópia${n > 1 ? 's' : ''}"><img src="${cardUrl(id, 200)}" alt="" loading="lazy" decoding="async">${n > 1 ? `<i>×${n}</i>` : ''}</button>`).join('')}</div>`;
   // a API guarda empates como média (3.5 = 3º-4º) e cortes como o tamanho do corte (8, 16, 32)
   const place = l.place === 1 ? 'Campeão' : l.place === 2 ? '2º lugar' : l.place ? `Top ${Math.ceil(l.place)}` : 'Top';
   const date = l.date ? new Intl.DateTimeFormat('pt-BR', { timeZone: 'UTC' }).format(new Date(l.date)) : '';
@@ -316,8 +368,8 @@ $('#share').addEventListener('click', async () => {
 /* ---------- tier list ---------- */
 function renderTiers() {
   if ($('#tierRows').childElementCount) return;
-  $('#tierRows').innerHTML = ['S', 'A', 'B', 'C', 'D'].map(t => `
-    <section class="tier-row"><h2 class="tier-tag t${t}">${t}<small>${t === 'S' ? 'proibido' : 'liberado'}</small></h2>
+  $('#tierRows').innerHTML = ['S', 'A', 'B', 'C', 'D', 'E'].map(t => `
+    <section class="tier-row"><h2 class="tier-tag t${t}">${t}<small>${t === 'S' ? 'proibido' : t === 'E' ? 'casual' : 'liberado'}</small></h2>
       <div class="tier-decks">${DECKS.filter(d => d.t === t).map(d => `<a href="#/deck/${slug(d.n)}" title="${esc(d.n)}">${art(d)}<span>${esc(d.n)}</span></a>`).join('')}</div>
     </section>`).join('');
 }
@@ -337,7 +389,7 @@ function route() {
   const [, a, b] = h.match(/^#\/([^/]*)\/?(.*)$/) || [];
   if (a !== 'revelar') closeReveal();
   if (a !== 'deck') { fanStage?.dispose(); fanStage = null; $('#fanStage').classList.remove('live'); }
-  if (a === 'passo') { stopHero(); show('quiz'); showStep(Math.min(5, Math.max(1, Number(b) || 1))); }
+  if (a === 'passo') { stopHero(); show('quiz'); showStep(Math.min(NSTEPS, Math.max(1, Number(b) || 1))); }
   else if (a === 'revelar') { stopHero(); show('results'); renderResults(); runReveal(); }
   else if (a === 'resultado') { stopHero(); show('results'); renderResults(); backTo = '#/resultado'; }
   else if (a === 'deck') { stopHero(); show('detail'); renderDetail(b); scrollTo(0, 0); }

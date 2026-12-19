@@ -46,29 +46,8 @@ function roundRect(x, X, Y, w, h, r) {
   x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath();
 }
 
-// verso próprio do site (não imita o verso oficial)
-let BACK;
-function backTex() {
-  if (BACK) return BACK;
-  const c = document.createElement('canvas'); c.width = 420; c.height = 612;
-  const x = c.getContext('2d');
-  x.fillStyle = '#121216'; x.fillRect(0, 0, 420, 612);
-  const g = x.createRadialGradient(210, 300, 20, 210, 300, 320);
-  g.addColorStop(0, '#34323d'); g.addColorStop(1, '#121216');
-  x.fillStyle = g; roundRect(x, 18, 18, 384, 576, 16); x.fill();
-  x.strokeStyle = '#c9a65b'; x.lineWidth = 5; roundRect(x, 18, 18, 384, 576, 16); x.stroke();
-  x.lineWidth = 1.5; roundRect(x, 32, 32, 356, 548, 10); x.stroke();
-  for (let i = 0; i < 8; i++) {
-    x.globalAlpha = 0.12 + (i % 2) * 0.1;
-    x.beginPath(); x.ellipse(210, 306, 34 + i * 20, 52 + i * 31, 0, 0, Math.PI * 2); x.stroke();
-  }
-  x.globalAlpha = 1;
-  x.fillStyle = '#e8d29b'; x.textAlign = 'center'; x.textBaseline = 'middle';
-  x.font = '800 64px Manrope, system-ui, sans-serif'; x.fillText('QD', 210, 296);
-  x.font = '700 17px Manrope, system-ui, sans-serif'; x.fillText('QUAL DECK?', 210, 350);
-  BACK = new THREE.CanvasTexture(c); BACK.colorSpace = THREE.SRGBColorSpace; BACK.anisotropy = 4; BACK.userData.shared = true;
-  return BACK;
-}
+// verso oficial das cartas (TCG), servido pelo próprio site
+const backTex = () => tex('assets/back.webp');
 
 let SHINE;
 function shineTex() {
@@ -98,11 +77,11 @@ export function makeCard(front, back = backTex()) {
   return g;
 }
 // só começa a animar quando as frentes carregaram, para nenhuma carta aparecer preta
-function whenLoaded(s, cards) {
+function hold(s, waits) {
   s.held = true;
-  const all = Promise.all(cards.map(c => c.userData.front.material.map.userData.ready));
-  return Promise.race([all, new Promise(r => setTimeout(r, 2500))]).then(() => { s.held = false; s.loop(); return !s.dead; });
+  return Promise.race([Promise.all(waits), new Promise(r => setTimeout(r, 2500))]).then(() => { s.held = false; s.loop(); return !s.dead; });
 }
+const whenLoaded = (s, cards) => hold(s, [backTex().userData.ready, ...cards.map(c => c.userData.front.material.map.userData.ready)]);
 // brilho de foil: a faixa de luz corre conforme a carta gira
 function glint(card, k) { card.userData.shine.offset.x = 0.9 - ((k % 2) + 2) % 2; }
 
@@ -160,6 +139,9 @@ class Stage {
       o.material.dispose();
     });
     this.r.dispose(); this.r.forceContextLoss();
+    // um canvas com o contexto perdido não volta a desenhar (o Chrome mostra o ícone de imagem quebrada):
+    // troca por um novo, que a próxima cena vai usar
+    this.canvas.replaceWith(this.canvas.cloneNode(false));
   }
 }
 
@@ -212,7 +194,8 @@ export function hero(canvas, ids) {
 }
 
 // Face de deck desenhada em canvas: arte + nome + tier + afinidade
-const TIER = { S: '#ff7f7f', A: '#ffbf7f', B: '#ffdf7f', C: '#f3f381', D: '#bfff7f' };
+const TIER = { S: '#ff7f7f', A: '#ffbf7f', B: '#ffdf7f', C: '#f3f381', D: '#bfff7f', E: '#d6e4f2' };
+const TIER_TXT = { S: 'S · proibido', E: 'Casual' };
 export function deckFace(d, pct) {
   const c = document.createElement('canvas'); c.width = 420; c.height = 612;
   const x = c.getContext('2d');
@@ -230,14 +213,17 @@ export function deckFace(d, pct) {
     for (const w of words) { const tryL = line ? line + ' ' + w : w; if (x.measureText(tryL).width > 370 && line) { lines.push(line); line = w; } else line = tryL; }
     lines.push(line);
     lines.slice(0, 2).forEach((l, i) => x.fillText(l, 26, 418 + i * 42));
-    x.fillStyle = TIER[d.t]; roundRect(x, 26, 540, d.t === 'S' ? 150 : 104, 46, 23); x.fill();
+    x.fillStyle = TIER[d.t]; roundRect(x, 26, 540, d.t === 'S' ? 150 : 104, 46, 23); x.fill(); // "Casual" cabe na largura de "Tier A"
     x.fillStyle = '#1a1a17'; x.font = '800 24px Manrope, system-ui, sans-serif'; x.textBaseline = 'middle';
-    x.fillText(d.t === 'S' ? 'S · proibido' : 'Tier ' + d.t, 44, 564);
+    x.fillText(TIER_TXT[d.t] || 'Tier ' + d.t, 44, 564);
     if (pct != null) { x.textAlign = 'right'; x.font = '800 46px Manrope, system-ui, sans-serif'; x.fillText(pct + '%', 394, 562); }
     t.needsUpdate = true;
   };
   draw();
-  const img = new Image(); img.crossOrigin = 'anonymous'; img.onload = () => draw(img); img.src = artUrl(d.cover);
+  t.userData.ready = new Promise(r => {
+    const img = new Image();
+    img.onload = () => { draw(img); r(); }; img.onerror = r; img.src = artUrl(d.cover);
+  });
   return t;
 }
 
@@ -275,8 +261,9 @@ export function reveal(canvas, decks, { onDone, onPick } = {}) {
       const fly = easeIO(seg(t, 1.15 + i * 0.16, 0.7)), flip = easeIO(seg(t, 2.05 + i * 0.32, 0.6)), sl = slots[i];
       const pop = Math.sin(seg(t, 2.05 + i * 0.32, 0.6) * Math.PI) * 0.12;
       const bob = REDUCED ? 0 : Math.sin(t * 1.3 + i) * 0.04 * seg(t, 3.4, 1);
-      c.position.set(lerp(0, sl.x, fly), lerp(PILE_Y, sl.y, fly) + bob, lerp(0.05, 0.4, fly) + pop);
-      c.rotation.set(lerp(-0.25, 0, fly), Math.PI * (1 - flip) + (fly < 1 ? (1 - fly) * Math.PI * 2 : 0), lerp(0, sl.rz, fly) + (1 - fly) * 0.6);
+      // sai bem acima da pilha e gira só meia volta, para não atravessar as cartas de baixo
+      c.position.set(lerp(0, sl.x, fly), lerp(PILE_Y, sl.y, fly) + bob, lerp(0.8, 0.4, fly) + pop);
+      c.rotation.set(lerp(-0.25, 0, fly), Math.PI * (1 - flip) + (fly < 1 ? (1 - fly) * Math.PI : 0), lerp(0, sl.rz, fly) + (1 - fly) * 0.6);
       c.scale.setScalar(lerp(1, sl.sc, fly) + pop * 0.6);
       glint(c, c.rotation.y / Math.PI + t * 0.08);
       c.visible = t > 1.1 + i * 0.16;
@@ -297,7 +284,7 @@ export function reveal(canvas, decks, { onDone, onPick } = {}) {
     if (hit) { let o = hit.object; while (o.parent && o.userData.i === undefined) o = o.parent; onPick?.(o.userData.i); }
   };
   canvas.addEventListener('click', tap);
-  s.loop();
+  hold(s, [backTex().userData.ready, ...drawn.map(c => c.userData.front.material.map.userData.ready)]);
   return { dispose() { canvas.removeEventListener('click', tap); s.dispose(); }, skip() { s.t = Math.max(s.t, 2.3 + n * 0.32); } };
 }
 

@@ -32,7 +32,7 @@
       </div>
       <div class="hero-copy">
         <h1 id="introTitle">Descubra o deck com a sua cara</h1>
-        <p class="lead">Cinco toques sobre como você gosta de duelar. A gente cruza com o meta de dezembro e mostra os decks liberados que combinam com você.</p>
+        <p class="lead">Seis toques sobre como você gosta de duelar. A gente cruza com o meta de dezembro e mostra os decks liberados que combinam com você.</p>
       </div>
     </div>
     <section class="shelf" aria-labelledby="shelfTop">
@@ -42,6 +42,10 @@
     <section class="shelf" aria-labelledby="shelfBan">
       <div class="shelf-head"><h2 id="shelfBan">Proibidos no presencial</h2><span>Tier S</span></div>
       <div class="rail" id="railBan"></div>
+    </section>
+    <section class="shelf" aria-labelledby="shelfCasual">
+      <div class="shelf-head"><h2 id="shelfCasual">Mais decks para casual</h2><span id="casualCount"></span></div>
+      <div class="rail" id="railCasual"></div>
     </section>
     <footer class="foot">
       <p>Tags estimadas pelas cartas mais jogadas em cada deck nas listas de torneio do <a href="https://www.yugiohmeta.com" target="_blank" rel="noopener">Yu-Gi-Oh! Meta</a> e do <a href="https://www.masterduelmeta.com" target="_blank" rel="noopener">Master Duel Meta</a> (19/12/2026). Confira a lista antes de montar.</p>
@@ -54,7 +58,7 @@
   <section class="screen quiz" id="quiz" aria-labelledby="stepTitle" hidden>
     <header class="bar">
       <a class="circle" id="qBack" href="#/" aria-label="Voltar"><span aria-hidden="true">←</span></a>
-      <div class="progress" role="progressbar" aria-label="Progresso das perguntas" aria-valuemin="1" aria-valuemax="5" id="progress"><i></i><span></span></div>
+      <div class="progress" role="progressbar" aria-label="Progresso das perguntas" aria-valuemin="1" aria-valuemax="6" id="progress"><i></i><span></span></div>
       <a class="circle" href="#/" aria-label="Fechar"><span aria-hidden="true">×</span></a>
     </header>
     <div class="steps" id="steps"></div>
@@ -64,7 +68,7 @@
   <!-- Resultado -->
   <section class="screen results" id="results" aria-labelledby="resTitle" hidden>
     <header class="bar">
-      <a class="circle" href="#/passo/5" aria-label="Voltar às perguntas"><span aria-hidden="true">←</span></a>
+      <a class="circle" href="#/passo/6" aria-label="Voltar às perguntas"><span aria-hidden="true">←</span></a>
       <span class="bar-title">Seus decks</span>
       <a class="circle" href="#/passo/1" id="restart" aria-label="Refazer do começo"><span aria-hidden="true">↺</span></a>
     </header>
@@ -108,7 +112,7 @@
       <span class="circle ghost" aria-hidden="true"></span>
     </header>
     <h1 id="tTitle" class="t-title">Tier list do grupo</h1>
-    <p class="t-lead">S é proibido no presencial. De A a D, liberados do mais forte ao mais fraco.</p>
+    <p class="t-lead">S é proibido no presencial. De A a D, liberados do mais forte ao mais fraco. E reúne decks com listas de torneio que estão fora dos tops recentes, bons para casual.</p>
     <div class="seg"><a href="assets/tierlist-imagens.png" target="_blank" rel="noopener">Abrir com imagens</a><a href="assets/tierlist-nomes.png" target="_blank" rel="noopener">Abrir só com nomes</a></div>
     <div id="tierRows"></div>
   </section>

@@ -5,5 +5,5 @@
 - **Tier list, uso das cartas e deck lists de exemplo** (`data.js`, `lists/`): APIs públicas do Yu-Gi-Oh! Meta e do Master Duel Meta, consultadas em 19/12/2026. Cada lista mostra o jogador, o evento e o link da página original.
 - **Three.js** r187 ([MIT](https://github.com/mrdoob/three.js/blob/dev/LICENSE)), carregado do jsDelivr.
 - **Manrope** ([SIL Open Font License 1.1](https://fonts.google.com/specimen/Manrope/license)), pelo Google Fonts.
-- O verso das cartas 3D ("QD · Qual Deck?") é desenho próprio do site, não o verso oficial.
+- **Verso das cartas** (`assets/back.webp`): verso oficial do TCG © Konami, a partir do arquivo [Back-EN.png do Yugipedia](https://yugipedia.com/wiki/File:Back-EN.png), reduzido para 600 px.
 - `assets/tierlist-*.png`: tier list montada por nós com esses dados.
