@@ -2,61 +2,121 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Qual deck combina com você? · Yu-Gi-Oh!</title>
-  <meta name="description" content="Escolha seu estilo de jogo e descubra quais decks de Yu-Gi-Oh! combinam com você. Dados do meta de dezembro de 2026.">
+  <meta name="description" content="Cinco toques sobre como você gosta de duelar e o site mostra os decks de Yu-Gi-Oh! liberados que combinam com você, com deck list de exemplo.">
   <meta property="og:title" content="Qual deck de Yu-Gi-Oh! combina com você?">
-  <meta property="og:description" content="Toque no que você curte (Fusão, Xyz, negar, destruir…) e veja os decks liberados que combinam com seu perfil.">
+  <meta property="og:description" content="Fusão, Xyz, negar, destruir… toque no que você curte e veja os decks liberados que combinam com seu jeito de jogar.">
   <meta property="og:image" content="assets/tierlist-imagens.png">
-  <meta name="theme-color" content="#0a0e1a">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b7bff'/%3E%3Cstop offset='1' stop-color='%2333d1c6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='7' y='2' width='18' height='28' rx='3' fill='url(%23g)'/%3E%3Crect x='10' y='6' width='12' height='11' rx='1.5' fill='%230a0e1a'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#ececef">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='7' y='2' width='18' height='28' rx='3' fill='%23121216'/%3E%3Crect x='9.5' y='4.5' width='13' height='23' rx='2' fill='none' stroke='%23c9a65b' stroke-width='1.4'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://s3.duellinksmeta.com" crossorigin>
+  <link rel="preconnect" href="https://wsrv.nl" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js" } }</script>
 </head>
 <body>
-  <div class="glow" aria-hidden="true"><span></span><span></span><span></span></div>
-
-  <header class="hero">
-    <p class="eyebrow">Yu-Gi-Oh! · meta de dezembro de 2026</p>
-    <h1>Qual deck <em>combina</em> com você?</h1>
-    <p class="lead">Toque no que você curte. Não precisa responder tudo: o resultado muda na hora.</p>
-    <nav class="hero-links">
-      <a href="assets/tierlist-imagens.png" target="_blank" rel="noopener">Ver tier list</a>
-      <a href="assets/tierlist-nomes.png" target="_blank" rel="noopener">Tier list só com nomes</a>
-    </nav>
-  </header>
-
-  <main class="layout">
-    <section class="picker" aria-label="Seu estilo de jogo">
-      <div id="groups"></div>
-      <div class="options">
-        <label class="switch">
-          <input type="checkbox" id="showBanned">
-          <span class="track" aria-hidden="true"></span>
-          Mostrar decks proibidos (tier S)
-        </label>
-        <button type="button" class="link-btn" id="clear">Limpar escolhas</button>
+  <!-- Abertura -->
+  <section class="screen intro" id="intro" aria-labelledby="introTitle">
+    <header class="bar">
+      <span class="wordmark">Qual Deck?</span>
+      <a class="pill-link" href="#/tier-list">Tier list</a>
+    </header>
+    <div class="hero">
+      <div class="stage hero-stage" id="heroStage">
+        <canvas aria-hidden="true"></canvas>
+        <div class="fallback-fan" aria-hidden="true"></div>
       </div>
-    </section>
-
-    <section class="results" aria-labelledby="resultsTitle">
-      <div class="results-head">
-        <h2 id="resultsTitle">Mais fortes liberados</h2>
-        <p id="resultsInfo" aria-live="polite"></p>
+      <div class="hero-copy">
+        <h1 id="introTitle">Descubra o deck com a sua cara</h1>
+        <p class="lead">Cinco toques sobre como você gosta de duelar. A gente cruza com o meta de dezembro e mostra os decks liberados que combinam com você.</p>
       </div>
-      <div id="grid" class="grid"></div>
-      <button type="button" id="more" class="more" hidden>Mostrar mais decks</button>
+    </div>
+    <section class="shelf" aria-labelledby="shelfTop">
+      <div class="shelf-head"><h2 id="shelfTop">Os mais fortes liberados</h2><span>Tier A</span></div>
+      <div class="rail" id="railTop"></div>
     </section>
-  </main>
+    <section class="shelf" aria-labelledby="shelfBan">
+      <div class="shelf-head"><h2 id="shelfBan">Proibidos no presencial</h2><span>Tier S</span></div>
+      <div class="rail" id="railBan"></div>
+    </section>
+    <footer class="foot">
+      <p>Tags estimadas pelas cartas mais jogadas em cada deck nas listas de torneio do <a href="https://www.yugiohmeta.com" target="_blank" rel="noopener">Yu-Gi-Oh! Meta</a> e do <a href="https://www.masterduelmeta.com" target="_blank" rel="noopener">Master Duel Meta</a> (19/12/2026). Confira a lista antes de montar.</p>
+      <p>Yu-Gi-Oh! e as imagens das cartas pertencem à Konami. Site de fã, sem fins lucrativos.</p>
+    </footer>
+    <div class="dock"><a class="cta" href="#/passo/1"><span class="cta-art" id="ctaArt" aria-hidden="true"></span>Descobrir meu deck</a></div>
+  </section>
 
-  <a href="#grid" class="jump" id="jump" hidden></a>
+  <!-- Perguntas -->
+  <section class="screen quiz" id="quiz" aria-labelledby="stepTitle" hidden>
+    <header class="bar">
+      <a class="circle" id="qBack" href="#/" aria-label="Voltar"><span aria-hidden="true">←</span></a>
+      <div class="progress" role="progressbar" aria-label="Progresso das perguntas" aria-valuemin="1" aria-valuemax="5" id="progress"><i></i><span></span></div>
+      <a class="circle" href="#/" aria-label="Fechar"><span aria-hidden="true">×</span></a>
+    </header>
+    <div class="steps" id="steps"></div>
+    <div class="dock"><a class="cta" id="qNext" href="#/passo/2">Continuar</a></div>
+  </section>
 
-  <footer class="foot">
-    <p><strong>Tier S = proibido no presencial.</strong> A, B, C e D são rogues liberados, do mais forte ao mais fraco.</p>
-    <p>Mecânicas estimadas automaticamente a partir das cartas mais usadas nas listas de torneio de cada deck (<a href="https://www.yugiohmeta.com" target="_blank" rel="noopener">yugiohmeta.com</a> e <a href="https://www.masterduelmeta.com" target="_blank" rel="noopener">masterduelmeta.com</a>, 19/12/2026). Pode ter erro: confira a lista antes de montar.</p>
-    <p>Yu-Gi-Oh! e as imagens das cartas pertencem à Konami. Site de fã, sem fins lucrativos.</p>
-  </footer>
+  <!-- Resultado -->
+  <section class="screen results" id="results" aria-labelledby="resTitle" hidden>
+    <header class="bar">
+      <a class="circle" href="#/passo/5" aria-label="Voltar às perguntas"><span aria-hidden="true">←</span></a>
+      <span class="bar-title">Seus decks</span>
+      <a class="circle" href="#/passo/1" id="restart" aria-label="Refazer do começo"><span aria-hidden="true">↺</span></a>
+    </header>
+    <div class="res-head">
+      <h1 id="resTitle">Esses combinam com você</h1>
+      <div class="picked" id="picked"></div>
+      <label class="switch"><input type="checkbox" id="showBanned"><span class="track" aria-hidden="true"></span>Mostrar proibidos (tier S)</label>
+    </div>
+    <div class="best" id="best"></div>
+    <h2 class="list-title" id="moreTitle">Também combinam</h2>
+    <ol class="deck-list" id="deckList"></ol>
+    <button type="button" class="more" id="more" hidden>Mostrar mais</button>
+  </section>
+
+  <!-- Revelação 3D -->
+  <div class="reveal" id="reveal" hidden>
+    <canvas aria-hidden="true"></canvas>
+    <p class="reveal-title" id="revealTitle">Comprando suas cartas…</p>
+    <div class="reveal-actions">
+      <button type="button" class="cta light" id="revealGo">Ver resultado completo</button>
+      <button type="button" class="skip" id="revealSkip">Pular</button>
+    </div>
+  </div>
+
+  <!-- Deck -->
+  <section class="screen detail" id="detail" aria-labelledby="dName" hidden>
+    <header class="bar">
+      <a class="circle" id="dBack" href="#/resultado" aria-label="Voltar"><span aria-hidden="true">←</span></a>
+      <span class="bar-title" id="dBar"></span>
+      <button type="button" class="circle" id="share" aria-label="Compartilhar"><span aria-hidden="true">↗</span></button>
+    </header>
+    <div class="stage fan-stage" id="fanStage"><canvas aria-hidden="true"></canvas><div class="fallback-fan" aria-hidden="true"></div><p class="hint">Arraste para girar as cartas-chave</p></div>
+    <div class="d-body" id="dBody"></div>
+  </section>
+
+  <!-- Tier list -->
+  <section class="screen tiers" id="tiers" aria-labelledby="tTitle" hidden>
+    <header class="bar">
+      <a class="circle" href="#/" aria-label="Voltar"><span aria-hidden="true">←</span></a>
+      <span class="bar-title">Tier list · dez/2026</span>
+      <span class="circle ghost" aria-hidden="true"></span>
+    </header>
+    <h1 id="tTitle" class="t-title">Tier list do grupo</h1>
+    <p class="t-lead">S é proibido no presencial. De A a D, liberados do mais forte ao mais fraco.</p>
+    <div class="seg"><a href="assets/tierlist-imagens.png" target="_blank" rel="noopener">Abrir com imagens</a><a href="assets/tierlist-nomes.png" target="_blank" rel="noopener">Abrir só com nomes</a></div>
+    <div id="tierRows"></div>
+  </section>
+
+  <dialog class="zoom" id="zoom"><img alt=""><button type="button" class="circle" aria-label="Fechar"><span aria-hidden="true">×</span></button></dialog>
 
   <script src="data.js"></script>
-  <script src="app.js"></script>
+  <script src="cards.js"></script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>

@@ -1,177 +1,352 @@
-// Qual deck combina com você? — filtros rápidos + ranking por afinidade
+// Qual Deck? — perguntas em 5 passos, revelação 3D, resultado e página do deck com lista de exemplo
 const DECKS = window.DECKS || [];
+const UI = window.UI_CARDS || {};
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cardUrl = (id, w = 420) => `https://s3.duellinksmeta.com/cards/${id}_w${w}.webp`;
+const artUrl = id => `art/${id}.webp`; // recortes gerados uma vez (pasta art/), sem depender de proxy
+const slug = n => n.toLowerCase().replace(/☆/g, '-').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const BY_SLUG = Object.fromEntries(DECKS.map(d => [slug(d.n), d]));
 
-// mode: 'any' = basta um (melhor nota do grupo), 'all' = média das escolhas
-const GROUPS = [
-  { id: 'mech', title: 'Como você quer invocar?', mode: 'any', opts: [
-    ['Fusion', 'Fusão', 'junta monstros num mais forte', 'fusion'],
-    ['Synchro', 'Sincro', 'soma níveis com um Regulador', 'synchro'],
-    ['Xyz', 'Xyz', 'empilha monstros do mesmo nível', 'xyz'],
-    ['Link', 'Link', 'transforma monstros em setas', 'link'],
-    ['Ritual', 'Ritual', 'magia + oferenda chamam o chefão', 'ritual'],
-    ['Pendulum', 'Pêndulo', 'monstros que viram magia e voltam', 'pendulum'],
-    ['Main', 'Só Main Deck', 'quase não usa o Extra Deck', 'main'],
+// 3D é opcional: se o CDN ou o WebGL falharem, fica a versão em imagem
+let three = null;
+const load3d = () => (three ??= import('./stage3d.js').catch(() => null));
+const webgl = (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } })();
+
+const RACE_ORDER = ['Dragões', 'Guerreiros', 'Magos', 'Fadas e anjos', 'Demônios', 'Máquinas', 'Bestas', 'Zumbis', 'Criaturas do mar', 'Insetos e plantas', 'Dinossauros', 'Psíquicos', 'Elementais'];
+const TIER_RANK = { A: 0, B: 1, C: 2, D: 3, S: 4 };
+const ATTR = { LIGHT: 'LUZ', DARK: 'TREVAS', FIRE: 'FOGO', WATER: 'ÁGUA', EARTH: 'TERRA', WIND: 'VENTO', DIVINE: 'DIVINO' };
+
+// cada passo: chave, título, apoio, tipo de layout, opções [chave, rótulo, explicação]
+const STEPS = [
+  { id: 'mech', mode: 'any', kind: 'cards', title: 'Como você gosta de invocar?', sub: 'Toque em quantas quiser. Cada carta é um exemplo daquele tipo.', opts: [
+    ['Fusion', 'Fusão', 'Junta dois ou mais monstros com uma magia como Polimerização e invoca um monstro mais forte do Extra Deck.'],
+    ['Synchro', 'Sincro', 'Um monstro Regulador mais outros monstros: some os níveis e invoque um Sincro daquele nível.'],
+    ['Xyz', 'Xyz', 'Dois ou mais monstros do mesmo nível viram matéria embaixo de um Xyz, que gasta essas matérias para usar efeitos.'],
+    ['Link', 'Link', 'Os monstros viram pontos de Link, e as setas da carta decidem onde você pode invocar depois.'],
+    ['Ritual', 'Ritual', 'Uma magia de Ritual mais oferendas com níveis suficientes trazem o chefão direto da mão.'],
+    ['Pendulum', 'Pêndulo', 'Monstros que também viram magias nas pontas do campo e deixam invocar vários de uma vez, todo turno.'],
+    ['Main', 'Só Main Deck', 'Decks que quase não usam o Extra Deck: tudo sai da mão e do deck principal.'],
   ] },
-  { id: 'style', title: 'Seu jeito de jogar', mode: 'all', opts: [
-    ['combo', 'Combo', 'invoca muita coisa num turno só'],
-    ['controle', 'Controle', 'responde no turno do oponente'],
-    ['traps', 'Armadilhas', 'cartas viradas esperando a hora'],
-    ['stun', 'Travar o oponente', 'impede o outro de jogar'],
-    ['otk', 'Bater forte', 'ATK alto e ataques pesados'],
-    ['burn', 'Dano direto', 'tira LP sem precisar atacar'],
-    ['cemiterio', 'Usar o Cemitério', 'reaproveita o que já foi usado'],
+  { id: 'style', mode: 'all', kind: 'pills', title: 'Qual é o seu jeito de jogar?', sub: 'Pense no que mais te diverte num duelo.', opts: [
+    ['combo', 'Combo', 'Invocar muita coisa num turno só e montar um campo forte.'],
+    ['controle', 'Controle', 'Deixar o oponente jogar e responder no turno dele.'],
+    ['traps', 'Armadilhas', 'Cartas viradas para baixo esperando a hora certa.'],
+    ['stun', 'Travar', 'Cartas que impedem o oponente de usar efeitos ou de invocar.'],
+    ['otk', 'Bater forte', 'Monstros com ATK alto e ataques que acabam o duelo rápido.'],
+    ['burn', 'Dano direto', 'Tirar Pontos de Vida com efeitos, sem precisar atacar.'],
+    ['cemiterio', 'Cemitério', 'Reaproveitar as cartas que já foram para o Cemitério.'],
   ] },
-  { id: 'inter', title: 'O que fazer com as cartas do oponente', mode: 'all', opts: [
-    ['negar', 'Negar', 'cancela efeitos e invocações'],
-    ['destruir', 'Destruir', 'manda as cartas dele pro Cemitério'],
-    ['banir', 'Banir', 'tira as cartas do jogo de vez'],
-    ['devolver', 'Devolver', 'manda de volta pra mão ou deck'],
-    ['roubar', 'Roubar', 'usa os monstros do oponente'],
+  { id: 'inter', mode: 'all', kind: 'pills', title: 'E contra as cartas do oponente?', sub: 'Como você prefere lidar com o que ele joga.', opts: [
+    ['negar', 'Negar', 'Cancelar efeitos e invocações do oponente.'],
+    ['destruir', 'Destruir', 'Mandar as cartas dele para o Cemitério.'],
+    ['banir', 'Banir', 'Tirar cartas do jogo de vez, sem volta pelo Cemitério.'],
+    ['devolver', 'Devolver', 'Mandar as cartas de volta para a mão ou para o deck.'],
+    ['roubar', 'Roubar', 'Pegar os monstros do oponente para você.'],
   ] },
-  { id: 'race', title: 'Visual dos monstros', mode: 'any', opts: [] },
-  { id: 'dif', title: 'Dificuldade', mode: 'one', opts: [
-    ['1', 'Fácil', 'dá pra jogar sem decorar combo'],
-    ['2', 'Médio', 'algumas linhas pra aprender'],
-    ['3', 'Difícil', 'combos longos, muita decisão'],
+  { id: 'race', mode: 'any', kind: 'tiles', title: 'Que monstros você curte?', sub: 'Só o visual. Pode marcar vários.', opts: [] },
+  { id: 'dif', mode: 'one', kind: 'rows', title: 'Quanto você quer estudar o deck?', sub: 'Escolha um.', opts: [
+    ['1', 'Fácil', 'Dá para jogar bem sem decorar combo.'],
+    ['2', 'Médio', 'Algumas linhas para aprender, nada de outro mundo.'],
+    ['3', 'Difícil', 'Combos longos e muita decisão a cada turno.'],
   ] },
 ];
-const RACE_ORDER = ['Dragões', 'Guerreiros', 'Magos', 'Fadas e anjos', 'Demônios', 'Máquinas', 'Bestas', 'Zumbis', 'Criaturas do mar', 'Insetos e plantas', 'Dinossauros', 'Psíquicos', 'Elementais', 'Deuses', 'Outros'];
-const races = new Set(DECKS.flatMap(d => d.r));
-GROUPS[3].opts = RACE_ORDER.filter(r => races.has(r)).map(r => [r, r, '']);
-
-const LABEL = Object.fromEntries(GROUPS.flatMap(g => g.opts.map(([k, l]) => [k, l])));
-const MECH_CLASS = Object.fromEntries(GROUPS[0].opts.map(o => [o[0], o[3]]));
-const ATTR = { LIGHT: 'LUZ', DARK: 'TREVAS', FIRE: 'FOGO', WATER: 'ÁGUA', EARTH: 'TERRA', WIND: 'VENTO', DIVINE: 'DIVINO' };
-const TIER_RANK = { A: 0, B: 1, C: 2, D: 3, S: 4 };
+// visual: a arte do deck liberado mais forte de cada tipo de monstro
+STEPS[3].opts = RACE_ORDER.map(r => {
+  const d = DECKS.filter(x => x.r[0] === r).sort((a, b) => (a.t === 'S') - (b.t === 'S') || TIER_RANK[a.t] - TIER_RANK[b.t] || b.lists - a.lists)[0];
+  return d && [r, r, '', d];
+}).filter(Boolean);
+const LABEL = Object.fromEntries(STEPS.flatMap(s => s.opts.map(o => [o[0], o[1]])));
 const DIF = ['', 'Fácil', 'Médio', 'Difícil'];
-const PAGE = 24;
 
-const sel = Object.fromEntries(GROUPS.map(g => [g.id, new Set()]));
-let showBanned = false, limit = PAGE;
+const sel = Object.fromEntries(STEPS.map(s => [s.id, new Set()]));
+let showBanned = false, limit = 12, lastRank = [], explain = {};
 
-const $ = s => document.querySelector(s);
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-
-function renderGroups() {
-  $('#groups').innerHTML = GROUPS.map((g, gi) => `
-    <fieldset class="group" style="--i:${gi}">
-      <legend>${g.title}${g.mode === 'any' ? '<small>pode marcar vários</small>' : ''}</legend>
-      <div class="chips ${g.id === 'race' ? 'compact' : ''}">
-        ${g.opts.map(([k, l, hint, cls]) => `
-          <button type="button" class="chip" data-g="${g.id}" data-k="${esc(k)}" aria-pressed="false">
-            ${cls ? `<i class="dot ${cls}" aria-hidden="true"></i>` : ''}
-            <span class="chip-t">${esc(l)}</span>${hint ? `<span class="chip-h">${esc(hint)}</span>` : ''}
-          </button>`).join('')}
-      </div>
-    </fieldset>`).join('');
+/* ---------- pontuação ---------- */
+function stepScore(d, s) {
+  const chosen = sel[s.id];
+  if (!chosen.size) return null;
+  const v = [...chosen].map(k => s.id === 'race' ? (d.r[0] === k ? 1 : d.r.includes(k) ? 0.75 : 0)
+    : s.id === 'dif' ? [1, 0.4, 0][Math.abs(d.dif - Number(k))] : (d.lv[k] || 0) / 2);
+  return s.mode === 'all' ? v.reduce((a, b) => a + b, 0) / v.length : Math.max(...v);
 }
-
-// nota 0..1 de um deck para um grupo
-function groupScore(d, g) {
-  const s = sel[g.id];
-  if (!s.size) return null;
-  const vals = [...s].map(k => {
-    if (g.id === 'race') return d.r[0] === k ? 1 : d.r.includes(k) ? 0.75 : 0;
-    if (g.id === 'dif') return [1, 0.4, 0][Math.abs(d.dif - Number(k))];
-    return (d.lv[k] || 0) / 2;
-  });
-  return g.mode === 'all' ? vals.reduce((a, b) => a + b, 0) / vals.length : Math.max(...vals);
-}
-
 function rank() {
-  const active = GROUPS.filter(g => sel[g.id].size);
+  const active = STEPS.filter(s => sel[s.id].size);
   const pool = DECKS.filter(d => showBanned || d.t !== 'S');
-  if (!active.length) return pool.map(d => ({ d, score: null })).sort((a, b) => TIER_RANK[a.d.t] - TIER_RANK[b.d.t]);
-  return pool
-    .map(d => ({ d, score: active.reduce((a, g) => a + groupScore(d, g), 0) / active.length }))
-    .filter(x => x.score > 0.05)
-    .sort((a, b) => b.score - a.score || TIER_RANK[a.d.t] - TIER_RANK[b.d.t] || b.d.lists - a.d.lists);
+  if (!active.length) return pool.map(d => ({ d, pct: null })).sort((a, b) => TIER_RANK[a.d.t] - TIER_RANK[b.d.t] || b.d.lists - a.d.lists);
+  return pool.map(d => ({ d, pct: Math.round(active.reduce((a, s) => a + stepScore(d, s), 0) / active.length * 100) }))
+    .filter(x => x.pct > 5)
+    .sort((a, b) => b.pct - a.pct || TIER_RANK[a.d.t] - TIER_RANK[b.d.t] || b.d.lists - a.d.lists);
 }
 
-function describe(d) {
-  const mech = ['Fusion', 'Synchro', 'Xyz', 'Link', 'Ritual', 'Pendulum'].filter(m => d.lv[m]).sort((a, b) => d.lv[b] - d.lv[a]).map(m => LABEL[m]);
-  const parts = [];
-  parts.push(d.lv.Main ? 'Joga quase só com o Main Deck.' : mech.length ? `Invoca principalmente por ${list(mech)}.` : 'Usa Extra Deck genérico.');
-  if (d.r.length) parts.push(`Monstros: ${list(d.r.map(r => r.toLowerCase()))}${d.a ? ` de ${ATTR[d.a] || d.a}` : ''}.`);
-  const strong = ['negar', 'destruir', 'banir', 'devolver', 'roubar', 'cemiterio', 'traps', 'stun', 'burn', 'otk', 'combo', 'controle'].filter(k => d.lv[k] === 2).map(k => LABEL[k].toLowerCase());
-  if (strong.length) parts.push(`Forte em: ${list(strong.slice(0, 4))}.`);
-  return parts.join(' ');
+/* ---------- pedaços de interface ---------- */
+const tierBadge = d => `<span class="tier t${d.t}">${d.t === 'S' ? 'S · proibido' : 'Tier ' + d.t}</span>`;
+const stars = n => `<span class="stars" aria-label="${DIF[n]}">${'★'.repeat(n)}<i>${'★'.repeat(3 - n)}</i></span>`;
+const MECH = ['Fusion', 'Synchro', 'Xyz', 'Link', 'Ritual', 'Pendulum', 'Main'];
+const STYLE = ['combo', 'controle', 'traps', 'stun', 'otk', 'burn', 'cemiterio', 'negar', 'destruir', 'banir', 'devolver', 'roubar'];
+function tags(d, max = 99) {
+  const picked = new Set(Object.values(sel).flatMap(s => [...s]));
+  const keys = [...MECH, ...STYLE].filter(k => d.lv[k]).sort((a, b) => picked.has(b) - picked.has(a) || d.lv[b] - d.lv[a]);
+  return keys.slice(0, max).map(k => `<li class="${picked.has(k) ? 'hit' : ''}">${esc(LABEL[k])}</li>`).join('');
 }
 const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' e ' + a.at(-1);
-
-function tags(d) {
-  const picked = new Set(Object.values(sel).flatMap(s => [...s]));
-  const keys = ['Fusion', 'Synchro', 'Xyz', 'Link', 'Ritual', 'Pendulum', 'Main', 'combo', 'controle', 'traps', 'stun', 'otk', 'burn', 'cemiterio', 'negar', 'destruir', 'banir', 'devolver', 'roubar'].filter(k => d.lv[k]);
-  return keys.map(k => `<li class="tag ${MECH_CLASS[k] ? 'm ' + MECH_CLASS[k] : ''} ${picked.has(k) ? 'hit' : ''} ${d.lv[k] === 2 ? 'strong' : ''}">${esc(LABEL[k])}</li>`).join('');
+function describe(d) {
+  const mech = MECH.slice(0, 6).filter(m => d.lv[m]).sort((a, b) => d.lv[b] - d.lv[a]).map(m => LABEL[m]);
+  const out = [d.lv.Main ? 'Joga quase só com o Main Deck.' : mech.length ? `Invoca principalmente por ${list(mech)}.` : 'Usa um Extra Deck genérico.'];
+  if (d.r.length) out.push(`Os monstros são ${list(d.r.map(r => r.toLowerCase()))}${d.a ? ` de ${ATTR[d.a] || d.a}` : ''}.`);
+  const strong = STYLE.filter(k => d.lv[k] === 2).map(k => LABEL[k].toLowerCase());
+  if (strong.length) out.push(`É forte em ${list(strong.slice(0, 4))}.`);
+  return out.join(' ');
 }
+const art = (d, cls = '') => `<img class="${cls}" src="${artUrl(d.cover)}" alt="" loading="lazy" decoding="async">`;
 
-function card({ d, score }, i) {
-  const pct = score === null ? '' : `<span class="match" style="--p:${Math.round(score * 100)}">${Math.round(score * 100)}%</span>`;
-  const badge = d.t === 'S' ? `<span class="tier S">S · proibido${d.b ? ` · ${d.b}` : ''}</span>` : `<span class="tier ${d.t}">Tier ${d.t}</span>`;
-  return `
-  <article class="deck ${d.t === 'S' ? 'banned' : ''}" style="--d:${Math.min(i, 12) * 35}ms">
-    <div class="art">
-      <img src="${esc(d.img.replace('width=240', 'width=420'))}" alt="" loading="lazy" decoding="async" onerror="this.closest('.art').classList.add('noimg')">
-      ${badge}${pct}
-    </div>
-    <div class="body">
-      <h3>${esc(d.n)}</h3>
-      <ul class="tags">${tags(d)}</ul>
-      <p class="desc">${esc(describe(d))}</p>
-      ${d.k.length ? `<p class="key"><span>Cartas-chave</span>${d.k.map(esc).join(' · ')}</p>` : ''}
-      <div class="meta">
-        <span class="dif" title="Dificuldade estimada"><i class="bars l${d.dif}" aria-hidden="true"><b></b><b></b><b></b></i>${DIF[d.dif]}</span>
-        <a href="${esc(d.url)}" target="_blank" rel="noopener">Ver listas <span aria-hidden="true">↗</span></a>
-      </div>
-    </div>
-  </article>`;
+/* ---------- abertura ---------- */
+let heroStage = null;
+function railCard(d) {
+  return `<a class="mini" href="#/deck/${slug(d.n)}">${art(d)}<span class="mini-name">${esc(d.n)}</span>${tierBadge(d)}</a>`;
 }
-
-function render() {
-  const ranked = rank();
-  const any = GROUPS.some(g => sel[g.id].size);
-  $('#resultsTitle').textContent = any ? 'Decks que combinam com você' : showBanned ? 'Todos os decks' : 'Mais fortes liberados';
-  $('#resultsInfo').textContent = any
-    ? `${ranked.length} deck${ranked.length === 1 ? '' : 's'} com afinidade, do mais parecido pro menos`
-    : 'Marque o que você curte ao lado e a lista se ajusta';
-  $('#grid').innerHTML = ranked.length
-    ? ranked.slice(0, limit).map(card).join('')
-    : '<p class="empty">Nenhum deck bate com tudo isso. Tire uma opção ou duas.</p>';
-  $('#more').hidden = ranked.length <= limit;
-  const jump = $('#jump');
-  jump.hidden = !any || resultsInView;
-  jump.textContent = `Ver ${ranked.length} deck${ranked.length === 1 ? '' : 's'} ↓`;
+function renderIntro() {
+  const byStrength = (a, b) => b.lists - a.lists;
+  $('#railTop').innerHTML = DECKS.filter(d => d.t === 'A').sort(byStrength).map(railCard).join('');
+  $('#railBan').innerHTML = DECKS.filter(d => d.t === 'S' && d.b !== 'VAR').map(railCard).join('');
+  if (UI.hero) $('#ctaArt').style.backgroundImage = `url("${artUrl(UI.hero[0])}")`;
+  const heroIds = ['Ritual', 'Fusion', 'Synchro', 'Main', 'Xyz', 'Link', 'Pendulum'].map(k => UI[k]?.[0]).filter(Boolean);
+  fallbackFan($('#heroStage .fallback-fan'), heroIds.slice(1, 6));
+  return heroIds;
 }
+function fallbackFan(el, ids) {
+  el.innerHTML = ids.map((id, i) => `<img src="${cardUrl(id)}" alt="" style="--i:${i - (ids.length - 1) / 2}">`).join('');
+}
+async function startHero(ids) {
+  if (heroStage || !webgl) return;
+  const m = await load3d();
+  if (!m || heroStage || $('#intro').hidden) return;
+  heroStage = m.hero($('#heroStage canvas'), ids);
+  heroStage.ready.then(ok => ok && $('#heroStage').classList.add('live'));
+}
+function stopHero() { heroStage?.dispose(); heroStage = null; $('#heroStage').classList.remove('live'); }
 
-document.addEventListener('click', e => {
-  const chip = e.target.closest('.chip');
-  if (chip) {
-    const g = GROUPS.find(x => x.id === chip.dataset.g), s = sel[g.id], k = chip.dataset.k;
-    if (g.mode === 'one' && !s.has(k)) {
-      s.clear();
-      document.querySelectorAll(`.chip[data-g="${g.id}"]`).forEach(c => c.setAttribute('aria-pressed', 'false'));
-    }
-    s.has(k) ? s.delete(k) : s.add(k);
-    chip.setAttribute('aria-pressed', String(s.has(k)));
-    limit = PAGE;
-    render();
+/* ---------- perguntas ---------- */
+function optionHTML(s, [k, label, hint, deck]) {
+  const on = sel[s.id].has(k);
+  const attrs = `type="button" class="opt" data-s="${s.id}" data-k="${esc(k)}" aria-pressed="${on}"`;
+  if (s.kind === 'cards') {
+    return `<button ${attrs}><span class="opt-card"><img src="${cardUrl(UI[k][0])}" alt="${esc(UI[k][1])}" loading="lazy" decoding="async"><i class="foil" aria-hidden="true"></i></span><span class="opt-label">${esc(label)}</span></button>`;
   }
+  if (s.kind === 'tiles') {
+    return `<button ${attrs}><span class="opt-tile">${art(deck)}<i class="foil" aria-hidden="true"></i></span><span class="opt-label">${esc(label)}</span></button>`;
+  }
+  if (s.kind === 'rows') {
+    const c = UI['dif' + k];
+    return `<button ${attrs}><span class="opt-dot" style="background-image:url('${artUrl(c[0])}')"></span><span class="row-text"><b>${esc(label)} ${stars(Number(k))}</b><small>${esc(hint)}</small></span></button>`;
+  }
+  return `<button ${attrs}><span class="opt-dot" style="background-image:url('${artUrl(UI[k][0])}')"></span><span class="opt-label">${esc(label)}</span></button>`;
+}
+function renderSteps() {
+  $('#steps').innerHTML = STEPS.map((s, i) => `
+    <div class="step" data-step="${i + 1}" aria-hidden="true">
+      <h1 class="step-title">${s.title}</h1>
+      <p class="step-sub">${s.sub}</p>
+      <div class="opts ${s.kind}">${s.opts.map(o => optionHTML(s, o)).join('')}</div>
+      ${s.kind === 'cards' || s.kind === 'pills' ? `<p class="explain" data-for="${s.id}" aria-live="polite"></p>` : ''}
+    </div>`).join('');
+  STEPS.forEach(s => paintExplain(s.id));
+}
+function paintExplain(id) {
+  const el = document.querySelector(`.explain[data-for="${id}"]`);
+  if (!el) return;
+  const s = STEPS.find(x => x.id === id), o = s.opts.find(x => x[0] === explain[id]);
+  el.innerHTML = o ? `<b>${esc(o[1])}</b>${esc(o[2])}<span>Na imagem: ${esc(UI[o[0]][1])}</span>` : `Toque numa opção para ver o que ela significa.`;
+  el.classList.toggle('empty', !o);
+}
+let current = 1;
+function showStep(n) {
+  $('#steps').dataset.dir = n >= current ? 'fwd' : 'back';
+  current = n;
+  document.querySelectorAll('.step').forEach(el => {
+    const k = Number(el.dataset.step);
+    el.classList.toggle('on', k === n);
+    el.setAttribute('aria-hidden', String(k !== n));
+    el.inert = k !== n;
+  });
+  const p = $('#progress');
+  p.style.setProperty('--p', n / 5);
+  p.setAttribute('aria-valuenow', n);
+  p.querySelector('span').textContent = `${n} de 5`;
+  $('#qBack').href = n === 1 ? '#/' : `#/passo/${n - 1}`;
+  updateNext();
+  scrollTo(0, 0);
+}
+function updateNext() {
+  const btn = $('#qNext'), has = sel[STEPS[current - 1].id].size > 0;
+  btn.href = current === 5 ? '#/revelar' : `#/passo/${current + 1}`;
+  btn.textContent = current === 5 ? 'Revelar meus decks' : has ? 'Continuar' : 'Pular';
+  btn.classList.toggle('ghost', !has && current < 5);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('.opt');
+  if (!b) return;
+  const s = STEPS.find(x => x.id === b.dataset.s), set = sel[s.id], k = b.dataset.k;
+  if (s.mode === 'one' && !set.has(k)) { set.clear(); document.querySelectorAll(`.opt[data-s="${s.id}"]`).forEach(x => x.setAttribute('aria-pressed', 'false')); }
+  set.has(k) ? set.delete(k) : set.add(k);
+  b.setAttribute('aria-pressed', String(set.has(k)));
+  explain[s.id] = k; paintExplain(s.id);
+  updateNext();
 });
-$('#showBanned').addEventListener('change', e => { showBanned = e.target.checked; limit = PAGE; render(); });
-$('#clear').addEventListener('click', () => {
-  Object.values(sel).forEach(s => s.clear());
-  document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', 'false'));
-  limit = PAGE;
-  render();
+
+/* ---------- revelação ---------- */
+let revealStage = null;
+async function runReveal() {
+  const top = rank().slice(0, 3);
+  const m = !REDUCED && webgl && top.length ? await load3d() : null;
+  if (!m) { location.replace('#/resultado'); return; }
+  const box = $('#reveal');
+  box.hidden = false; box.classList.remove('done');
+  document.body.classList.add('lock');
+  $('#revealSkip').focus();
+  $('#revealTitle').textContent = 'Comprando suas cartas…';
+  await document.fonts?.ready;
+  revealStage = m.reveal(box.querySelector('canvas'), top, {
+    onDone: () => { box.classList.add('done'); $('#revealTitle').textContent = 'Seus 3 decks mais parecidos com você'; $('#revealGo').focus({ preventScroll: true }); },
+    onPick: i => { closeReveal(); history.replaceState(null, '', '#/resultado'); location.hash = `#/deck/${slug(top[i].d.n)}`; },
+  });
+}
+function closeReveal() {
+  revealStage?.dispose(); revealStage = null;
+  $('#reveal').hidden = true; document.body.classList.remove('lock');
+}
+$('#revealGo').addEventListener('click', () => { closeReveal(); location.replace('#/resultado'); });
+$('#revealSkip').addEventListener('click', () => { closeReveal(); location.replace('#/resultado'); });
+
+/* ---------- resultado ---------- */
+function renderResults() {
+  lastRank = rank();
+  const any = STEPS.some(s => sel[s.id].size);
+  $('#resTitle').textContent = any ? 'Esses combinam com você' : 'Os mais fortes liberados';
+  const chips = STEPS.flatMap((s, i) => [...sel[s.id]].map(k => `<a href="#/passo/${i + 1}">${esc(LABEL[k])}</a>`));
+  $('#picked').innerHTML = chips.length ? chips.join('') : '<a href="#/passo/1">Responder as perguntas</a>';
+  const [best, ...rest] = lastRank;
+  $('#best').innerHTML = best ? `
+    <a class="best-card" href="#/deck/${slug(best.d.n)}">
+      <span class="best-art">${art(best.d)}<i class="foil" aria-hidden="true"></i></span>
+      <span class="best-info">
+        <span class="best-top">${tierBadge(best.d)}${best.pct != null ? `<span class="match"><b>${best.pct}%</b> de afinidade</span>` : ''}</span>
+        <span class="best-name">${esc(best.d.n)}</span>
+        <ul class="tags">${tags(best.d, 6)}</ul>
+        <span class="best-desc">${esc(describe(best.d))}</span>
+        <span class="best-go">Ver deck e lista</span>
+      </span>
+    </a>` : '<p class="empty">Nenhum deck bate com tudo isso. Volte e tire uma ou duas opções.</p>';
+  $('#moreTitle').hidden = !rest.length;
+  $('#deckList').innerHTML = rest.slice(0, limit).map(({ d, pct }, i) => `
+    <li style="--d:${Math.min(i, 10) * 40}ms"><a class="row" href="#/deck/${slug(d.n)}">
+      ${art(d, 'row-art')}
+      <span class="row-main"><b>${esc(d.n)}</b><ul class="tags">${tags(d, 3)}</ul></span>
+      <span class="row-side">${pct != null ? `<b>${pct}%</b>` : ''}${tierBadge(d)}</span>
+    </a></li>`).join('');
+  $('#more').hidden = rest.length <= limit;
+}
+$('#showBanned').addEventListener('change', e => { showBanned = e.target.checked; limit = 12; renderResults(); });
+$('#more').addEventListener('click', () => { limit += 12; renderResults(); });
+
+/* ---------- página do deck ---------- */
+let fanStage = null, backTo = '#/';
+async function renderDetail(s) {
+  const d = BY_SLUG[s];
+  if (!d) { location.replace('#/'); return; }
+  const r = lastRank.find(x => x.d === d) || rank().find(x => x.d === d);
+  $('#dBar').textContent = d.n;
+  $('#dBack').href = backTo;
+  $('#dBody').innerHTML = `
+    <h1 id="dName">${esc(d.n)}</h1>
+    <div class="d-meta">${tierBadge(d)}${r?.pct != null ? `<span class="match"><b>${r.pct}%</b> de afinidade</span>` : ''}</div>
+    <ul class="tags big">${tags(d)}</ul>
+    <p class="d-desc">${esc(describe(d))}</p>
+    <dl class="facts">
+      <div><dt>Dificuldade</dt><dd>${stars(d.dif)} ${DIF[d.dif]}</dd></div>
+      <div><dt>Monstros</dt><dd>${esc(d.r.join(' e ') || '—')}</dd></div>
+      <div><dt>Atributo</dt><dd>${esc(ATTR[d.a] || '—')}</dd></div>
+    </dl>
+    ${d.k.length ? `<h2>Cartas-chave</h2><p class="keys">${d.k.map(esc).join(' · ')}</p>` : ''}
+    <div id="dList"><p class="loading">Carregando lista de exemplo…</p></div>`;
+  const list = await fetch(`lists/${s}.json`).then(r => r.ok ? r.json() : null).catch(() => null);
+  if (!document.getElementById('dList') || $('#dName')?.textContent !== d.n) return;
+  const keyIds = keyCards(d, list);
+  fallbackFan($('#fanStage .fallback-fan'), keyIds);
+  if (webgl) load3d().then(m => { if (m && !$('#detail').hidden && $('#dName')?.textContent === d.n) { fanStage?.dispose(); fanStage = m.fan($('#fanStage canvas'), keyIds); fanStage.ready.then(ok => ok && $('#fanStage').classList.add('live')); } });
+  $('#dList').innerHTML = list ? listHTML(list) : '<p class="loading">Não achamos uma lista de exemplo deste deck.</p>';
+}
+function keyCards(d, list) {
+  if (!list) return [d.cover];
+  const all = [...list.main, ...list.extra];
+  const ids = d.k.map(n => all.find(c => c[1] === n)?.[0]).filter(Boolean);
+  for (const c of list.main) if (ids.length < 5 && !ids.includes(c[0])) ids.push(c[0]);
+  return ids.slice(0, 5);
+}
+function listHTML(l) {
+  const count = a => a.reduce((n, c) => n + c[2], 0);
+  const grid = a => `<div class="cards">${a.map(([id, name, n]) => `<button type="button" class="c" data-id="${id}" aria-label="${esc(name)}, ${n} cópia${n > 1 ? 's' : ''}"><img src="${cardUrl(id, 200)}" alt="" loading="lazy" decoding="async">${n > 1 ? `<i>×${n}</i>` : ''}</button>`).join('')}</div>`;
+  // a API guarda empates como média (3.5 = 3º-4º) e cortes como o tamanho do corte (8, 16, 32)
+  const place = l.place === 1 ? 'Campeão' : l.place === 2 ? '2º lugar' : l.place ? `Top ${Math.ceil(l.place)}` : 'Top';
+  const date = l.date ? new Intl.DateTimeFormat('pt-BR', { timeZone: 'UTC' }).format(new Date(l.date)) : '';
+  return `
+    <h2>Lista de exemplo</h2>
+    <p class="src">${esc(place)}${l.players ? ` entre ${l.players}` : ''} · ${esc(l.event)} · ${esc(date)} · ${esc(l.format)}${l.player ? ` · por ${esc(l.player)}` : ''}</p>
+    ${l.old ? '<p class="warn">Lista antiga: tem cartas que mudaram de status na banlist atual.</p>' : ''}
+    <h3>Main Deck <span>${count(l.main)}</span></h3>${grid(l.main)}
+    ${l.extra.length ? `<h3>Extra Deck <span>${count(l.extra)}</span></h3>${grid(l.extra)}` : ''}
+    ${l.side.length ? `<details><summary>Side Deck <span>${count(l.side)}</span></summary>${grid(l.side)}</details>` : ''}
+    <a class="cta outline" href="${esc(l.url)}" target="_blank" rel="noopener">Ver esta lista no site <span aria-hidden="true">↗</span></a>`;
+}
+// carta ampliada
+const zoom = $('#zoom');
+document.addEventListener('click', e => {
+  const c = e.target.closest('.cards .c');
+  if (c) { zoom.querySelector('img').src = cardUrl(c.dataset.id); zoom.querySelector('img').alt = c.getAttribute('aria-label'); zoom.showModal(); }
 });
-$('#more').addEventListener('click', () => { limit += PAGE; render(); });
+zoom.addEventListener('click', () => zoom.close());
+$('#share').addEventListener('click', async () => {
+  const data = { title: document.title, text: `Olha esse deck: ${$('#dBar').textContent}`, url: location.href };
+  if (navigator.share) { try { await navigator.share(data); } catch { /* cancelado */ } return; }
+  await navigator.clipboard?.writeText(location.href);
+  $('#share').classList.add('copied'); setTimeout(() => $('#share').classList.remove('copied'), 1600);
+});
 
-// no celular, o atalho "Ver N decks" some quando os resultados já estão na tela
-let resultsInView = false;
-new IntersectionObserver(([e]) => {
-  resultsInView = e.isIntersecting || e.boundingClientRect.top < 0;
-  $('#jump').hidden = resultsInView || !GROUPS.some(g => sel[g.id].size);
-}).observe($('.results'));
+/* ---------- tier list ---------- */
+function renderTiers() {
+  if ($('#tierRows').childElementCount) return;
+  $('#tierRows').innerHTML = ['S', 'A', 'B', 'C', 'D'].map(t => `
+    <section class="tier-row"><h2 class="tier-tag t${t}">${t}<small>${t === 'S' ? 'proibido' : 'liberado'}</small></h2>
+      <div class="tier-decks">${DECKS.filter(d => d.t === t).map(d => `<a href="#/deck/${slug(d.n)}" title="${esc(d.n)}">${art(d)}<span>${esc(d.n)}</span></a>`).join('')}</div>
+    </section>`).join('');
+}
 
-renderGroups();
-render();
+/* ---------- rotas ---------- */
+const screens = ['intro', 'quiz', 'results', 'detail', 'tiers'];
+function show(id) {
+  screens.forEach(s => {
+    const el = document.getElementById(s), on = s === id;
+    if (el.hidden !== on) return;
+    el.hidden = !on;
+    if (on) { el.classList.remove('enter'); void el.offsetWidth; el.classList.add('enter'); }
+  });
+}
+function route() {
+  const h = location.hash || '#/';
+  const [, a, b] = h.match(/^#\/([^/]*)\/?(.*)$/) || [];
+  if (a !== 'revelar') closeReveal();
+  if (a !== 'deck') { fanStage?.dispose(); fanStage = null; $('#fanStage').classList.remove('live'); }
+  if (a === 'passo') { stopHero(); show('quiz'); showStep(Math.min(5, Math.max(1, Number(b) || 1))); }
+  else if (a === 'revelar') { stopHero(); show('results'); renderResults(); runReveal(); }
+  else if (a === 'resultado') { stopHero(); show('results'); renderResults(); backTo = '#/resultado'; }
+  else if (a === 'deck') { stopHero(); show('detail'); renderDetail(b); scrollTo(0, 0); }
+  else if (a === 'tier-list') { stopHero(); show('tiers'); renderTiers(); backTo = '#/tier-list'; scrollTo(0, 0); }
+  else { show('intro'); backTo = '#/'; startHero(heroIds); }
+  if (a !== 'deck' && a !== 'passo') scrollTo(0, 0);
+}
+addEventListener('hashchange', route);
+
+renderSteps();
+const heroIds = renderIntro();
+route();

@@ -55,7 +55,7 @@ for (const [tier, name, badge] of TIERS) {
   }
   if (!cards) { console.warn('SEM DADOS:', name); continue; }
   const core = cards.filter(c => c.per >= 40);
-  decks.push({ name, tier, badge, site: dt && site, lists: bd?.total || 1, core: core.length >= 12 ? core : cards });
+  decks.push({ name, tier, badge, site: dt && site, dtId: dt?._id, cover: dt?.card, lists: bd?.total || 1, core: core.length >= 12 ? core : cards });
   process.stdout.write('.');
 }
 
@@ -148,9 +148,7 @@ const t1 = cx[Math.floor(cx.length / 3)], t2 = cx[Math.floor((2 * cx.length) / 3
 
 const out = decks.map(d => ({
   n: d.name, t: d.tier, b: d.badge || '',
-  img: d.site === 'mdm'
-    ? `https://imgserv.duellinksmeta.com/v2/mdm/deck-type/${encodeURIComponent(d.name)}?portrait=true&width=240`
-    : `https://imgserv.yugiohmeta.com/v2/ygo/deck-type/${encodeURIComponent((ALIAS[d.name] || [d.name])[0])}?portrait=true&width=240`,
+  id: d.dtId, cover: d.cover, pend: /Pendulum/.test((CARD[d.cover]?.monsterType || []).join(' ')) ? 1 : 0,
   url: `${d.site === 'mdm' ? MDM : YGO}/tier-list/deck-types/${encodeURIComponent((d.site === 'ygo' && ALIAS[d.name]?.[0]) || d.name)}`,
   lv: Object.fromEntries(Object.entries(d.lv).filter(([, v]) => v)),
   r: d.races, a: d.attr, k: d.key,
