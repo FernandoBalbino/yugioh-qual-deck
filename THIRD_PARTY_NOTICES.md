@@ -3,6 +3,7 @@
 - **Yu-Gi-Oh!**, nomes de cartas e artes: © Kazuki Takahashi / Konami. Este é um site de fã, sem fins lucrativos e sem afiliação com a Konami.
 - **Imagens das cartas**: carregadas do servidor de imagens do [Yu-Gi-Oh! Meta](https://www.yugiohmeta.com) e do [Master Duel Meta](https://www.masterduelmeta.com) (Duel Links Meta LLC). Os recortes da arte em `art/` foram feitos a partir dessas imagens.
 - **Tier list, uso das cartas e deck lists de exemplo** (`data.js`, `lists/`): APIs públicas do Yu-Gi-Oh! Meta e do Master Duel Meta, consultadas em 19/12/2026. Cada lista mostra o jogador, o evento e o link da página original.
+- **Preços das cartas**: campo `usdPrice` da API do Yu-Gi-Oh! Meta (preços do TCGplayer). Cotação do dólar: [Frankfurter](https://frankfurter.dev), com dados do Banco Central Europeu. São estimativas; o site avisa que lojas brasileiras cobram valores diferentes.
 - **Three.js** r187 ([MIT](https://github.com/mrdoob/three.js/blob/dev/LICENSE)), carregado do jsDelivr.
 - **Manrope** ([SIL Open Font License 1.1](https://fonts.google.com/specimen/Manrope/license)), pelo Google Fonts.
 - **Verso das cartas** (`assets/back.webp`): verso oficial do TCG © Konami, a partir do arquivo [Back-EN.png do Yugipedia](https://yugipedia.com/wiki/File:Back-EN.png), reduzido para 600 px.

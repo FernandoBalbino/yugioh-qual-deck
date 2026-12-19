@@ -1,6 +1,6 @@
 # Qual deck combina com você? (Yu-Gi-Oh!)
 
-Site para quem está começando: seis toques sobre como a pessoa gosta de duelar (invocação, jeito de jogar, como lida com o oponente, tipos de carta, monstros e dificuldade) e o site mostra os decks que combinam com ela, com arte, tags, cartas-chave e uma deck list de exemplo de torneio.
+Site para quem está começando: sete toques sobre como a pessoa gosta de duelar (invocação, jeito de jogar, como lida com o oponente, tipos de carta, monstros, dificuldade e quanto quer gastar) e o site mostra os decks que combinam com ela, com arte, tags, cartas-chave, preço e uma deck list de exemplo de torneio (TCG ou OCG).
 
 - **Tier S** = Tier 1 a 3 do meta + variantes que usam o núcleo deles: proibidos no presencial (escondidos por padrão).
 - **A–D** = rogues liberados, do mais forte ao mais fraco.
@@ -10,7 +10,7 @@ Feito para o celular primeiro, com versão de desktop. As cartas 3D (abertura, r
 
 ## Rotas
 
-`#/` abertura · `#/passo/1`…`5` perguntas · `#/revelar` revelação 3D · `#/resultado` · `#/deck/<nome>` · `#/tier-list`. O botão voltar do celular funciona em todas, e o link de um deck pode ser compartilhado.
+`#/` abertura · `#/passo/1`…`7` perguntas · `#/revelar` revelação 3D · `#/resultado` · `#/deck/<nome>` · `#/tier-list`. O botão voltar do celular funciona em todas, e o link de um deck pode ser compartilhado.
 
 ## Dados
 
@@ -24,7 +24,9 @@ node scripts/art.mjs .     # art/<id>.webp: recorte da arte das capas e das opç
 - Para cada deck, o script lê as listas de torneio mais recentes (até 8 legais), tira as cartas genéricas (hand traps e cartas usadas por muitos decks) e marca as tags pelo tipo e pelo texto das cartas que sobram.
 - **Uma tag só fica se a lista de exemplo mostrada no site tiver uma carta que a justifique.** Essas cartas vão em `lists/<deck>.json` (campo `why`) e aparecem na página do deck em "Por que essas tags"; o script confere isso no fim e para com erro se alguma tag ficar sem carta.
 - A tier list do grupo fica na constante `TIERS`; a dificuldade de arquétipos clássicos, em `DIF`. Decks fora da tier list que usam o núcleo de um deck S também viram S.
-- Lista de exemplo: a legal mais recente, de preferência TCG. Sem lista legal, usa a mais nova e o site avisa que é antiga.
+- Só listas **TCG ou OCG** (a API do yugiohmeta é consultada com `genesys=false`). Lista de exemplo: a legal mais recente, de preferência TCG. Sem lista legal, usa a mais nova e o site avisa que é antiga.
+- Deck da tier list sem nenhuma lista TCG/OCG: as tags saem das listas do Master Duel, mas o site não mostra lista nem preço. Decks casuais sem lista TCG/OCG ficam de fora.
+- **Preço**: soma do Main e do Extra da lista de exemplo com o `usdPrice` de cada carta (versão mais barata no TCGplayer, segundo o yugiohmeta), convertido para real pela cotação do dia ([Frankfurter](https://frankfurter.dev), Banco Central Europeu). O site mostra também o preço sem as cartas genéricas.
 
 ## Publicação
 

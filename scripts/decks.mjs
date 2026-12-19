@@ -37,7 +37,10 @@ const TIERS = (`S|Elfnote|T1;S|Harpie/Amazoness|T1;S|Angelechy|T1;S|Sacred Beast
   + `;B|Dark Time Wizard;B|Invoked;B|Lunalight;B|Orcust;B|Phantom Knights;B|Ashtra;B|Sun God;B|R.B.;B|Destiny HERO;B|DoomZ;B|Mermail Atlantean;B|Rokket;B|Crystron Trains;B|Magnet Warrior;B|Cyber Dragon;B|Pendulum Magician;B|Regenesis;B|Runick;B|Umi`
   + `;C|Chimera;C|Odion;C|D/D/D;C|HEROs;C|Melffy;C|Memento;C|Stun;C|Tellarknight;C|Tenpai Dragon;C|Trirealm Rift;C|Azamina;C|Earth Machine;C|Gem-Knights;C|Phantom Knights Orcust;C|Pumpking Zombies;C|White Forest Azamina;C|Zenet;C|Banquet FTK;C|Dogmatika;C|Dragon Ruler;C|Exosister;C|Fiendsmith Control;C|K9;C|Kashtira;C|Kewl Tune;C|Marincess;C|Monarchs;C|Railway;C|Shaddoll;C|Snake-Eye;C|Voiceless Voice`
   + `;D|Code Talker;D|Dragon Link;D|Dragunity;D|Drytron;D|Endymion;D|Exodia;D|Galaxy Photon;D|Gimmick Puppet;D|GMX;D|Labrynth;D|Lightsworn;D|Predaplant;D|Purrely;D|Radiant Typhoon Zoodiac;D|Rescue-ACE;D|Ryzeal;D|Ryzeal Mitsurugi;D|Spright;D|Thunder Dragon;D|Vanquish Soul;D|Vanquish Soul K9;D|Warrior Combo;D|Ancient Gear;D|Arcana Force;D|Archfiend;D|Armed Dragon;D|B.E.S.;D|Blackwings;D|Bystial;D|Crystron;D|Cubic;D|Darklord;D|Dinomorphia;D|Dracoslayer;D|Enneacraft;D|Fire King;D|Fur Hire;D|Galaxy Tachyon;D|Ghostrick;D|Ghoti;D|Insect;D|Live☆Twin;D|Lunalight Tri-Brigade;D|Magical Musket;D|Magistus Charmer;D|Majespecter;D|Mekk-Knights;D|Melodious;D|Mikanko;D|Mimighoul;D|Nekroz;D|Odd-Eyes;D|Psychics;D|Reindsurm;D|Ryu-Ge;D|S-Force;D|Salamangreat;D|Speedroid;D|Spellbook;D|Springans;D|SPYRAL;D|Super Quant;D|Toybox White Forest;D|Utopia;D|Vaalmonica;D|Vendread;D|Volcanic;D|Winter Raven`).split(';').map(s => s.split('|'));
-const ALIAS = { 'Phantom Knights Orcust': ['Phantom Knight Orcust', 'Phantom Knights Orcust'] };
+// nomes alternativos tentados em ordem (o Master Duel Meta e o Yu-Gi-Oh! Meta às vezes chamam o mesmo deck de jeitos diferentes)
+const ALIAS = { 'Phantom Knights Orcust': ['Phantom Knight Orcust', 'Phantom Knights Orcust'], 'Fire King': ['Fire King', 'Pure Fire King'],
+  'Radiant Typhoon Zoodiac': ['Radiant Typhoon Zoodiac', 'Zoodiac Radiant Typhoon'], 'Magistus Charmer': ['Magistus Charmer', 'Magistus'],
+  'Ashtra Blitzclique': ['Ashtra Blitzclique', 'Blitzclique'], 'Toybox White Forest': ['Toybox White Forest', 'White Forest'] }; // os dois últimos só tinham listas Genesys
 // dificuldade conhecida de arquétipos clássicos; o resto sai do tamanho dos textos
 const DIF = { Labrynth: 1, Stun: 1, 'Gem-Knights': 1, Monarchs: 1, 'Ancient Gear': 1, Exosister: 1, Purrely: 1, 'Rescue-ACE': 1, 'Mekk-Knights': 1, Runick: 1, 'Fire King': 1, Melodious: 1, 'Vanquish Soul': 1, Kashtira: 1, Invoked: 1, Majespecter: 1, 'Fur Hire': 1, 'Tenpai Dragon': 1, Mimighoul: 1, 'Arcana Force': 1, Exodia: 2, 'Blue-Eyes': 2, 'Sky Striker': 2, Witchcrafter: 2, Unchained: 2, 'Phantom Knights': 2, Shaddoll: 2, Lunalight: 2, Rokket: 2, Utopia: 2, Resonators: 2, 'Thunder Dragon': 2, Ghostrick: 2, Speedroid: 2, Salamangreat: 2, Spright: 2, 'Cyber Dragon': 2, Zoodiac: 2, Vendread: 2, Darklord: 2, Predaplant: 2, 'K9': 2, Memento: 2, 'Live☆Twin': 2, 'S-Force': 2, Dinomorphia: 2, Bystial: 2, Railway: 2, 'Pendulum Magician': 3, 'Odd-Eyes': 3, Dracoslayer: 3, Tearlaments: 3, Branded: 3, 'Dragon Link': 3, 'Code Talker': 3, SPYRAL: 3, 'D/D/D': 3, Orcust: 3, 'Phantom Knights Orcust': 3, Blackwings: 3, Synchrons: 3, 'Super Quant': 3, Nekroz: 3, Dragunity: 3, Drytron: 3, 'Mermail Atlantean': 3, 'Galaxy Tachyon': 3, Lightsworn: 2, Dogmatika: 2 };
 
@@ -61,11 +64,13 @@ const trim = l => ({
 });
 async function lists(site, dt) {
   const key = site + ':' + dt.id;
+  if (cache.lists[key]?.some(l => l.gen)) delete cache.lists[key]; // cache antigo, de antes de tirar o Genesys
   if (!cache.lists[key]) {
     // cada site ordena de um jeito: yugiohmeta aceita sort[created]=-1, masterduelmeta aceita sort=-created
-    const j = await fetchJson(`${SITE[site]}/api/v1/top-decks?deckType=${dt.id}&limit=12&${site === 'mdm' ? 'sort=-created' : 'sort[created]=-1'}`);
+    // no yugiohmeta só TCG e OCG: listas do formato Genesys ficam de fora
+    const j = await fetchJson(`${SITE[site]}/api/v1/top-decks?deckType=${dt.id}&limit=12&${site === 'mdm' ? 'sort=-created' : 'sort[created]=-1&genesys=false'}`);
     if (!j) return [];
-    cache.lists[key] = j.filter(l => l.main?.length).map(trim);
+    cache.lists[key] = j.filter(l => l.main?.length && !l.genesys).map(trim);
   }
   return cache.lists[key];
 }
@@ -73,14 +78,14 @@ const legalOf = ls => ls.filter(l => !l.il && !l.inc && l.main.reduce((n, c) => 
 
 const decks = [];
 const seen = new Set();
-// decks da tier list: Yu-Gi-Oh! Meta primeiro; Master Duel Meta se lá não houver lista
+// decks da tier list: listas TCG/OCG do Yu-Gi-Oh! Meta; sem nenhuma, as do Master Duel Meta servem só para calcular as tags
 await pool(TIERS, 4, async ([tier, name, badge], i) => {
   const names = (ALIAS[name] || [name]).map(norm);
-  for (const site of ['ygo', 'mdm']) {
-    const dt = names.map(n => (site === 'ygo' ? YGO_DT : MDM_DT).get(n)).find(Boolean);
+  find: for (const site of ['ygo', 'mdm']) for (const n of names) {
+    const dt = (site === 'ygo' ? YGO_DT : MDM_DT).get(n);
     if (!dt) continue;
     const ls = await lists(site, dt);
-    if (ls.length) { decks[i] = { name, tier, badge: badge || '', site, dt, ls }; break; }
+    if (ls.length) { decks[i] = { name, tier, badge: badge || '', site, dt, ls, nolist: site === 'mdm' }; break find; }
   }
   if (!decks[i]) console.warn('SEM LISTA:', name);
   names.forEach(n => seen.add(n)); seen.add(norm(name));
@@ -88,10 +93,10 @@ await pool(TIERS, 4, async ([tier, name, badge], i) => {
 assert.equal(decks.filter(Boolean).length, TIERS.length, 'todo deck da tier list precisa de lista');
 console.log('tier list ok; buscando o resto…');
 
-// todo o resto que tenha lista legal ou recente (desde 2025) entra como casual
+// todo o resto que tenha lista TCG/OCG legal ou recente (desde 2025) entra como casual
 const SKIP = /^(other|others|unknown|misc|rogue|test|untitled|deck|n\/a)$/i;
 const extra = [];
-for (const site of ['ygo', 'mdm']) {
+for (const site of ['ygo']) {
   for (const dt of cache.dt[site]) {
     const n = norm(dt.name);
     if (!n || seen.has(n) || SKIP.test(dt.name.trim())) continue;
@@ -120,9 +125,10 @@ for (const d of decks) {
 }
 
 // ---------- 4. detalhes das cartas ----------
-const ids = [...new Set(decks.flatMap(d => d.use.concat(d.ex).flatMap(l => [...l.main, ...l.extra, ...l.side].map(c => c[0]))))].filter(id => !cache.cards[id]);
+const ids = [...new Set(decks.flatMap(d => d.use.concat(d.ex).flatMap(l => [...l.main, ...l.extra, ...l.side].map(c => c[0]))))].filter(id => !cache.cards[id] || !('p' in cache.cards[id]));
 const keep = c => ({ n: c.name, t: c.type, mt: c.monsterType || [], r: c.race || '', a: c.attribute || '', atk: c.atk ?? null, lv: c.level ?? null,
-  x: (c.description || '') + ' ' + (c.pendulumEffect || ''), ht: c.handtrap ? 1 : 0, fg: c.floodgate ? 1 : 0 });
+  x: (c.description || '') + ' ' + (c.pendulumEffect || ''), ht: c.handtrap ? 1 : 0, fg: c.floodgate ? 1 : 0,
+  p: c.usdPrice ?? null, tcg: c.tcgRelease ? 1 : 0 }); // p = preço do TCGplayer (US$) na versão mais barata
 const batches = []; for (let i = 0; i < ids.length; i += 40) batches.push(ids.slice(i, i + 40));
 await pool(batches, 3, async b => { for (const c of (await fetchJson(`${SITE.ygo}/api/v1/cards?_id[$in]=${b.join(',')}`)) || []) cache.cards[c._id] = keep(c); });
 const miss = ids.filter(id => !cache.cards[id]); const mb = []; for (let i = 0; i < miss.length; i += 40) mb.push(miss.slice(i, i + 40));
@@ -273,6 +279,23 @@ for (const d of decks) {
 const cx = decks.map(d => d.complexity).sort((a, b) => a - b);
 const t1 = cx[Math.floor(cx.length / 3)], t2 = cx[Math.floor((2 * cx.length) / 3)];
 
+// ---------- preço: Main + Extra da lista de exemplo, cada carta na versão mais barata do TCGplayer ----------
+for (const d of decks) {
+  if (d.nolist) continue;
+  const words = d.name.toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length >= 4);
+  // genérica = hand trap ou carta do núcleo de muitos decks (a mesma regra do passo 5); dá pra trocar por opções baratas
+  const generic = c => (c.ht || deckCount.get(c.id) >= STAPLE_MIN) && !words.some(w => c.n.toLowerCase().includes(w));
+  let usd = 0, own = 0, np = 0; const each = [];
+  for (const [id, amt] of [...d.ex.main, ...d.ex.extra]) {
+    const c = CARD[id];
+    if (c?.p != null && c.tcg) { usd += c.p * amt; const g = generic({ ...c, id }); if (!g) own += c.p * amt; each.push([c.n, c.p, amt, g ? 1 : 0]); } else np += amt; // np = cartas sem preço (ex.: só saíram no OCG)
+  }
+  d.usd = Math.round(usd); d.uo = Math.round(own); d.np = np;
+  d.top = each.sort((a, b) => b[1] * b[2] - a[1] * a[2]).slice(0, 3);
+}
+const fx = await fetchJson('https://api.frankfurter.dev/v1/latest?base=USD&symbols=BRL'); // cotação do Banco Central Europeu
+assert(fx?.rates?.BRL > 0, 'sem cotação do dólar');
+
 // variantes de deck proibido (usam o núcleo de um S) também são proibidas, como na tier list do grupo
 const S_CORE = /\b(Elfnote|Harpie|Amazoness|Angelechy|Sacred Beasts?|Branded|Yummy|Artmage|Toon|Chaos Ritual|Unchained|Blitzclique|Raise Moon|Rikka|Synchrons?|Dracotail)\b/i;
 const promoted = decks.filter(d => d.tier === 'E' && S_CORE.test(d.name));
@@ -292,8 +315,10 @@ for (const d of decks) {
   assert(!slugs.has(s), 'nome repetido: ' + d.name); slugs.add(s);
   const e = d.ex, name = id => CARD[id]?.n || e.names[id] || id;
   const row = ([id, amt]) => [id, name(id), amt];
-  writeFileSync(new URL(s + '.json', LISTS), JSON.stringify({
-    deck: d.name, player: e.au, event: e.ev, place: e.pl, players: e.pp, date: e.d, old: e.il ? 1 : 0,
+  // sem lista TCG/OCG: as tags vêm das listas do Master Duel, mas nenhuma lista é mostrada
+  if (d.nolist) writeFileSync(new URL(s + '.json', LISTS), JSON.stringify({ deck: d.name, nolist: 1, analysed: d.use.length, why: d.why }));
+  else writeFileSync(new URL(s + '.json', LISTS), JSON.stringify({
+    deck: d.name, player: e.au, event: e.ev, place: e.pl, players: e.pp, date: e.d, old: e.il ? 1 : 0, price: { usd: d.usd, own: d.uo, np: d.np, top: d.top },
     format: e.gen ? 'Genesys' : e.ocg ? 'OCG' : d.site === 'mdm' ? 'Master Duel' : 'TCG',
     url: SITE[d.site] + '/top-decks' + e.url, analysed: d.use.length,
     main: e.main.map(row), extra: e.extra.map(row), side: e.side.map(row), why: d.why,
@@ -306,6 +331,7 @@ for (const d of decks) {
     r: d.races, a: d.attr, k: d.key,
     dif: DIF[d.name] || (d.complexity <= t1 ? 1 : d.complexity <= t2 ? 2 : 3),
     lists: d.recent, old: legalOf(d.ls).length ? 0 : 1,
+    ...(d.nolist ? { nl: 1 } : { usd: d.usd, uo: d.uo, np: d.np }),
   });
 }
 
@@ -320,6 +346,7 @@ const UI = {
   virar: 'Book of Moon', enfraquecer: 'Shrink', posicao: 'Enemy Controller', mao: 'Delinquent Duo', moinho: 'Needle Worm', gyhate: 'D.D. Crow', bloquear: 'Negate Attack',
   equip: 'Axe of Despair', campo: 'Yami', continuas: 'Messenger of Peace', contra: 'Seven Tools of the Bandit', inafetado: null, protecao: null,
   vida: 'Dian Keto the Cure Master', pagar: 'Premature Burial', contadores: 'Royal Magical Library', descarte: 'Graceful Charity',
+  fisico: 'Pot of Greed', digital: 'Firewall Dragon',
   dif1: 'Kuriboh', dif2: 'Dark Magician Girl', dif3: 'Exodia the Forbidden One', hero: 'Blue-Eyes White Dragon',
 };
 async function byName(n) {
@@ -353,7 +380,7 @@ for (const r of RACES) {
   if (card) race[r] = [card[0], card[1], ds.length];
 }
 
-writeFileSync(new URL('../data.js', import.meta.url), `// gerado por scripts/decks.mjs em ${new Date().toISOString().slice(0, 10)}\nwindow.DECKS = ${JSON.stringify(out)};\n`);
+writeFileSync(new URL('../data.js', import.meta.url), `// gerado por scripts/decks.mjs em ${new Date().toISOString().slice(0, 10)}\nwindow.DECKS = ${JSON.stringify(out)};\nwindow.FX = ${JSON.stringify({ brl: fx.rates.BRL, date: fx.date })};\n`);
 writeFileSync(new URL('../cards.js', import.meta.url), `// gerado por scripts/decks.mjs\nwindow.UI_CARDS = ${JSON.stringify(ui)};\nwindow.RACE_CARDS = ${JSON.stringify(race)};\n`);
 save();
 
@@ -361,9 +388,20 @@ save();
 for (const d of out) {
   const l = JSON.parse(readFileSync(new URL(slug(d.n) + '.json', LISTS), 'utf8'));
   for (const k of Object.keys(d.lv)) if (k !== 'Main') assert(l.why[k]?.length, `${d.n}: tag ${k} sem carta na lista`);
-  if (d.lv.Ritual) assert([...l.main, ...l.extra].some(([id]) => CARD[id] && (CARD[id].mt.includes('Ritual') || CARD[id].r === 'Ritual' || /Ritual Summon/i.test(CARD[id].x))), d.n + ': Ritual sem carta de Ritual');
+  if (!d.nl) assert(['TCG', 'OCG'].includes(l.format), `${d.n}: lista ${l.format}`); // só TCG ou OCG aparece no site
+  if (d.lv.Ritual && !d.nl) assert([...l.main, ...l.extra].some(([id]) => CARD[id] && (CARD[id].mt.includes('Ritual') || CARD[id].r === 'Ritual' || /Ritual Summon/i.test(CARD[id].x))), d.n + ': Ritual sem carta de Ritual');
 }
 const count = k => out.filter(d => d.lv[k]).length;
 console.log(`${out.length} decks (${out.filter(d => d.t === 'E').length} casuais), ${Object.keys(ui).length} cartas de opção, ${Object.keys(race).length} tipos de monstro`);
 console.log(Object.keys(RULES).concat('Main').map(k => `${k}:${count(k)}`).join(' '));
 for (const n of ['Dogmatika', 'Blue-Eyes', 'Nekroz', 'Exodia', 'Monarchs']) { const d = out.find(x => x.n === n); if (d) console.log(n, JSON.stringify(d.lv), d.r.join('/'), '|', d.k.join(', ')); }
+const brl = d => Math.round(d.usd * fx.rates.BRL);
+const liberados = out.filter(d => d.t !== 'S' && !d.nl);
+console.log(`dólar R$ ${fx.rates.BRL} (${fx.date}); sem lista TCG/OCG: ${out.filter(d => d.nl).map(d => d.t + ':' + d.n).join(', ')}`);
+console.log('liberados por preço (R$):', [150, 300, 600, 1000, 2000].map(v => `até ${v}: ${liberados.filter(d => brl(d) <= v).length}`).join(' · '), `· total ${liberados.length}`);
+console.log('mais baratos:', [...liberados].sort((a, b) => a.usd - b.usd).slice(0, 12).map(d => `${d.n} R$${brl(d)}${d.np ? `(+${d.np} sem preço)` : ''}`).join(', '));
+console.log('sem as genéricas:', [150, 300, 600].map(v => `até ${v}: ${liberados.filter(d => d.uo * fx.rates.BRL <= v).length}`).join(' · '));
+for (const n of ['Sky Striker', 'Mitsurugi', 'X-Saber', 'Branded', 'Runick', 'Vanquish Soul', 'Centur-Ion', 'Tenpai Dragon', 'Purrely', 'Dark World', 'Fire King', 'Labrynth']) {
+  const d = out.find(x => x.n === n);
+  console.log(n, d ? (d.nl ? 'sem lista' : `${d.t} lista R$${brl(d)} · sem genéricas R$${Math.round(d.uo * fx.rates.BRL)}`) : '—');
+}
