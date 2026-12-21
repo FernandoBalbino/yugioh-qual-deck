@@ -424,11 +424,14 @@ const PRINTER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 function printHTML(l) {
   const n = printableRows(l).reduce((t, r) => t + r.n, 0);
   if (!n) return '';
-  return `<button type="button" class="cta print-btn" id="printDeck">${PRINTER}Imprimir deck</button>
-    <p class="src print-note">PDF A4 em Full HD com o Main e o Extra Deck (${n} cartas), a 102,5% do tamanho oficial para sobrar margem no corte. Cartas em português quando existem; as outras, em inglês. Feito pelo <a href="${PROXIES}" target="_blank" rel="noopener">YGO Proxies</a>.</p>`;
+  return `<div class="print-btns"><button type="button" class="cta print-btn" id="printDeck" data-print="hd">${PRINTER}Imprimir deck</button>
+    <button type="button" class="cta outline print-btn" data-print="4k">${PRINTER}Imprimir em 4K</button></div>
+    <p class="src print-note">PDF A4 com o Main e o Extra Deck (${n} cartas), a 102,5% do tamanho oficial para sobrar margem no corte. Cartas em português quando existem; as outras, em inglês. <b>Imprimir deck</b> sai em Full HD. <b>Imprimir em 4K</b> gera todas as cartas a ~1.200 dpi: o PDF fica cerca de 2× maior e demora mais. Feito pelo <a href="${PROXIES}" target="_blank" rel="noopener">YGO Proxies</a>.</p>`;
 }
 const printing = $('#printing');
-let printJob = null, pdfUrl = null;
+let printJob = null, pdfUrl = null, printQuality = 'hd';
+// sair da página no meio joga o PDF fora: o navegador pergunta antes de fechar
+addEventListener('beforeunload', e => { if (printJob) { e.preventDefault(); e.returnValue = ''; } });
 function printView(state, title, label, note, actions) {
   printing.classList.toggle('done', state === 'done');
   printing.classList.toggle('fail', state === 'fail');
@@ -442,26 +445,27 @@ function savePdf(url, file) {
   a.href = url; a.download = file;
   document.body.appendChild(a); a.click(); a.remove();
 }
-async function printDeck() {
+const printButtons = on => document.querySelectorAll('[data-print]').forEach(b => { b.disabled = !on; });
+async function printDeck(quality = printQuality) {
   const list = shownList;
   if (!list || printJob) return;
+  printQuality = quality;
   const job = printJob = new AbortController();
-  const btn = $('#printDeck');
-  if (btn) btn.disabled = true;
+  printButtons(false);
   if (pdfUrl) { URL.revokeObjectURL(pdfUrl); pdfUrl = null; }
   printing.style.setProperty('--p', 0);
-  printView('load', 'Baixando deck…', 'Buscando as cartas no YGO Proxies…',
-    'A primeira vez que uma carta é gerada leva alguns segundos; depois ela sai na hora.',
+  printView('load', quality === '4k' ? 'Baixando deck em 4K…' : 'Baixando deck…', 'Buscando as cartas no YGO Proxies…',
+    `<b class="p-stay">Não saia nem feche esta página até o PDF baixar.</b> A primeira vez que uma carta é gerada leva alguns segundos${quality === '4k' ? ' (no 4K, um pouco mais)' : ''}; depois ela sai na hora.`,
     '<button type="button" class="cta ghost" data-p="cancel">Cancelar</button>');
   if (!printing.open) printing.showModal();
   try {
-    const res = await buildDeckPdf(list, { signal: job.signal, onProgress: p => {
+    const res = await buildDeckPdf(list, { signal: job.signal, quality, onProgress: p => {
       if (job.signal.aborted) return;
       $('#pLabel').textContent = p.label;
       printing.style.setProperty('--p', p.done / Math.max(1, p.total));
     } });
     if (job.signal.aborted) return;
-    const file = `${slug(list.deck)}-proxies.pdf`;
+    const file = `${slug(list.deck)}-proxies${quality === '4k' ? '-4k' : ''}.pdf`;
     pdfUrl = URL.createObjectURL(new Blob([res.bytes], { type: 'application/pdf' }));
     savePdf(pdfUrl, file);
     const left = res.skipped.length ? `<p class="warn">Ficaram de fora porque o YGO Proxies não conseguiu gerar: ${res.skipped.map(esc).join(', ')}.</p>` : '';
@@ -475,16 +479,16 @@ async function printDeck() {
       '<button type="button" class="cta" data-p="retry">Tentar de novo</button><button type="button" class="cta ghost" data-p="close">Fechar</button>');
   } finally {
     if (printJob === job) printJob = null;
-    if (btn) btn.disabled = false;
+    printButtons(true);
   }
 }
-document.addEventListener('click', e => { if (e.target.closest('#printDeck')) printDeck(); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-print]'); if (b) printDeck(b.dataset.print); });
 $('#pActions').addEventListener('click', e => {
   const act = e.target.closest('[data-p]')?.dataset.p;
   if (act === 'cancel' || act === 'close') printing.close();
   else if (act === 'retry') printDeck();
 });
-printing.addEventListener('close', () => { printJob?.abort(); printJob = null; const b = $('#printDeck'); if (b) b.disabled = false; });
+printing.addEventListener('close', () => { printJob?.abort(); printJob = null; printButtons(true); });
 
 // carta ampliada
 const zoom = $('#zoom');

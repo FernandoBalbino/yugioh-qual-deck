@@ -1,7 +1,8 @@
-// Botão "Imprimir deck": monta o PDF da lista de exemplo com o motor do YGO Proxies (ygoproxies.vercel.app).
-// Só Main + Extra Deck. Cada carta vem em HD em português (Emula Animes) quando existe; senão, gerada pelo
-// YGO Proxies em português e, sem tradução, em inglês. As imagens são as de impressão (q=hd) e entram no PDF
-// sem recompressão. Grade e marcas de corte iguais ao "Baixar PDF Full HD" do YGO Proxies, com as cartas a 102,5%.
+// Botões "Imprimir deck" e "Imprimir em 4K": montam o PDF da lista de exemplo com o motor do YGO Proxies
+// (ygoproxies.vercel.app). Só Main + Extra Deck. Full HD: cada carta vem em HD em português (Emula Animes, 813 px)
+// quando existe; senão, gerada pelo YGO Proxies (1626 px) em português e, sem tradução, em inglês. 4K: todas as
+// cartas geradas pelo YGO Proxies em 2788 × 4064 (~1.200 dpi), com molduras e artes ampliadas. As imagens entram
+// no PDF sem recompressão. Grade e marcas de corte iguais ao "Baixar PDF Full HD" do YGO Proxies, com as cartas a 102,5%.
 export const PROXIES = window.YGO_PROXIES || 'https://ygoproxies.vercel.app';
 const PDF_LIB = 'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.esm.min.js';
 
@@ -11,19 +12,22 @@ const SHEET = { width: 210, height: 297 }; // A4
 const SCALE = 1.025;
 const CARD = { width: 59 * SCALE, height: 86 * SCALE };
 const MARGIN = 5, GAP = 1;
-const PARALLEL = 6;
+const PARALLEL = { hd: 6, '4k': 3 }; // no 4K cada carta nova leva alguns segundos no servidor
 
 /** Cartas do Main e do Extra Deck, na ordem da lista: [{ code, name, n }]. */
 export function printableRows(list) {
   return [...(list.main || []), ...(list.extra || [])].map(([, name, n, code]) => ({ code, name, n })).filter(r => r.code);
 }
 
-// versão de cada carta: HD em português > arte da própria lista (arte alternativa) > a primeira que o YGO Proxies oferece
-function pickVariant(card, code) {
-  return card.variants.find(v => v.kind === 'hd') || card.variants.find(v => v.key === `art:${code}`) || card.variants[0];
+// versão de cada carta: HD em português > arte da própria lista (arte alternativa) > a primeira que o YGO Proxies oferece.
+// No 4K a carta HD em português fica para o fim: ela tem só 813 px de largura.
+const artOf = (card, code) => card.variants.find(v => v.key === `art:${code}`) || card.variants.find(v => v.kind === 'art');
+function pickVariant(card, code, quality) {
+  const hd = card.variants.find(v => v.kind === 'hd');
+  return (quality === '4k' ? artOf(card, code) || hd : hd || artOf(card, code)) || card.variants[0];
 }
-// o YGO Proxies devolve o endereço da miniatura; o de impressão é o mesmo com q=hd (mantém a versão do gerador no endereço)
-const hdUrl = thumb => PROXIES + thumb.replace(/([?&])q=preview\b/, '$1q=hd');
+// o YGO Proxies devolve o endereço da miniatura; o de impressão é o mesmo com q=hd ou q=4k (mantém a versão do gerador)
+const printUrl = (thumb, quality) => PROXIES + thumb.replace(/([?&])q=preview\b/, `$1q=${quality}`);
 
 async function getJson(url, signal) {
   const r = await fetch(url, { signal });
@@ -56,7 +60,7 @@ function cropMarks(page, x, y, w, h, rgb) {
  * Monta o PDF. onProgress({ done, total, label }) a cada carta.
  * Devolve { bytes, cards, pages, skipped: [nomes que ficaram de fora] }.
  */
-export async function buildDeckPdf(list, { signal, onProgress } = {}) {
+export async function buildDeckPdf(list, { signal, onProgress, quality = 'hd' } = {}) {
   const rows = printableRows(list);
   if (!rows.length) throw new Error('Esta lista não tem cartas para imprimir.');
   const libReady = import(PDF_LIB);
@@ -71,9 +75,9 @@ export async function buildDeckPdf(list, { signal, onProgress } = {}) {
   const nameOf = new Map();
   for (const r of rows) {
     const card = byId.get(data.lookup?.[r.code] ?? r.code);
-    const v = card?.isSupported && card.variants.length ? pickVariant(card, r.code) : null;
+    const v = card?.isSupported && card.variants.length ? pickVariant(card, r.code, quality) : null;
     if (!v) { skipped.push(r.name); continue; }
-    const url = hdUrl(v.thumbUrl);
+    const url = printUrl(v.thumbUrl, quality);
     nameOf.set(url, r.name);
     for (let i = 0; i < r.n; i++) copies.push(url);
   }
@@ -88,7 +92,7 @@ export async function buildDeckPdf(list, { signal, onProgress } = {}) {
   const images = new Map();
   let done = 0, next = 0;
   onProgress?.({ done, total: unique.length, label: `Carta 0 de ${unique.length}` });
-  await Promise.all(Array.from({ length: Math.min(PARALLEL, unique.length) }, async () => {
+  await Promise.all(Array.from({ length: Math.min(PARALLEL[quality] || 6, unique.length) }, async () => {
     while (next < unique.length) {
       const url = unique[next++];
       try {

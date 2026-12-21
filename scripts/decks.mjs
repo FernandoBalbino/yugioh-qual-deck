@@ -40,7 +40,8 @@ const TIERS = (`S|Elfnote|T1;S|Harpie/Amazoness|T1;S|Angelechy|T1;S|Sacred Beast
 // nomes alternativos tentados em ordem (o Master Duel Meta e o Yu-Gi-Oh! Meta às vezes chamam o mesmo deck de jeitos diferentes)
 const ALIAS = { 'Phantom Knights Orcust': ['Phantom Knight Orcust', 'Phantom Knights Orcust'], 'Fire King': ['Fire King', 'Pure Fire King'],
   'Radiant Typhoon Zoodiac': ['Radiant Typhoon Zoodiac', 'Zoodiac Radiant Typhoon'], 'Magistus Charmer': ['Magistus Charmer', 'Magistus'],
-  'Ashtra Blitzclique': ['Ashtra Blitzclique', 'Blitzclique'], 'Toybox White Forest': ['Toybox White Forest', 'White Forest'] }; // os dois últimos só tinham listas Genesys
+  'Ashtra Blitzclique': ['Ashtra Blitzclique', 'Blitzclique'], 'Toybox White Forest': ['Toybox White Forest', 'White Forest'],
+  'Angelechy Blitzclique': ['Angelechy Blitzclique', 'Blitzclique'] }; // os três últimos só tinham listas Genesys
 // dificuldade conhecida de arquétipos clássicos; o resto sai do tamanho dos textos
 const DIF = { Labrynth: 1, Stun: 1, 'Gem-Knights': 1, Monarchs: 1, 'Ancient Gear': 1, Exosister: 1, Purrely: 1, 'Rescue-ACE': 1, 'Mekk-Knights': 1, Runick: 1, 'Fire King': 1, Melodious: 1, 'Vanquish Soul': 1, Kashtira: 1, Invoked: 1, Majespecter: 1, 'Fur Hire': 1, 'Tenpai Dragon': 1, Mimighoul: 1, 'Arcana Force': 1, Exodia: 2, 'Blue-Eyes': 2, 'Sky Striker': 2, Witchcrafter: 2, Unchained: 2, 'Phantom Knights': 2, Shaddoll: 2, Lunalight: 2, Rokket: 2, Utopia: 2, Resonators: 2, 'Thunder Dragon': 2, Ghostrick: 2, Speedroid: 2, Salamangreat: 2, Spright: 2, 'Cyber Dragon': 2, Zoodiac: 2, Vendread: 2, Darklord: 2, Predaplant: 2, 'K9': 2, Memento: 2, 'Live☆Twin': 2, 'S-Force': 2, Dinomorphia: 2, Bystial: 2, Railway: 2, 'Pendulum Magician': 3, 'Odd-Eyes': 3, Dracoslayer: 3, Tearlaments: 3, Branded: 3, 'Dragon Link': 3, 'Code Talker': 3, SPYRAL: 3, 'D/D/D': 3, Orcust: 3, 'Phantom Knights Orcust': 3, Blackwings: 3, Synchrons: 3, 'Super Quant': 3, Nekroz: 3, Dragunity: 3, Drytron: 3, 'Mermail Atlantean': 3, 'Galaxy Tachyon': 3, Lightsworn: 2, Dogmatika: 2 };
 
@@ -72,8 +73,10 @@ async function lists(site, dt) {
     if (!j) return [];
     cache.lists[key] = j.filter(l => l.main?.length && !l.genesys).map(trim);
   }
-  return cache.lists[key];
+  return cache.lists[key].filter(l => !isGenesys(l));
 }
+// o yugiohmeta nem sempre marca o Genesys na lista: o nome do torneio e o endereço dizem (ex.: "Genesys YCS Houston 2026")
+const isGenesys = l => l.gen || /genesys/i.test(`${l.ev} ${l.url}`);
 const legalOf = ls => ls.filter(l => !l.il && !l.inc && l.main.reduce((n, c) => n + c[1], 0) >= 40).sort((a, b) => b.d.localeCompare(a.d));
 
 const decks = [];
@@ -390,6 +393,7 @@ for (const d of out) {
   const l = JSON.parse(readFileSync(new URL(slug(d.n) + '.json', LISTS), 'utf8'));
   for (const k of Object.keys(d.lv)) if (k !== 'Main') assert(l.why[k]?.length, `${d.n}: tag ${k} sem carta na lista`);
   if (!d.nl) assert(['TCG', 'OCG'].includes(l.format), `${d.n}: lista ${l.format}`); // só TCG ou OCG aparece no site
+  if (!d.nl) assert(!/genesys/i.test(`${l.event} ${l.url}`), `${d.n}: lista do Genesys`);
   if (d.lv.Ritual && !d.nl) assert([...l.main, ...l.extra].some(([id]) => CARD[id] && (CARD[id].mt.includes('Ritual') || CARD[id].r === 'Ritual' || /Ritual Summon/i.test(CARD[id].x))), d.n + ': Ritual sem carta de Ritual');
 }
 const count = k => out.filter(d => d.lv[k]).length;
