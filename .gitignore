@@ -1,3 +1,8 @@
 scripts/.cache.json
 node_modules/
 scripts/.cache-api.json
+
+# vídeo do modal: capturas e arquivos de trabalho
+scripts/video/.cap/
+scripts/video/.out/
+scripts/video/Manrope.ttf

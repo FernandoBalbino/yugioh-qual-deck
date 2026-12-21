@@ -425,7 +425,7 @@ function printHTML(l) {
   const n = printableRows(l).reduce((t, r) => t + r.n, 0);
   if (!n) return '';
   return `<button type="button" class="cta print-btn" id="printDeck">${PRINTER}Imprimir deck</button>
-    <p class="src print-note">PDF A4 em Full HD com o Main e o Extra Deck (${n} cartas), no tamanho oficial. Cartas em português quando existem; as outras, em inglês. Feito pelo <a href="${PROXIES}" target="_blank" rel="noopener">YGO Proxies</a>.</p>`;
+    <p class="src print-note">PDF A4 em Full HD com o Main e o Extra Deck (${n} cartas), a 102,5% do tamanho oficial para sobrar margem no corte. Cartas em português quando existem; as outras, em inglês. Feito pelo <a href="${PROXIES}" target="_blank" rel="noopener">YGO Proxies</a>.</p>`;
 }
 const printing = $('#printing');
 let printJob = null, pdfUrl = null;
@@ -537,3 +537,13 @@ addEventListener('hashchange', route);
 renderSteps();
 const heroIds = renderIntro();
 route();
+
+/* ---------- vídeo de abertura: mostra como baixar um deck pela tier list ---------- */
+// abre sempre que alguém entra no site; só fecha no X (Esc e toque fora não fecham)
+const introDlg = $('#introVideo'), introVid = $('#ivVideo');
+introDlg.addEventListener('cancel', e => e.preventDefault());
+$('#ivClose').addEventListener('click', () => introDlg.close());
+introDlg.addEventListener('close', () => { introVid.pause(); document.body.classList.remove('video-lock'); });
+introDlg.showModal();
+document.body.classList.add('video-lock');
+introVid.play().catch(() => { introVid.controls = true; }); // autoplay bloqueado (modo economia): mostra o play

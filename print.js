@@ -1,13 +1,15 @@
 // Botão "Imprimir deck": monta o PDF da lista de exemplo com o motor do YGO Proxies (ygoproxies.vercel.app).
 // Só Main + Extra Deck. Cada carta vem em HD em português (Emula Animes) quando existe; senão, gerada pelo
 // YGO Proxies em português e, sem tradução, em inglês. As imagens são as de impressão (q=hd) e entram no PDF
-// sem recompressão. Grade, tamanho e marcas de corte iguais ao "Baixar PDF Full HD" do YGO Proxies.
+// sem recompressão. Grade e marcas de corte iguais ao "Baixar PDF Full HD" do YGO Proxies, com as cartas a 102,5%.
 export const PROXIES = window.YGO_PROXIES || 'https://ygoproxies.vercel.app';
 const PDF_LIB = 'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.esm.min.js';
 
 const MM = 72 / 25.4; // mm -> pontos do PDF
 const SHEET = { width: 210, height: 297 }; // A4
-const CARD = { width: 59, height: 86 }; // tamanho oficial
+// 102,5% do tamanho oficial (59 × 86 mm): sobra margem para o corte à mão, que costuma comer um pouco da borda
+const SCALE = 1.025;
+const CARD = { width: 59 * SCALE, height: 86 * SCALE };
 const MARGIN = 5, GAP = 1;
 const PARALLEL = 6;
 

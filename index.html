@@ -129,6 +129,21 @@
     <div class="p-actions" id="pActions"></div>
   </dialog>
 
+  <!-- Vídeo de abertura: como baixar um deck pela tier list. Abre sempre ao entrar e só fecha no X. -->
+  <dialog class="intro-video" id="introVideo" aria-labelledby="ivTitle" aria-describedby="ivSub" closedby="none">
+    <div class="iv-box" tabindex="-1" autofocus>
+      <div class="iv-head">
+        <div>
+          <h2 id="ivTitle">Baixe um deck em 3 toques</h2>
+          <p id="ivSub">Tier list → escolha o deck → Imprimir deck</p>
+        </div>
+        <button type="button" class="circle iv-close" id="ivClose" aria-label="Fechar vídeo"><span aria-hidden="true">×</span></button>
+      </div>
+      <video id="ivVideo" src="assets/tutorial.mp4" poster="assets/tutorial-poster.jpg" muted loop playsinline preload="auto"
+        aria-label="Vídeo: na página inicial, toque em Tier list, escolha um deck, desça até Imprimir deck e espere o PDF baixar"></video>
+    </div>
+  </dialog>
+
   <script src="data.js"></script>
   <script src="cards.js"></script>
   <script type="module" src="app.js"></script>

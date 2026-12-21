@@ -350,3 +350,22 @@ h1, h2, h3 { margin: 0; letter-spacing: -.025em; line-height: 1.08; text-wrap: b
 .p-actions .cta { height: 54px; box-shadow: none; }
 .p-actions .cta.ghost { background: var(--soft); }
 .printing.done #pNote, .printing.fail #pNote { margin-top: 10px; }
+
+/* ---------- vídeo de abertura (como baixar um deck) ---------- */
+body.video-lock { overflow: hidden; }
+.intro-video { border: 0; padding: 10px; border-radius: 26px; background: var(--card); color: var(--ink); max-width: calc(100vw - 16px); max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); overflow: hidden; box-shadow: 0 30px 80px rgba(0, 0, 0, .4); }
+.intro-video::backdrop { background: rgba(10, 10, 12, .84); }
+.intro-video[open] { animation: iv-in .35s var(--ease) both; }
+@keyframes iv-in { from { opacity: 0; transform: translateY(14px) scale(.98); } }
+.iv-box { display: grid; gap: 10px; }
+/* o cabeçalho não alarga a caixa: a largura vem do vídeo */
+.iv-head { width: 0; min-width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 2px 0 0 8px; }
+.iv-head h2 { font-size: 19px; font-weight: 800; letter-spacing: -.03em; }
+.iv-head p { margin: 3px 0 0; font-size: 13px; font-weight: 700; color: var(--muted); }
+.iv-close { background: var(--soft); font-size: 28px; line-height: 1; }
+/* o maior possível: largura da tela no celular, altura da tela no desktop */
+.intro-video video { display: block; aspect-ratio: 9 / 16; width: auto; border-radius: 18px; background: var(--bg);
+  height: min(calc(100vh - 110px), calc((100vw - 36px) * 16 / 9));
+  height: min(calc(100dvh - 110px), calc((100vw - 36px) * 16 / 9)); }
+@media (hover: hover) { .iv-close:hover { background: #e4e4e9; box-shadow: none; } }
+.iv-box:focus { outline: none; }

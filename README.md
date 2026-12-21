@@ -10,9 +10,21 @@ Feito para o celular primeiro, com versão de desktop. As cartas 3D (abertura, r
 
 ## Imprimir deck
 
-Na página do deck, o botão **Imprimir deck** baixa um PDF A4 com o Main e o Extra Deck da lista de exemplo (sem o Side), no tamanho oficial (59 × 86 mm) e com marcas de corte. Quem gera as cartas é o motor do [YGO Proxies](https://ygoproxies.vercel.app): carta HD em português quando existe, senão a carta gerada em português e, sem tradução, em inglês, todas na qualidade de impressão (cartas geradas a ~700 dpi). O PDF é montado no próprio navegador (`print.js`, com pdf-lib), com a tela "Baixando deck…" mostrando o progresso; a primeira vez que uma carta é gerada leva alguns segundos e depois ela fica em cache.
+Na página do deck, o botão **Imprimir deck** baixa um PDF A4 com o Main e o Extra Deck da lista de exemplo (sem o Side), com as cartas a 102,5% do tamanho oficial (60,5 × 88,2 mm em vez de 59 × 86 mm, para sobrar margem no corte à mão) e com marcas de corte. Quem gera as cartas é o motor do [YGO Proxies](https://ygoproxies.vercel.app): carta HD em português quando existe, senão a carta gerada em português e, sem tradução, em inglês, todas na qualidade de impressão (cartas geradas a ~700 dpi). O PDF é montado no próprio navegador (`print.js`, com pdf-lib), com a tela "Baixando deck…" mostrando o progresso; a primeira vez que uma carta é gerada leva alguns segundos e depois ela fica em cache.
 
 Para isso cada linha de `lists/<deck>.json` tem o código oficial da carta como 4º campo: `[id, nome, cópias, código]`. O `scripts/decks.mjs` já grava; para completar listas existentes sem refazer tudo: `node scripts/passcodes.mjs`.
+
+## Vídeo de abertura
+
+Ao entrar no site abre um modal com `assets/tutorial.mp4` (25 s, 1080 × 1920): página inicial → Tier list → um deck → Imprimir deck → tela "Baixando deck…". Ele só fecha no X. O vídeo é feito com capturas reais do site, sem gravação de tela:
+
+```bash
+python3 -m http.server 8080                      # na raiz do repositório
+python3 scripts/video/capture.py http://localhost:8080/   # capturas em scripts/video/.cap
+python3 scripts/video/compose.py                 # monta scripts/video/.out/tutorial.mp4 (cursor, cliques, legendas)
+```
+
+Depois copie `scripts/video/.out/tutorial.mp4` para `assets/`. Para mudar só um trecho: `python3 scripts/video/compose.py C` (cenas A a D) e junte de novo com `python3 scripts/video/compose.py`.
 
 ## Rotas
 
