@@ -119,6 +119,16 @@
 
   <dialog class="zoom" id="zoom"><img alt=""><button type="button" class="circle" aria-label="Fechar"><span aria-hidden="true">×</span></button></dialog>
 
+  <!-- Imprimir deck: PDF montado com o motor do YGO Proxies -->
+  <dialog class="printing" id="printing" aria-labelledby="pTitle" aria-describedby="pLabel">
+    <span class="p-card" aria-hidden="true"></span>
+    <h2 id="pTitle">Baixando deck…</h2>
+    <p class="p-label" id="pLabel" role="status">Buscando as cartas no YGO Proxies…</p>
+    <div class="p-bar" id="pBar" aria-hidden="true"><i></i></div>
+    <p class="src" id="pNote"></p>
+    <div class="p-actions" id="pActions"></div>
+  </dialog>
+
   <script src="data.js"></script>
   <script src="cards.js"></script>
   <script type="module" src="app.js"></script>

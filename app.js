@@ -1,4 +1,5 @@
 // Qual Deck? — perguntas em 7 passos, revelação 3D, resultado e página do deck com lista de exemplo
+import { PROXIES, printableRows, buildDeckPdf } from './print.js';
 const DECKS = window.DECKS || [];
 const UI = window.UI_CARDS || {};
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -341,7 +342,7 @@ $('#showBanned').addEventListener('change', e => { showBanned = e.target.checked
 $('#more').addEventListener('click', () => { limit += 12; renderResults(); });
 
 /* ---------- página do deck ---------- */
-let fanStage = null, backTo = '#/';
+let fanStage = null, backTo = '#/', shownList = null;
 async function renderDetail(s) {
   const d = BY_SLUG[s];
   if (!d) { location.replace('#/'); return; }
@@ -363,6 +364,7 @@ async function renderDetail(s) {
     <div id="dList"><p class="loading">Carregando lista de exemplo…</p></div>`;
   const list = await fetch(`lists/${s}.json`).then(r => r.ok ? r.json() : null).catch(() => null);
   if (!document.getElementById('dList') || $('#dName')?.textContent !== d.n) return;
+  shownList = list;
   const keyIds = keyCards(d, list);
   fallbackFan($('#fanStage .fallback-fan'), keyIds);
   if (webgl) load3d().then(m => { if (m && !$('#detail').hidden && $('#dName')?.textContent === d.n) { fanStage?.dispose(); fanStage = m.fan($('#fanStage canvas'), keyIds); fanStage.ready.then(ok => ok && $('#fanStage').classList.add('live')); } });
@@ -411,11 +413,79 @@ function listHTML(l) {
     <h2>Lista de exemplo</h2>
     <p class="src">${esc(place)}${l.players ? ` entre ${l.players}` : ''} · ${esc(l.event)} · ${esc(date)} · ${esc(l.format)}${l.player ? ` · por ${esc(l.player)}` : ''}</p>
     ${l.old ? '<p class="warn">Lista antiga: tem cartas que mudaram de status na banlist atual.</p>' : ''}
+    ${printHTML(l)}
     <h3>Main Deck <span>${count(l.main)}</span></h3>${grid(l.main)}
     ${l.extra.length ? `<h3>Extra Deck <span>${count(l.extra)}</span></h3>${grid(l.extra)}` : ''}
     ${l.side.length ? `<details><summary>Side Deck <span>${count(l.side)}</span></summary>${grid(l.side)}</details>` : ''}
     <a class="cta outline" href="${esc(l.url)}" target="_blank" rel="noopener">Ver esta lista no site <span aria-hidden="true">↗</span></a>`;
 }
+/* ---------- imprimir deck: PDF Full HD montado com o motor do YGO Proxies ---------- */
+const PRINTER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/></svg>';
+function printHTML(l) {
+  const n = printableRows(l).reduce((t, r) => t + r.n, 0);
+  if (!n) return '';
+  return `<button type="button" class="cta print-btn" id="printDeck">${PRINTER}Imprimir deck</button>
+    <p class="src print-note">PDF A4 em Full HD com o Main e o Extra Deck (${n} cartas), no tamanho oficial. Cartas em português quando existem; as outras, em inglês. Feito pelo <a href="${PROXIES}" target="_blank" rel="noopener">YGO Proxies</a>.</p>`;
+}
+const printing = $('#printing');
+let printJob = null, pdfUrl = null;
+function printView(state, title, label, note, actions) {
+  printing.classList.toggle('done', state === 'done');
+  printing.classList.toggle('fail', state === 'fail');
+  $('#pTitle').textContent = title;
+  $('#pLabel').textContent = label;
+  $('#pNote').innerHTML = note;
+  $('#pActions').innerHTML = actions;
+}
+function savePdf(url, file) {
+  const a = document.createElement('a');
+  a.href = url; a.download = file;
+  document.body.appendChild(a); a.click(); a.remove();
+}
+async function printDeck() {
+  const list = shownList;
+  if (!list || printJob) return;
+  const job = printJob = new AbortController();
+  const btn = $('#printDeck');
+  if (btn) btn.disabled = true;
+  if (pdfUrl) { URL.revokeObjectURL(pdfUrl); pdfUrl = null; }
+  printing.style.setProperty('--p', 0);
+  printView('load', 'Baixando deck…', 'Buscando as cartas no YGO Proxies…',
+    'A primeira vez que uma carta é gerada leva alguns segundos; depois ela sai na hora.',
+    '<button type="button" class="cta ghost" data-p="cancel">Cancelar</button>');
+  if (!printing.open) printing.showModal();
+  try {
+    const res = await buildDeckPdf(list, { signal: job.signal, onProgress: p => {
+      if (job.signal.aborted) return;
+      $('#pLabel').textContent = p.label;
+      printing.style.setProperty('--p', p.done / Math.max(1, p.total));
+    } });
+    if (job.signal.aborted) return;
+    const file = `${slug(list.deck)}-proxies.pdf`;
+    pdfUrl = URL.createObjectURL(new Blob([res.bytes], { type: 'application/pdf' }));
+    savePdf(pdfUrl, file);
+    const left = res.skipped.length ? `<p class="warn">Ficaram de fora porque o YGO Proxies não conseguiu gerar: ${res.skipped.map(esc).join(', ')}.</p>` : '';
+    printView('done', 'PDF pronto!', `${res.cards} cartas em ${res.pages} ${res.pages === 1 ? 'folha' : 'folhas'} A4`,
+      `${left}O download começou sozinho. Se não apareceu, toque em Baixar PDF. Na impressora, use tamanho real (100%), sem “ajustar à página”.`,
+      `<a class="cta" href="${pdfUrl}" download="${esc(file)}">Baixar PDF</a><button type="button" class="cta ghost" data-p="close">Fechar</button>`);
+  } catch (e) {
+    if (job.signal.aborted) return;
+    const msg = e instanceof TypeError ? 'Não consegui falar com o YGO Proxies. Confira a internet e tente de novo.' : e.message || 'Falha ao montar o PDF.';
+    printView('fail', 'Não deu para baixar', msg, '',
+      '<button type="button" class="cta" data-p="retry">Tentar de novo</button><button type="button" class="cta ghost" data-p="close">Fechar</button>');
+  } finally {
+    if (printJob === job) printJob = null;
+    if (btn) btn.disabled = false;
+  }
+}
+document.addEventListener('click', e => { if (e.target.closest('#printDeck')) printDeck(); });
+$('#pActions').addEventListener('click', e => {
+  const act = e.target.closest('[data-p]')?.dataset.p;
+  if (act === 'cancel' || act === 'close') printing.close();
+  else if (act === 'retry') printDeck();
+});
+printing.addEventListener('close', () => { printJob?.abort(); printJob = null; const b = $('#printDeck'); if (b) b.disabled = false; });
+
 // carta ampliada
 const zoom = $('#zoom');
 document.addEventListener('click', e => {

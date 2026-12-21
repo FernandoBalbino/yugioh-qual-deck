@@ -383,6 +383,7 @@ for (const r of RACES) {
 writeFileSync(new URL('../data.js', import.meta.url), `// gerado por scripts/decks.mjs em ${new Date().toISOString().slice(0, 10)}\nwindow.DECKS = ${JSON.stringify(out)};\nwindow.FX = ${JSON.stringify({ brl: fx.rates.BRL, date: fx.date })};\n`);
 writeFileSync(new URL('../cards.js', import.meta.url), `// gerado por scripts/decks.mjs\nwindow.UI_CARDS = ${JSON.stringify(ui)};\nwindow.RACE_CARDS = ${JSON.stringify(race)};\n`);
 save();
+await import('./passcodes.mjs'); // código oficial de cada carta nas listas (usado pelo botão "Imprimir deck")
 
 // ---------- 9. conferências ----------
 for (const d of out) {

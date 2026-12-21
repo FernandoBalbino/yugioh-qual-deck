@@ -8,6 +8,12 @@ Site para quem está começando: sete toques sobre como a pessoa gosta de duelar
 
 Feito para o celular primeiro, com versão de desktop. As cartas 3D (abertura, revelação dos 3 decks e leque de cartas-chave) usam Three.js; sem WebGL ou com movimento reduzido ligado, o site mostra as mesmas cartas em imagem e pula a revelação.
 
+## Imprimir deck
+
+Na página do deck, o botão **Imprimir deck** baixa um PDF A4 com o Main e o Extra Deck da lista de exemplo (sem o Side), no tamanho oficial (59 × 86 mm) e com marcas de corte. Quem gera as cartas é o motor do [YGO Proxies](https://ygoproxies.vercel.app): carta HD em português quando existe, senão a carta gerada em português e, sem tradução, em inglês, todas na qualidade de impressão (cartas geradas a ~700 dpi). O PDF é montado no próprio navegador (`print.js`, com pdf-lib), com a tela "Baixando deck…" mostrando o progresso; a primeira vez que uma carta é gerada leva alguns segundos e depois ela fica em cache.
+
+Para isso cada linha de `lists/<deck>.json` tem o código oficial da carta como 4º campo: `[id, nome, cópias, código]`. O `scripts/decks.mjs` já grava; para completar listas existentes sem refazer tudo: `node scripts/passcodes.mjs`.
+
 ## Rotas
 
 `#/` abertura · `#/passo/1`…`7` perguntas · `#/revelar` revelação 3D · `#/resultado` · `#/deck/<nome>` · `#/tier-list`. O botão voltar do celular funciona em todas, e o link de um deck pode ser compartilhado.
@@ -17,7 +23,7 @@ Feito para o celular primeiro, com versão de desktop. As cartas 3D (abertura, r
 Tudo vem das APIs públicas do [yugiohmeta.com](https://www.yugiohmeta.com) e do [masterduelmeta.com](https://www.masterduelmeta.com):
 
 ```bash
-node scripts/decks.mjs     # data.js, lists/<deck>.json e cards.js (cache em scripts/.cache-api.json; apague para buscar de novo)
+node scripts/decks.mjs     # data.js, lists/<deck>.json (com o código de cada carta) e cards.js (cache em scripts/.cache-api.json; apague para buscar de novo)
 node scripts/art.mjs .     # art/<id>.webp: recorte da arte das capas e das opções (precisa do Playwright e do Edge)
 ```
 
