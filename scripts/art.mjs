@@ -1,4 +1,4 @@
-// Recorta a arte de cada carta (capa dos decks + cartas da interface) e salva em <repo>/art/<id>.webp (320 px) e <repo>/art/m/<id>.webp (192 px)
+// Recorta a arte de cada carta (capa dos decks + cartas da interface) e salva em <repo>/art/<id>.webp (320 px), com duas versões leves em art/m/ e art/g/
 // Uso: node scripts/art.mjs .   (precisa do Playwright: npm i playwright, e do Microsoft Edge)
 import { chromium } from 'playwright';
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
@@ -34,18 +34,20 @@ for (let i = 0; i < todo.length; i += 8) {
   }
   process.stdout.write('.');
 }
-// miniatura de 192 px (art/m/) para a tier list, as linhas do resultado e as opções: 1/4 do peso
-mkdirSync(`${repo}/art/m`, { recursive: true });
-const minis = [...jobs.keys()].filter(id => existsSync(`${repo}/art/${id}.webp`) && !existsSync(`${repo}/art/m/${id}.webp`));
-for (let i = 0; i < minis.length; i += 40) {
-  const out = await page.evaluate(async batch => Promise.all(batch.map(async ([id, src]) => {
-    const bmp = await createImageBitmap(await (await fetch('data:image/webp;base64,' + src)).blob()), c = new OffscreenCanvas(192, Math.round(192 * bmp.height / bmp.width)), x = c.getContext('2d');
-    x.imageSmoothingQuality = 'high'; x.drawImage(bmp, 0, 0, c.width, c.height);
-    const b = new Uint8Array(await (await c.convertToBlob({ type: 'image/webp', quality: 0.78 })).arrayBuffer());
-    return [id, btoa(b.reduce((t, v) => t + String.fromCharCode(v), ''))];
-  })), minis.slice(i, i + 40).map(id => [id, readFileSync(`${repo}/art/${id}.webp`).toString('base64')]));
-  for (const [id, b64] of out) writeFileSync(`${repo}/art/m/${id}.webp`, Buffer.from(b64, 'base64'));
+// versões leves, para a tela de carregamento não pesar: m/ (160 px) na tier list, nas linhas e nas opções; g/ (272 px) nas faixas da abertura e nos tipos de monstro
+for (const [dir, width, quality] of [['m', 160, 0.7], ['g', 272, 0.76]]) {
+  mkdirSync(`${repo}/art/${dir}`, { recursive: true });
+  const falta = [...jobs.keys()].filter(id => existsSync(`${repo}/art/${id}.webp`) && !existsSync(`${repo}/art/${dir}/${id}.webp`));
+  for (let i = 0; i < falta.length; i += 40) {
+    const out = await page.evaluate(async ([batch, width, quality]) => Promise.all(batch.map(async ([id, src]) => {
+      const bmp = await createImageBitmap(await (await fetch('data:image/webp;base64,' + src)).blob()), c = new OffscreenCanvas(width, Math.round(width * bmp.height / bmp.width)), x = c.getContext('2d');
+      x.imageSmoothingQuality = 'high'; x.drawImage(bmp, 0, 0, c.width, c.height);
+      const b = new Uint8Array(await (await c.convertToBlob({ type: 'image/webp', quality })).arrayBuffer());
+      return [id, btoa(b.reduce((t, v) => t + String.fromCharCode(v), ''))];
+    })), [falta.slice(i, i + 40).map(id => [id, readFileSync(`${repo}/art/${id}.webp`).toString('base64')]), width, quality]);
+    for (const [id, b64] of out) writeFileSync(`${repo}/art/${dir}/${id}.webp`, Buffer.from(b64, 'base64'));
+  }
+  console.log(`${falta.length} em art/${dir}/`);
 }
-console.log(`${minis.length} miniaturas`);
 await browser.close();
 console.log('\nok');

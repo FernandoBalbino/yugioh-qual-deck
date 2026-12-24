@@ -1,7 +1,7 @@
 // Tela de carregamento: baixa e guarda no aparelho as imagens que aparecem antes de abrir um deck. Depois, no Wi-Fi, adianta as dos decks.
 import { HD, loadGuide } from './ficha.js';
 // Refez uma imagem com o mesmo nome? Aumente o número: todo mundo baixa de novo.
-const CACHE = 'qualdeck-1', PRONTO = 'qd-baixado', ADIANTADO = 'qd-adiantado';
+const CACHE = 'qualdeck-2', PRONTO = 'qd-baixado', ADIANTADO = 'qd-adiantado';
 const LIMITE = 45e3, POR_VISITA = 60e6;
 const root = document.documentElement, el = document.getElementById('loader'), $ = s => el.querySelector(s);
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;

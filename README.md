@@ -15,7 +15,7 @@ Feito para o celular primeiro, com versão de desktop. As cartas 3D (abertura, q
 
 ## Carregamento
 
-Na primeira visita, uma tela ("Baixando as cartas…") baixa tudo o que aparece antes de abrir um deck: capas, cartas do quiz, verso e o motor 3D, cerca de 10 MB. Depois de 6 segundos aparece "Entrar agora", para ninguém ficar preso em internet lenta. As imagens ficam guardadas no aparelho (`baixar.js` grava, `sw.js` entrega), então nas próximas visitas o site abre direto, sem baixar de novo.
+Na primeira visita, uma tela ("Baixando as cartas…") baixa tudo o que aparece antes de abrir um deck: capas, cartas do quiz, verso e o motor 3D, cerca de 6 MB. Depois de 4 segundos aparece "Entrar agora", para ninguém ficar preso em internet lenta. As imagens ficam guardadas no aparelho (`baixar.js` grava, `sw.js` entrega), então nas próximas visitas o site abre direto, sem baixar de novo.
 
 As imagens dos decks somam mais de 280 MB e não cabem na entrada. Em Wi-Fi bom elas são adiantadas por trás enquanto a pessoa navega, até 60 MB por visita, na ordem da tier list; em dados móveis, no iPhone e no Firefox (que não informam o tipo de rede) baixam ao abrir cada deck.
 
@@ -53,7 +53,7 @@ node scripts/fichas.mjs    # guides/<deck>.json e guides.js: fichas de scripts/f
 node scripts/pt-nossa.mjs ../ygoproxies/src/data   # manda as traduções para o YGO Proxies
 node scripts/teste-afinidade.mjs                   # simula pessoas respondendo ao quiz detalhado
 node scripts/teste-marca.mjs                       # confere o destaque das palavras-chave dos efeitos
-node scripts/art.mjs .     # art/<id>.webp e art/m/<id>.webp (miniatura): recorte da arte das capas e das opções (precisa do Playwright e do Edge)
+node scripts/art.mjs .     # art/<id>.webp, art/g/ e art/m/ (versões leves): recorte da arte das capas e das opções (precisa do Playwright e do Edge)
 ```
 
 - Para cada deck, o script lê as listas de torneio mais recentes (até 8 legais), tira as cartas genéricas (hand traps e cartas usadas por muitos decks) e marca as tags pelo tipo e pelo texto das cartas que sobram.

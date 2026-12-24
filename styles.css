@@ -611,9 +611,9 @@ html:not(.pronto) body { overflow: hidden; }
 .l-bar { width: min(100%, 300px); height: 8px; margin: 18px 0 10px; border-radius: 999px; background: #dcdce1; overflow: hidden; }
 .l-bar i { display: block; height: 100%; border-radius: inherit; background: var(--ink); transform: translateX(calc((var(--p, 0) - 1) * 100%)); transition: transform .35s var(--ease); }
 .l-count { margin: 0; font-size: 14px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
-.l-skip { min-height: 48px; margin-top: 18px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--card); font-weight: 800; font-size: 15px; cursor: pointer; animation: rise .4s 6s var(--ease) both, l-on 0s 6s both; }
+.l-skip { min-height: 48px; margin-top: 18px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--card); font-weight: 800; font-size: 15px; cursor: pointer; animation: rise .4s 4s var(--ease) both, l-on 0s 4s both; }
 .loader.fim .l-skip { visibility: hidden; animation: none; }
 .loader.sai { opacity: 0; transform: translateY(-18px); transition: opacity .3s, transform .3s var(--ease); }
 @keyframes l-on { from { visibility: hidden; } to { visibility: visible; } }
 @keyframes l-off { to { visibility: hidden; } }
-@media (prefers-reduced-motion: reduce) { .l-bar i { transition: none; } .l-skip { animation: l-on 0s 6s both; } }
+@media (prefers-reduced-motion: reduce) { .l-bar i { transition: none; } .l-skip { animation: l-on 0s 4s both; } }

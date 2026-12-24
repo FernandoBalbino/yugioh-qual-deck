@@ -12,7 +12,7 @@ const UI_PT = window.UI_PT || {};
 const ptUrl = id => UI_PT[id] && `${HD}c/${UI_PT[id][0]}.webp`;
 const cardImg = (id, attrs = '') => `<img src="${ptUrl(id) || cardUrl(id)}" data-en="${cardUrl(id)}" alt="${esc(UI_PT[id]?.[1])}" ${attrs}decoding="async">`;
 const artUrl = id => `art/${id}.webp`; // recortes gerados uma vez (pasta art/), sem depender de proxy
-const miniUrl = id => `art/m/${id}.webp`; // o mesmo em 192 px, para o que aparece pequeno
+const miniUrl = id => `art/m/${id}.webp`, faixaUrl = id => `art/g/${id}.webp`; // versões leves: 160 px e 272 px
 const slug = n => n.toLowerCase().replace(/☆/g, '-').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -169,7 +169,7 @@ const art = (d, cls = '', url = miniUrl) => `<img class="${cls}" src="${url(d.co
 /* ---------- abertura ---------- */
 let heroStage = null;
 function railCard(d) {
-  return `<a class="mini" href="#/deck/${slug(d.n)}">${art(d, '', artUrl)}<span class="mini-name">${esc(d.n)}</span>${tierBadge(d)}</a>`;
+  return `<a class="mini" href="#/deck/${slug(d.n)}">${art(d, '', faixaUrl)}<span class="mini-name">${esc(d.n)}</span>${tierBadge(d)}</a>`;
 }
 function renderIntro() {
   const byStrength = (a, b) => b.lists - a.lists;
@@ -202,7 +202,7 @@ function optionHTML(s, [k, label, hint, race]) {
     return `<button ${attrs}><span class="opt-card">${cardImg(UI[k][0], 'loading="lazy" ')}<i class="foil" aria-hidden="true"></i></span><span class="opt-label">${esc(label)}</span></button>`;
   }
   if (s.kind === 'tiles') {
-    return `<button ${attrs} aria-label="${esc(label)}, ${race[2]} decks"><span class="opt-tile"><img src="${artUrl(race[0])}" alt="" loading="lazy" decoding="async"><i class="count" aria-hidden="true">${race[2]}</i><i class="foil" aria-hidden="true"></i></span><span class="opt-label">${esc(label)}</span></button>`;
+    return `<button ${attrs} aria-label="${esc(label)}, ${race[2]} decks"><span class="opt-tile"><img src="${faixaUrl(race[0])}" alt="" loading="lazy" decoding="async"><i class="count" aria-hidden="true">${race[2]}</i><i class="foil" aria-hidden="true"></i></span><span class="opt-label">${esc(label)}</span></button>`;
   }
   if (s.kind === 'rows') {
     const c = UI['dif' + k] || UI[k];
