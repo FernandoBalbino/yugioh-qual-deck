@@ -369,7 +369,7 @@ campo: Battlewasp Wind; Stag Sovereign*; Heavy Cavalry*; Invincible Atlas; [Fly 
 
 == Live☆Twin
 faz: Duas streamers que viram ladras: uma compra cartas, a outra destrói, e elas voltam do Cemitério juntas.
-1: {Live☆Twin Ki-sikil=} ou {Live☆Twin Lil-la=} traz a parceira do Deck. {Sunny's Snitch} e {Secret Password} buscam o que faltar.
+1: {Live☆Twin Ki-sikil=} ou {Live☆Twin Lil-la=} traz a parceira do Deck. {Sunny's Snitch} busca a streamer que faltar.
 2: As duas viram {Evil★Twin Ki-sikil=} ou {Evil★Twin Lil-la=}, e uma revive a outra do Cemitério.
 3: Junte as ladras em {Trouble Sunny}, que se oferece para trazer as duas de volta no turno do oponente.
 vez: {Trouble Sunny} chama as duas: {Evil★Twin Ki-sikil=} compra uma carta e {Evil★Twin Lil-la=} destrói outra.
@@ -558,12 +558,12 @@ campo: Great Magnus*; Magnaliger*; Lusterrex; Black Layer
 
 == Toybox White Forest
 faz: Bruxinhas da floresta branca jogam Magias e Armadilhas fora para fazer Sincros até no turno do oponente.
-1: {Elzette} entra descartando uma Magia ou Armadilha e busca outra bruxinha. {Silvy} busca uma carta do tema.
-2: {Rucia} entra de graça e compra uma carta. Junte as duas em {Silvera} ou {Rciela}, que busca mais.
-3: Suba para {Queen of the White Forest}, que recupera uma Magia ou Armadilha do Cemitério.
-vez: {Queen of the White Forest} manda uma Magia ou Armadilha embora para trazer outra Sincro. {Woes} faz uma Sincro inteira no turno do oponente.
+1: {Toy Box} baixa {Toy Soldier} e {Toy Tank}, que entram em campo quando vão para o Cemitério: o combustível ideal.
+2: {Elzette of the} manda uma Magia ou Armadilha embora para entrar e busca outra bruxinha. {Silvy} busca uma carta do tema.
+3: Junte-as em {Silvera, Wolf} ou {Rciela, Sinister} e suba para {Diabell, Queen}, que recupera uma Magia ou Armadilha do Cemitério.
+vez: {Diabell, Queen} manda uma Magia ou Armadilha embora para trazer outra Sincro. Se for {Silvera, Wolf}, os monstros do oponente viram para baixo.
 fraco: Gasta Magias e Armadilhas como combustível. Sem elas na mão, o combo para no começo.
-campo: Queen of the White Forest*; Rciela*; Silvera; [Woes]
+campo: Diabell, Queen*; Rciela, Sinister*; Silvera, Wolf; Toy Box
 
 == Utopia
 faz: Heróis de Nível 4 se chamam em corrente e viram Xyz que roubam o monstro que o oponente tentar usar.

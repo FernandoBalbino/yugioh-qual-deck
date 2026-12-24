@@ -16,9 +16,21 @@
   <link rel="preconnect" href="https://s3.duellinksmeta.com" crossorigin>
   <link rel="preconnect" href="https://wsrv.nl" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <link rel="preload" as="image" href="assets/back.webp">
+  <script>try { if (localStorage.getItem('qd-baixado')) document.documentElement.classList.add('pronto'); } catch {} // já baixou antes: sem tela de carregamento</script>
   <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js" } }</script>
 </head>
 <body>
+  <!-- Carregamento: baixar.js. Se o script falhar, o CSS tira a tela depois de um tempo -->
+  <div class="loader" id="loader">
+    <div class="l-deck" aria-hidden="true"><i></i><i></i><i></i><span class="l-card"><b></b><img alt=""></span></div>
+    <p class="l-pct" aria-hidden="true">0%</p>
+    <p class="l-title" role="status">Baixando as cartas…</p>
+    <div class="l-bar" role="progressbar" aria-label="Baixando as imagens do site" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+    <p class="l-count" aria-hidden="true">Só na primeira vez</p>
+    <button type="button" class="l-skip">Entrar agora</button>
+  </div>
+
   <!-- Abertura -->
   <section class="screen intro" id="intro" aria-labelledby="introTitle">
     <header class="bar">
@@ -170,7 +182,7 @@
         </div>
         <button type="button" class="circle iv-close" id="ivClose" aria-label="Fechar vídeo"><span aria-hidden="true">×</span></button>
       </div>
-      <video id="ivVideo" src="assets/tutorial.mp4" poster="assets/tutorial-poster.jpg" muted loop playsinline preload="auto"
+      <video id="ivVideo" src="assets/tutorial.mp4" poster="assets/tutorial-poster.jpg" muted loop playsinline preload="none"
         aria-label="Vídeo: na página inicial, toque em Tier list, escolha um deck, desça até Imprimir deck e espere o PDF baixar"></video>
     </div>
   </dialog>

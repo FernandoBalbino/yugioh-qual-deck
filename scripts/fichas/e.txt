@@ -648,8 +648,8 @@ campo: Barian's Seventh Untopia; Masquerade V*; Ryzeal Detonator*; [Barian's Sea
 
 == Ashtra Labrynth
 faz: O castelo das armadilhas ganha um guerreiro gigante que vira para baixo todos os monstros do oponente.
-1: {Lilith, Lady of Lament} se oferece como Tributo e baixa uma Armadilha Normal do Deck. {Ariane} troca uma Armadilha por um Demônio do Deck.
-2: {Big Welcome} traz {Lovely Labrynth} ou {Lady Labrynth} direto do Deck. {Arias} baixa outra Armadilha da mão.
+1: {Arianna} busca uma carta do castelo ao chegar. {Welcome Labrynth=} traz um monstro Labrynth direto do Deck.
+2: {Big Welcome} traz {Lovely Labrynth} ou {Lady Labrynth} do Deck e devolve um monstro seu para a mão, pronto para usar de novo.
 3: Devolva uma carta virada para baixo e invoque {Akasuna}. {Ashtra's Domain} vira Regulador para fazer {Ashtraja Susanoo}.
 vez: {Lady Labrynth} baixa outra Armadilha a cada ativação, {Lovely Labrynth} destrói uma carta e {Ashtraja Susanoo} bane cartas da mesa.
 fraco: Joga devagar e depende das cartas baixadas. Quem destrói ou impede Armadilhas trava o deck.

@@ -13,7 +13,7 @@ globalThis.window = {}; new Function('window', readFileSync(at('../data.js'), 'u
 const need = new Map();
 for (const d of [...window.DECKS].sort((a, b) => rank[a.t] - rank[b.t])) {
   const l = JSON.parse(readFileSync(at(`../lists/${slug(d.n)}.json`), 'utf8'));
-  for (const r of [...(l.pool || [...l.main, ...l.extra]), ...(l.side || [])]) { const c = card.get(r[3]) || en.find(c => c.name === r[1]); if (c && !has.has(c.id)) need.set(c.id, c); }
+  for (const r of [...l.main, ...l.extra, ...(l.side || [])]) { const c = card.get(r[3]) || en.find(c => c.name === r[1]); if (c && !has.has(c.id)) need.set(c.id, c); }
 }
 if (process.argv[2] === 'todas') for (const c of en) if (!has.has(c.id) && c.misc_info?.[0]?.konami_id) need.set(c.id, c);
 const out = existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')) : {};

@@ -5,7 +5,7 @@
 //   faz: uma frase            1: / 2: / 3: os três passos          vez: turno do oponente          fraco: ponto fraco
 //   campo: Carta*; [Carta]; (Carta); Carta@p   na ordem em que entram: * chefe, [ ] baixada, ( ) em defesa, @p escala de Pêndulo, @m0…@m4 @e0 @e1 zona fixa
 // No texto, {Carta} vira o nome oficial em português. Basta um trecho do nome em inglês que só exista em uma carta da lista.
-import { readFileSync, writeFileSync, readdirSync, rmSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs';
 import { nossa } from './pt-nossa.mjs';
 // igual ao do decks.mjs, que não dá para importar sem rodar o gerador inteiro
 const slug = n => n.toLowerCase().replace(/☆/g, '-').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -40,7 +40,7 @@ const ptOf = n => [PT[key(n)]?.[0] || n, PT[key(n)]?.[1] || '', ...(ours.has(key
 const codeOf = Object.fromEntries(Object.entries(cache.enName).map(([id, n]) => [n, +id])); // capa que não está na lista (proibida ou arte alternativa)
 const errors = [], out = {};
 // mão inicial de exemplo (quiz detalhado): 5 cartas do Main Deck que são do deck mesmo, sem hand trap nem carta que aparece em listas de muitos decks
-const seen = {}; for (const d of window.DECKS) { const l = JSON.parse(readFileSync(at(`../lists/${slug(d.n)}.json`), 'utf8')); for (const r of l.nolist ? l.pool : l.main) seen[r[1]] = (seen[r[1]] || 0) + 1; }
+const seen = {}; for (const d of window.DECKS) { const l = JSON.parse(readFileSync(at(`../lists/${slug(d.n)}.json`), 'utf8')); for (const r of l.main) seen[r[1]] = (seen[r[1]] || 0) + 1; }
 const EXTRA = /Fusion|Synchro|Xyz|Link/;
 const hand = (rows, d, campo) => rows.filter(r => { const c = cache.cards[r[0]]; return r[3] && c && !EXTRA.test(c.mt.join()) && !c.ht && (seen[r[1]] < 9 || d.k.includes(r[1])); })
   .sort((a, b) => d.k.includes(b[1]) - d.k.includes(a[1]) || campo.some(c => c.p === b[3]) - campo.some(c => c.p === a[3]) || b[2] - a[2]).slice(0, 5);
@@ -60,7 +60,7 @@ for (const file of readdirSync(at('./fichas/')).filter(f => f.endsWith('.txt')).
     const f = Object.fromEntries(lines.filter(l => l.includes(':')).map(l => [l.slice(0, l.indexOf(':')).trim(), l.slice(l.indexOf(':') + 1).trim()]));
     for (const k of ['faz', '1', '2', '3', 'vez', 'fraco', 'campo']) if (!f[k]) fail('falta ' + k);
     const l = JSON.parse(readFileSync(at(`../lists/${slug(d.n)}.json`), 'utf8'));
-    const rows = l.nolist ? l.pool : [...l.main, ...l.extra];
+    const rows = [...l.main, ...l.extra];
     const find = q => {
       const low = q.toLowerCase().trim().replace(/=$/, ''), exact = rows.filter(r => r[1].toLowerCase() === low);
       const hits = exact.length ? exact : rows.filter(r => r[1].toLowerCase().includes(low)); // "Nome=" só documenta que o trecho é o nome inteiro
@@ -135,7 +135,6 @@ out['_demo'] = demo;
 
 const DIR = at('../guides/');
 mkdirSync(DIR, { recursive: true });
-for (const f of readdirSync(DIR)) rmSync(new URL(f, DIR));
 for (const [n, g] of Object.entries(out)) writeFileSync(new URL((n === '_demo' ? n : slug(n)) + '.json', DIR), JSON.stringify(g));
 const plain = g => g.faz.replace(/\[\[(\d+)\]\]/g, (_, p) => g.cartas[p][1]);
 writeFileSync(at('../guides.js'), `// gerado por scripts/fichas.mjs\nwindow.GUIDES = ${JSON.stringify(Object.fromEntries(Object.entries(out).filter(([n]) => n !== '_demo').map(([n, g]) => [n, [plain(g), g.capa]])))};\nwindow.UI_PT = ${JSON.stringify(uiPt)};\n`);
@@ -143,6 +142,6 @@ writeFileSync(at('../guides.js'), `// gerado por scripts/fichas.mjs\nwindow.GUID
 // nome em português de cada carta das listas: [id, nome em inglês, cópias, código, nome em português, 1 = tradução nossa]
 for (const d of window.DECKS) {
   const f = at(`../lists/${slug(d.n)}.json`), l = JSON.parse(readFileSync(f, 'utf8'));
-  for (const k of ['main', 'extra', 'side', 'pool']) l[k]?.forEach(r => { const [n, , o] = ptOf(r[1]); r.splice(4, 2, n, ...(o ? [1] : [])); });
+  for (const k of ['main', 'extra', 'side']) l[k]?.forEach(r => { const [n, , o] = ptOf(r[1]); r.splice(4, 2, n, ...(o ? [1] : [])); });
   writeFileSync(f, JSON.stringify(l));
 }

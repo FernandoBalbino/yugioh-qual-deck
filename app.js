@@ -1,6 +1,7 @@
 // Qual Deck? — quiz simples em 7 passos ou detalhado (quiz.js), revelação 3D, resultado e página do deck com lista de exemplo
 import { PROXIES, printableRows, buildDeckPdf } from './print.js';
 import * as det from './quiz.js';
+import { carregar, adiantar } from './baixar.js';
 import { FAZ, HD, loadGuide, fazHTML, comoHTML, bindRefs, hdArt, openCard, mountField, closeField, tint } from './ficha.js';
 const DECKS = window.DECKS || [];
 const UI = window.UI_CARDS || {};
@@ -11,6 +12,7 @@ const UI_PT = window.UI_PT || {};
 const ptUrl = id => UI_PT[id] && `${HD}c/${UI_PT[id][0]}.webp`;
 const cardImg = (id, attrs = '') => `<img src="${ptUrl(id) || cardUrl(id)}" data-en="${cardUrl(id)}" alt="${esc(UI_PT[id]?.[1])}" ${attrs}decoding="async">`;
 const artUrl = id => `art/${id}.webp`; // recortes gerados uma vez (pasta art/), sem depender de proxy
+const miniUrl = id => `art/m/${id}.webp`; // o mesmo em 192 px, para o que aparece pequeno
 const slug = n => n.toLowerCase().replace(/☆/g, '-').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -109,11 +111,11 @@ const FX = window.FX || { brl: 5.5, date: '' };
 const BUDGETS = [50, 100, 150, 200, 300, 400, 500, 600, 800, 1000, 1500, 2000, 3000, Infinity];
 let budgetI = 4, noGeneric = true; // R$ 300 de partida
 const money = v => 'R$ ' + Math.round(v).toLocaleString('pt-BR');
-const priceOf = d => d.nl ? null : (noGeneric ? d.uo : d.usd) * FX.brl;
+const priceOf = d => (noGeneric ? d.uo : d.usd) * FX.brl;
 const budgetOn = () => sel.budget.has('fisico') && BUDGETS[budgetI] !== Infinity;
-const fits = d => !budgetOn() || (priceOf(d) != null && priceOf(d) <= BUDGETS[budgetI]);
+const fits = d => !budgetOn() || priceOf(d) <= BUDGETS[budgetI];
 // o preço em destaque é o do arquétipo; o da lista inteira, com hand traps e outras genéricas, vai menor ao lado
-const priceTxt = d => d.nl ? 'Sem lista TCG' : `≈ ${money(d.uo * FX.brl)} <small>sem genéricas · ${money(d.usd * FX.brl)} completo</small>`;
+const priceTxt = d => `≈ ${money(d.uo * FX.brl)} <small>sem genéricas · ${money(d.usd * FX.brl)} completo</small>`;
 // tipos de monstro: imagem e contagem vêm de cards.js (gerado junto com os dados)
 STEPS.find(s => s.id === 'race').opts = Object.keys(RACE_PT).filter(r => RACE_CARDS[r]).map(r => [r, RACE_PT[r], '', RACE_CARDS[r]]);
 const LABEL = Object.fromEntries(STEPS.flatMap(s => s.opts.map(o => [o[0], o[1]])));
@@ -162,12 +164,12 @@ function describe(d) {
   if (strong.length) out.push(`É forte em ${list(strong.slice(0, 4))}.`);
   return out.join(' ');
 }
-const art = (d, cls = '') => `<img class="${cls}" src="${artUrl(d.cover)}" alt="" loading="lazy" decoding="async">`;
+const art = (d, cls = '', url = miniUrl) => `<img class="${cls}" src="${url(d.cover)}" alt="" loading="lazy" decoding="async">`;
 
 /* ---------- abertura ---------- */
 let heroStage = null;
 function railCard(d) {
-  return `<a class="mini" href="#/deck/${slug(d.n)}">${art(d)}<span class="mini-name">${esc(d.n)}</span>${tierBadge(d)}</a>`;
+  return `<a class="mini" href="#/deck/${slug(d.n)}">${art(d, '', artUrl)}<span class="mini-name">${esc(d.n)}</span>${tierBadge(d)}</a>`;
 }
 function renderIntro() {
   const byStrength = (a, b) => b.lists - a.lists;
@@ -175,7 +177,7 @@ function renderIntro() {
   $('#railBan').innerHTML = DECKS.filter(d => d.t === 'S' && d.b !== 'VAR').map(railCard).join('');
   $('#railCasual').innerHTML = DECKS.filter(d => d.t === 'E' && !d.old).sort(byStrength).slice(0, 24).map(railCard).join('');
   $('#casualCount').textContent = `${DECKS.filter(d => d.t === 'E').length} decks`;
-  if (UI.hero) $('#ctaArt').style.backgroundImage = `url("${artUrl(UI.hero[0])}")`;
+  if (UI.hero) $('#ctaArt').style.backgroundImage = `url("${miniUrl(UI.hero[0])}")`;
   const heroIds = ['Ritual', 'Fusion', 'Synchro', 'Main', 'Xyz', 'Link', 'Pendulum'].map(k => UI[k]?.[0]).filter(Boolean);
   fallbackFan($('#heroStage .fallback-fan'), heroIds.slice(1, 6));
   return heroIds;
@@ -204,9 +206,9 @@ function optionHTML(s, [k, label, hint, race]) {
   }
   if (s.kind === 'rows') {
     const c = UI['dif' + k] || UI[k];
-    return `<button ${attrs}><span class="opt-dot" style="background-image:url('${artUrl(c[0])}')"></span><span class="row-text"><b>${esc(label)}${s.id === 'dif' ? ' ' + stars(Number(k)) : ''}</b><small>${esc(hint)}</small></span></button>`;
+    return `<button ${attrs}><span class="opt-dot" style="background-image:url('${miniUrl(c[0])}')"></span><span class="row-text"><b>${esc(label)}${s.id === 'dif' ? ' ' + stars(Number(k)) : ''}</b><small>${esc(hint)}</small></span></button>`;
   }
-  return `<button ${attrs}><span class="opt-dot" style="background-image:url('${artUrl(UI[k][0])}')"></span><span class="opt-label">${esc(label)}</span></button>`;
+  return `<button ${attrs}><span class="opt-dot" style="background-image:url('${miniUrl(UI[k][0])}')"></span><span class="opt-label">${esc(label)}</span></button>`;
 }
 function renderSteps() {
   $('#steps').innerHTML = STEPS.map((s, i) => `
@@ -238,7 +240,7 @@ function paintBudget() {
   $('#budgetOut').textContent = max === Infinity ? 'Sem limite' : money(max);
   $('#budgetRange').setAttribute('aria-valuetext', max === Infinity ? 'sem limite' : `até ${money(max)}`);
   const pool = DECKS.filter(d => (showBanned || d.t !== 'S') && fits(d));
-  const cheap = pool.filter(d => !d.nl).sort((a, b) => priceOf(a) - priceOf(b))[0];
+  const cheap = [...pool].sort((a, b) => priceOf(a) - priceOf(b))[0];
   $('#budgetLive').innerHTML = pool.length
     ? `<b>${pool.length} decks</b> cabem${max === Infinity ? '' : ` em ${money(max)}`}.${cheap ? ` O mais barato é ${esc(cheap.n)}, ${money(priceOf(cheap))}.` : ''}`
     : `Nenhum deck cabe em ${money(max)}. Aumente o valor ou não conte as genéricas.`;
@@ -365,7 +367,7 @@ function topHTML({ d, pct }, i) {
   </article>`;
 }
 async function fillTop(el, d, i) {
-  tint(el, artUrl(d.cover));
+  tint(el, miniUrl(d.cover));
   const img = el.querySelector('.top-art img');
   img.onerror = () => { img.onerror = null; img.src = artUrl(d.cover); };
   if (!FAZ[d.n]) return;
@@ -414,22 +416,21 @@ async function renderDetail(s) {
       <div><dt>Dificuldade</dt><dd>${stars(d.dif)} ${DIF[d.dif]}</dd></div>
       <div><dt>Monstros</dt><dd>${esc(d.r.map(r => RACE_PT[r] || r).join(', ') || '—')}</dd></div>
       <div><dt>Atributo</dt><dd>${esc(ATTR[d.a] || '—')}</dd></div>
-      <div><dt>Preço sem genéricas</dt><dd>${d.nl ? 'Sem lista TCG' : `≈ ${money(d.uo * FX.brl)}`}</dd></div>
+      <div><dt>Preço sem genéricas</dt><dd>≈ ${money(d.uo * FX.brl)}</dd></div>
     </dl>
     ${d.k.length ? `<h2>Cartas-chave</h2><p class="keys">${d.k.map(esc).join(' · ')}</p>` : ''}
     <div id="dList"><p class="loading">Carregando lista de exemplo…</p></div>`;
-  if (g) { tint($('#dField'), artUrl(d.cover)); bindRefs($('#dBody'), g); mountField($('#dField'), g, webgl && load3d); }
+  if (g) { tint($('#dField'), miniUrl(d.cover)); bindRefs($('#dBody'), g); mountField($('#dField'), g, webgl && load3d); }
   const list = await fetch(`lists/${s}.json`).then(r => r.ok ? r.json() : null).catch(() => null);
   if (!document.getElementById('dList') || $('#dName')?.textContent !== d.n) return;
   shownList = list;
-  const rows = [list?.main, list?.extra, list?.side, list?.pool].flat().filter(Boolean);
+  const rows = [list?.main, list?.extra, list?.side].flat().filter(Boolean);
   ptName = new Map(rows.map(r => [r[1], r[4] || r[1]]));
   const keysLine = $('#detail .keys'); if (keysLine) keysLine.textContent = d.k.map(pt).join(' · ');
   const keyIds = keyCards(d, list);
   if (!g) fallbackFan($('#fanStage .fallback-fan'), keyIds);
   if (webgl && !g) load3d().then(m => { if (m && !$('#detail').hidden && $('#dName')?.textContent === d.n) { fanStage?.dispose(); fanStage = m.fan($('#fanStage canvas'), keyIds); fanStage.ready.then(ok => ok && $('#fanStage').classList.add('live')); } });
   $('#dList').innerHTML = !list ? '<p class="loading">Não achamos uma lista de exemplo deste deck.</p>'
-    : list.nolist ? whyHTML(d, list) + '<h2>Lista de exemplo</h2><p class="warn">Este deck ainda não tem lista de torneio TCG ou OCG nos sites. Ele só aparece nos torneios do Master Duel, então não dá para mostrar uma lista nem calcular o preço.</p>'
     : whyHTML(d, list) + priceHTML(list.price) + listHTML(list);
 }
 function priceHTML(p) {
@@ -450,8 +451,7 @@ function whyHTML(d, l) {
   const keys = [...MECH, ...STYLE].filter(k => d.lv[k] && l.why?.[k]).sort((a, b) => picked.has(b) - picked.has(a) || d.lv[b] - d.lv[a]);
   if (!keys.length) return '';
   return `<h2>Por que essas tags</h2>
-    <p class="src">${l.nolist ? `Calculadas com ${l.analysed > 1 ? `as ${l.analysed} listas` : 'a lista'} de torneio mais recentes do Master Duel.`
-      : `Calculadas com ${l.analysed > 1 ? `as ${l.analysed} listas ${l.cas ? '' : 'de torneio '}TCG/OCG mais recentes` : `a lista ${l.cas ? '' : 'de torneio '}TCG/OCG mais recente`} do deck. As cartas citadas estão na lista de exemplo abaixo.`}</p>
+    <p class="src">Calculadas com ${l.analysed > 1 ? `as ${l.analysed} listas ${l.cas ? '' : 'de torneio '}mais recentes` : `a lista ${l.cas ? '' : 'de torneio '}mais recente`} do deck. As cartas citadas estão na lista de exemplo abaixo.</p>
     <ul class="why">${keys.map(k => `<li class="${picked.has(k) ? 'hit' : ''}"><b>${esc(LABEL[k])}</b><span>${k === 'Main' ? 'Extra Deck só com cartas genéricas ou quase vazio' : l.why[k].map(n => esc(pt(n))).join(' · ')}</span></li>`).join('')}</ul>`;
 }
 function keyCards(d, list) {
@@ -472,6 +472,7 @@ function listHTML(l) {
     <h2>Lista de exemplo</h2>
     <p class="src">${esc((l.cas === 1 ? ['Lista casual do YGOPRODeck'] : [place + (l.players ? ` entre ${l.players}` : ''), l.event]).concat(date, l.format, l.player ? `por ${l.player}` : []).filter(Boolean).join(' · '))}</p>
     ${l.old ? '<p class="warn">Lista antiga: tem cartas que mudaram de status na banlist atual.</p>' : ''}
+    ${l.format === 'Master Duel' ? '<p class="warn">Lista do Master Duel: não achamos uma do TCG. A banlist de lá é outra, então confira as cartas antes de jogar no presencial.</p>' : ''}
     ${printHTML(l)}
     <h3>Main Deck <span>${count(l.main)}</span></h3>${grid(l.main)}
     ${l.extra.length ? `<h3>Extra Deck <span>${count(l.extra)}</span></h3>${grid(l.extra)}` : ''}
@@ -643,6 +644,7 @@ addEventListener('hashchange', route);
 
 renderSteps();
 const heroIds = renderIntro();
+renderMode();
 route();
 
 /* ---------- vídeo de abertura: mostra como baixar um deck pela tier list ---------- */
@@ -651,6 +653,14 @@ const introDlg = $('#introVideo'), introVid = $('#ivVideo');
 introDlg.addEventListener('cancel', e => e.preventDefault());
 $('#ivClose').addEventListener('click', () => introDlg.close());
 introDlg.addEventListener('close', () => { introVid.pause(); document.body.classList.remove('video-lock'); });
-introDlg.showModal();
-document.body.classList.add('video-lock');
-introVid.play().catch(() => { introVid.controls = true; }); // autoplay bloqueado (modo economia): mostra o play
+function abreVideo() {
+  introDlg.showModal();
+  document.body.classList.add('video-lock');
+  introVid.play().catch(() => { introVid.controls = true; }); // autoplay bloqueado (modo economia): mostra o play
+}
+
+/* ---------- tela de carregamento: tudo o que aparece antes de abrir um deck ---------- */
+const naTela = [...document.images].map(i => i.getAttribute('src')).concat([...document.querySelectorAll('[style*="background-image"]')].map(e => e.style.backgroundImage.slice(5, -2)));
+const cartas = [...new Set([...heroIds, ...STEPS[0].opts.map(o => UI[o[0]][0])].map(ptUrl).filter(Boolean))];
+carregar(['assets/back.webp', introVid.getAttribute('poster'), ...naTela, ...DECKS.map(d => miniUrl(d.cover))].filter(u => u && !/^(https?|data):/.test(u)), cartas, [webgl && load3d(), document.fonts?.ready])
+  .then(() => { abreVideo(); adiantar(DECKS.map(d => slug(d.n))); });

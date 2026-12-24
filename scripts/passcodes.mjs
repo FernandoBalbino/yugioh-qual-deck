@@ -22,7 +22,7 @@ async function fetchJson(url) {
 
 const files = readdirSync(LISTS).filter(f => f.endsWith('.json'));
 const lists = files.map(f => [f, JSON.parse(readFileSync(new URL(f, LISTS), 'utf8'))]);
-const zones = l => [l.main || [], l.extra || [], l.side || [], l.pool || []];
+const zones = l => [l.main || [], l.extra || [], l.side || []];
 const ids = [...new Set(lists.flatMap(([, l]) => zones(l).flat().map(row => row[0])))];
 
 const code = {};

@@ -2,12 +2,13 @@
 // Cada tag sai das cartas das listas mais recentes do deck e só fica se a lista de exemplo mostrada no site tiver
 // uma carta que a justifique (essas cartas vão em lists/<deck>.json, campo "why").
 // Uso: node scripts/decks.mjs   (primeira vez ≈5 min; respostas ficam em scripts/.cache-api.json)
-import { writeFileSync, readFileSync, existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
+import { writeFileSync, readFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
 import assert from 'node:assert';
 
 const H = { 'User-Agent': 'Mozilla/5.0 (qual-deck fan site)', Accept: 'application/json' };
 const SITE = { ygo: 'https://www.yugiohmeta.com', mdm: 'https://www.masterduelmeta.com' };
-// decks sem lista de torneio nos dois sites: listas TCG/OCG do YGOPRODeck, já conferidas na banlist (2 autores ou mais, ou torneio)
+// decks sem lista de torneio nos dois sites: listas TCG/OCG do YGOPRODeck, já conferidas na banlist (2 autores ou mais, ou torneio).
+// Também tem a lista TCG de decks que nos torneios só aparecem no Master Duel (ex.: Utopia, que no yugiohmeta se chama Onomat)
 const CASUAIS = JSON.parse(readFileSync(new URL('./casuais.json', import.meta.url), 'utf8'));
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const CACHE_FILE = new URL('./.cache-api.json', import.meta.url);
@@ -79,18 +80,19 @@ async function lists(site, dt) {
 }
 // o yugiohmeta nem sempre marca o Genesys na lista: o nome do torneio e o endereço dizem (ex.: "Genesys YCS Houston 2026")
 const isGenesys = l => l.gen || /genesys/i.test(`${l.ev} ${l.url}`);
-const legalOf = ls => ls.filter(l => !l.il && !l.inc && l.main.reduce((n, c) => n + c[1], 0) >= 40).sort((a, b) => b.d.localeCompare(a.d));
+const cheia = l => l.main.reduce((n, c) => n + c[1], 0) >= 40;
+const legalOf = ls => ls.filter(l => !l.il && !l.inc && cheia(l)).sort((a, b) => b.d.localeCompare(a.d));
 
 const decks = [];
 const seen = new Set();
-// decks da tier list: listas TCG/OCG do Yu-Gi-Oh! Meta; sem nenhuma, as do Master Duel Meta servem só para calcular as tags
+// decks da tier list: listas TCG/OCG do Yu-Gi-Oh! Meta; sem nenhuma, as do Master Duel Meta
 await pool(TIERS, 4, async ([tier, name, badge], i) => {
   const names = (ALIAS[name] || [name]).map(norm);
   find: for (const site of ['ygo', 'mdm']) for (const n of names) {
     const dt = (site === 'ygo' ? YGO_DT : MDM_DT).get(n);
     if (!dt) continue;
     const ls = await lists(site, dt);
-    if (ls.length) { decks[i] = { name, tier, badge: badge || '', site, dt, ls, nolist: site === 'mdm' }; break find; }
+    if (ls.length) { decks[i] = { name, tier, badge: badge || '', site, dt, ls }; break find; }
   }
   if (!decks[i]) console.warn('SEM LISTA:', name);
   names.forEach(n => seen.add(n)); seen.add(norm(name));
@@ -124,11 +126,11 @@ for (const p of pass.filter(p => !cache.pass[p])) cache.pass[p] = ((await fetchJ
 console.log('cartas dos casuais sem par no yugiohmeta:', [...NAME.keys()].filter(p => !cache.pass[p]).map(p => NAME.get(p)).join(', ') || 'nenhuma');
 for (const c of CASUAIS) {
   const rows = a => a.map(([p, n, q]) => [cache.pass[p] || 'p' + p, q]);
-  const ls = c.lists.map(l => ({ d: l.date, il: 0, inc: 0, ocg: l.fmt === 'OCG' ? 1 : 0, gen: 0, url: l.url, au: l.user, pl: null, ev: l.ev, pp: null, cas: l.tour ? 0 : 1,
+  const ls = c.lists.map(l => ({ d: l.date, il: l.il || 0, inc: 0, ocg: l.fmt === 'OCG' ? 1 : 0, gen: 0, url: l.url, au: l.user, pl: l.pl ?? null, ev: l.ev, pp: null, cas: l.tour ? 0 : 1,
     main: rows(l.main), extra: rows(l.extra), side: rows(l.side), names: Object.fromEntries([...l.main, ...l.extra, ...l.side].map(r => [cache.pass[r[0]] || 'p' + r[0], r[1]])) }));
   const old = decks.find(d => norm(d.name) === norm(c.n));
-  if (old && !old.nolist) { console.log('já tem lista de torneio:', c.n); continue; }
-  if (old) Object.assign(old, { ls, nolist: false, cas: 1 }); // da tier list, que só tinha lista do Master Duel
+  if (old && old.site !== 'mdm') { console.log('já tem lista de torneio:', c.n); continue; }
+  if (old) Object.assign(old, { ls: ls.length > 1 ? ls : [...ls, ...old.ls], cas: 1 }); // só tinha lista do Master Duel: a TCG vira o exemplo; com uma lista só, as do Master Duel ajudam nas tags
   else decks.push({ name: c.n, tier: 'E', badge: '', site: 'ygp', dt: { id: norm(c.n), name: c.n }, ls, cas: 1 });
 }
 save();
@@ -139,11 +141,12 @@ for (const d of decks) {
   const legal = legalOf(d.ls);
   const byDate = [...d.ls].sort((a, b) => b.d.localeCompare(a.d));
   // exemplo: a legal mais nova, de preferência TCG avançado (dá pra montar no presencial); sem legal, a mais nova
-  d.ex = (d.cas && d.ls[0]) || legal.find(l => !l.ocg && !l.gen) || legal.find(l => !l.gen) || legal[0] || byDate[0];
+  d.ex = (d.cas && d.ls[0]) || legal.find(l => !l.ocg && !l.gen) || legal.find(l => !l.gen) || legal[0]
+    || (cheia(byDate[0]) ? byDate[0] : byDate.find(l => cheia(l) && !l.ocg) || byDate.find(cheia)); // às vezes o site registra a lista faltando carta
   d.use = legal.length ? legal.slice(0, 8) : byDate.slice(0, 3);
   if (!d.use.includes(d.ex)) d.use = [d.ex, ...d.use.slice(0, 7)];
   const y = new Date(); y.setMonth(y.getMonth() - 6);
-  d.recent = d.cas ? 0 : legal.filter(l => l.d >= y.toISOString().slice(0, 10)).length;
+  d.recent = legal.filter(l => l.cas === undefined && l.d >= y.toISOString().slice(0, 10)).length;
 }
 
 // ---------- 4. detalhes das cartas ----------
@@ -223,7 +226,7 @@ for (const d of decks) {
   const w = a => a.filter(o => !o.c.ht && !BREAKERS.has(o.c.n)).reduce((n, o) => n + o.w, 0);
   d.cover_ = w(d.own) / (w(d.core) || 1);
 }
-if (process.env.DUMP) writeFileSync(process.env.DUMP, JSON.stringify(decks.map(d => ({ n: d.name, t: d.tier, nl: d.nolist ? 1 : 0, cov: +d.cover_.toFixed(2),
+if (process.env.DUMP) writeFileSync(process.env.DUMP, JSON.stringify(decks.map(d => ({ n: d.name, t: d.tier, cov: +d.cover_.toFixed(2),
   own: d.own.map(o => [o.id, o.zone, +o.w.toFixed(1)]), rest: d.core.filter(o => !d.own.includes(o)).map(o => [o.id, o.zone, +o.w.toFixed(1)]), ex: [...d.ex.main, ...d.ex.extra] }))));
 console.log('genéricas mais comuns:', [...deckCount].sort((a, b) => b[1] - a[1]).slice(0, 25).map(([id, k]) => `${CARD[id].n} (${k})`).join(', '));
 
@@ -345,7 +348,6 @@ const t1 = cx[Math.floor(cx.length / 3)], t2 = cx[Math.floor((2 * cx.length) / 3
 
 // ---------- preço: Main + Extra da lista de exemplo, cada carta na versão mais barata do TCGplayer ----------
 for (const d of decks) {
-  if (d.nolist) continue;
   // genérica = hand trap, quebra-campo ou carta do núcleo de muitos decks (a mesma regra do passo 5); dá pra trocar por opções baratas
   let usd = 0, own = 0, np = 0; const each = [];
   for (const [id, amt] of [...d.ex.main, ...d.ex.extra]) {
@@ -366,7 +368,6 @@ console.log('variantes de S que viraram S:', promoted.map(d => d.name).join(', '
 
 // ---------- 8. saída ----------
 const LISTS = new URL('../lists/', import.meta.url);
-if (existsSync(LISTS)) for (const f of readdirSync(LISTS)) rmSync(new URL(f, LISTS));
 mkdirSync(LISTS, { recursive: true });
 const TIER_RANK = { A: 0, B: 1, C: 2, D: 3, E: 4, S: 5 };
 decks.sort((a, b) => TIER_RANK[a.tier] - TIER_RANK[b.tier] || b.recent - a.recent || a.name.localeCompare(b.name));
@@ -377,12 +378,10 @@ for (const d of decks) {
   assert(!slugs.has(s), 'nome repetido: ' + d.name); slugs.add(s);
   const e = d.ex, name = id => CARD[id]?.n || e.names[id] || id;
   const row = ([id, amt]) => [id, name(id), amt];
-  // sem lista TCG/OCG: as tags vêm das listas do Master Duel, mas nenhuma lista é mostrada
-  if (d.nolist) writeFileSync(new URL(s + '.json', LISTS), JSON.stringify({ deck: d.name, nolist: 1, analysed: d.use.length, why: d.why, pool: [...e.main, ...e.extra].map(row) }));
-  else writeFileSync(new URL(s + '.json', LISTS), JSON.stringify({
+  writeFileSync(new URL(s + '.json', LISTS), JSON.stringify({
     deck: d.name, player: e.au, event: e.ev, place: e.pl, players: e.pp, date: e.d, old: e.il ? 1 : 0, price: { usd: d.usd, own: d.uo, np: d.np, top: d.top },
     format: e.gen ? 'Genesys' : e.ocg ? 'OCG' : d.site === 'mdm' && !d.cas ? 'Master Duel' : 'TCG',
-    url: d.cas ? e.url : SITE[d.site] + '/top-decks' + e.url, analysed: d.use.length, ...(d.cas ? { cas: e.cas ? 1 : 2 } : {}), // cas: 1 = lista casual, 2 = de torneio, as duas do YGOPRODeck
+    url: d.cas ? e.url : SITE[d.site] + '/top-decks' + e.url, analysed: d.use.length, ...(d.cas ? { cas: e.cas ? 1 : 2 } : {}), // cas: 1 = lista casual, 2 = de torneio, as duas de casuais.json
     main: e.main.map(row), extra: e.extra.map(row), side: e.side.map(row), why: d.why,
   }));
   out.push({
@@ -393,7 +392,7 @@ for (const d of decks) {
     r: d.races, a: d.attr, k: d.key,
     dif: DIF[d.name] || (d.complexity <= t1 ? 1 : d.complexity <= t2 ? 2 : 3),
     lists: d.recent, old: legalOf(d.ls).length ? 0 : 1,
-    ...(d.nolist ? { nl: 1 } : { usd: d.usd, uo: d.uo, np: d.np }),
+    usd: d.usd, uo: d.uo, np: d.np,
   });
 }
 
@@ -451,21 +450,24 @@ await import('./passcodes.mjs'); // código oficial de cada carta nas listas (us
 for (const d of out) {
   const l = JSON.parse(readFileSync(new URL(slug(d.n) + '.json', LISTS), 'utf8'));
   for (const k of Object.keys(d.lv)) if (k !== 'Main') assert(l.why[k]?.length, `${d.n}: tag ${k} sem carta na lista`);
-  if (!d.nl) assert(['TCG', 'OCG'].includes(l.format), `${d.n}: lista ${l.format}`); // só TCG ou OCG aparece no site
-  if (!d.nl) assert(!/genesys/i.test(`${l.event} ${l.url}`), `${d.n}: lista do Genesys`);
-  if (d.lv.Ritual && !d.nl) assert([...l.main, ...l.extra].some(([id]) => CARD[id] && (CARD[id].mt.includes('Ritual') || CARD[id].r === 'Ritual' || /Ritual Summon/i.test(CARD[id].x))), d.n + ': Ritual sem carta de Ritual');
+  assert(['TCG', 'OCG', 'Master Duel'].includes(l.format), `${d.n}: lista ${l.format}`);
+  assert(l.main.reduce((n, r) => n + r[2], 0) >= 40, `${d.n}: sem lista completa`); // todo deck mostra uma lista
+  assert(!/genesys/i.test(`${l.event} ${l.url}`), `${d.n}: lista do Genesys`);
+  if (d.lv.Ritual) assert([...l.main, ...l.extra].some(([id]) => CARD[id] && (CARD[id].mt.includes('Ritual') || CARD[id].r === 'Ritual' || /Ritual Summon/i.test(CARD[id].x))), d.n + ': Ritual sem carta de Ritual');
 }
+const sobra = readdirSync(LISTS).filter(f => !slugs.has(f.replace('.json', '')));
+if (sobra.length) console.warn('em lists/ sem deck no site:', sobra.join(', '));
 const count = k => out.filter(d => d.lv[k]).length;
 console.log(`${out.length} decks (${out.filter(d => d.t === 'E').length} casuais), ${Object.keys(ui).length} cartas de opção, ${Object.keys(race).length} tipos de monstro`);
 console.log(Object.keys(RULES).concat('Main').map(k => `${k}:${count(k)}`).join(' '));
 for (const n of ['Dogmatika', 'Blue-Eyes', 'Nekroz', 'Exodia', 'Monarchs']) { const d = out.find(x => x.n === n); if (d) console.log(n, JSON.stringify(d.lv), d.r.join('/'), '|', d.k.join(', ')); }
 const brl = d => Math.round(d.usd * fx.rates.BRL);
-const liberados = out.filter(d => d.t !== 'S' && !d.nl);
-console.log(`dólar R$ ${fx.rates.BRL} (${fx.date}); sem lista TCG/OCG: ${out.filter(d => d.nl).map(d => d.t + ':' + d.n).join(', ')}`);
+const liberados = out.filter(d => d.t !== 'S');
+console.log(`dólar R$ ${fx.rates.BRL} (${fx.date}); com lista do Master Duel: ${decks.filter(d => d.site === 'mdm' && !d.cas).map(d => d.tier + ':' + d.name).join(', ')}`);
 console.log('liberados por preço (R$):', [150, 300, 600, 1000, 2000].map(v => `até ${v}: ${liberados.filter(d => brl(d) <= v).length}`).join(' · '), `· total ${liberados.length}`);
 console.log('mais baratos:', [...liberados].sort((a, b) => a.usd - b.usd).slice(0, 12).map(d => `${d.n} R$${brl(d)}${d.np ? `(+${d.np} sem preço)` : ''}`).join(', '));
 console.log('sem as genéricas:', [150, 300, 600].map(v => `até ${v}: ${liberados.filter(d => d.uo * fx.rates.BRL <= v).length}`).join(' · '));
 for (const n of ['Sky Striker', 'Mitsurugi', 'X-Saber', 'Branded', 'Runick', 'Vanquish Soul', 'Centur-Ion', 'Tenpai Dragon', 'Purrely', 'Dark World', 'Fire King', 'Labrynth']) {
   const d = out.find(x => x.n === n);
-  console.log(n, d ? (d.nl ? 'sem lista' : `${d.t} lista R$${brl(d)} · sem genéricas R$${Math.round(d.uo * fx.rates.BRL)}`) : '—');
+  console.log(n, d ? `${d.t} lista R$${brl(d)} · sem genéricas R$${Math.round(d.uo * fx.rates.BRL)}` : '—');
 }
