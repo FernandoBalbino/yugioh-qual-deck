@@ -596,7 +596,7 @@ mark.key { background: #ffeaa8; font-weight: 700; color: var(--ink); } mark.lock
 @media (prefers-reduced-motion: reduce) { .q, .m-face, .pile i, .q-seq img, .q-reveal, .q-reveal p, .q-flip, .q-sum, .q-sum li, .q-sum .cta, .swap[open] { animation: none !important; } }
 
 /* ---------- tela de carregamento ---------- */
-.loader { position: fixed; inset: 0; z-index: 100; display: grid; justify-items: center; align-content: center; padding: 24px var(--pad); background: var(--bg); text-align: center; animation: l-off 0s 60s forwards; }
+.loader { position: fixed; inset: 0; z-index: 100; display: grid; justify-items: center; align-content: center; padding: 24px var(--pad); background: var(--bg); text-align: center; animation: l-off 0s 30s forwards; }
 .pronto .loader { display: none; }
 html:not(.pronto) body { overflow: hidden; }
 .l-deck { position: relative; width: clamp(128px, 24dvh, 190px); aspect-ratio: 59 / 86; margin-bottom: 30px; }

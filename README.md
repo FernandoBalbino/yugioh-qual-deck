@@ -15,7 +15,7 @@ Feito para o celular primeiro, com versão de desktop. As cartas 3D (abertura, q
 
 ## Carregamento
 
-Na primeira visita, uma tela ("Baixando as cartas…") baixa tudo o que aparece antes de abrir um deck: capas, cartas do quiz, verso e o motor 3D, cerca de 6 MB. Depois de 4 segundos aparece "Entrar agora", para ninguém ficar preso em internet lenta. As imagens ficam guardadas no aparelho (`baixar.js` grava, `sw.js` entrega), então nas próximas visitas o site abre direto, sem baixar de novo.
+Na primeira visita, uma tela ("Baixando as cartas…") baixa tudo o que aparece antes de abrir um deck: capas, cartas do quiz, verso e o motor 3D, cerca de 6 MB. Depois de 4 segundos aparece "Entrar agora" e, com 20, o site abre sozinho e termina de baixar por trás, para ninguém ficar preso em internet lenta. As imagens ficam guardadas no aparelho (`baixar.js` grava, `sw.js` entrega), então nas próximas visitas o site abre direto, sem baixar de novo.
 
 As imagens dos decks somam mais de 280 MB e não cabem na entrada. Em Wi-Fi bom elas são adiantadas por trás enquanto a pessoa navega, até 60 MB por visita, na ordem da tier list; em dados móveis, no iPhone e no Firefox (que não informam o tipo de rede) baixam ao abrir cada deck.
 

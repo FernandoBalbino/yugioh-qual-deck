@@ -2,7 +2,7 @@
 import { HD, loadGuide } from './ficha.js';
 // Refez uma imagem com o mesmo nome? Aumente o número: todo mundo baixa de novo.
 const CACHE = 'qualdeck-2', PRONTO = 'qd-baixado', ADIANTADO = 'qd-adiantado';
-const LIMITE = 45e3, POR_VISITA = 60e6;
+const LIMITE = 20e3, POR_VISITA = 60e6;
 const root = document.documentElement, el = document.getElementById('loader'), $ = s => el.querySelector(s);
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const memo = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* sem armazenamento: só não lembra */ } } };
