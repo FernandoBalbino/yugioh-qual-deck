@@ -1,5 +1,6 @@
 // Ficha do deck: o que faz, como joga e o campo final em 3D, sempre com as imagens reais das cartas
 // repositórios vizinhos no mesmo GitHub Pages: t/ miniatura, c/ campo, h/ arte dos chefes; o zoom fica em dois porque cada site aceita 1 GB
+import { mark } from './marca.js';
 export const HD = '../ygoproxies-hd-cards/';
 const zoomUrl = p => `../ygoproxies-hd-zoom-${p % 2}/z/${p}.webp`;
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -32,7 +33,7 @@ export function openCard(id, { p, name, text, ours } = {}) {
   img.alt = name || '';
   if (ours) text = `${text ? text + '\n\n' : ''}Tradução nossa: a Konami não publicou esta carta em português.`;
   box.hidden = !text;
-  if (text) { box.querySelector('b').textContent = name; box.querySelector('p').textContent = text; box.scrollTop = 0; }
+  if (text) { box.querySelector('b').textContent = name; box.querySelector('p').innerHTML = mark(text); box.scrollTop = 0; }
   zoom.showModal();
 }
 zoom.addEventListener('click', e => { if (!e.target.closest('.zoom-text')) zoom.close(); });

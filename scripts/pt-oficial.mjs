@@ -4,7 +4,9 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 const at = p => new URL(p, import.meta.url), OUT = at('./pt-oficial.json');
 const api = async q => (await (await fetch('https://db.ygoprodeck.com/api/v7/cardinfo.php?' + q)).json()).data;
 const [en, pt] = await Promise.all([api('misc=yes'), api('language=pt')]);
-const has = new Set(pt.filter(c => c.name !== c.name_en).map(c => c.id));
+// em quase todo Pêndulo o YGOPRODeck só traduz o efeito de monstro e deixa o de Pêndulo em inglês: esses também vêm da Konami
+const enPend = new Map(en.map(c => [c.name, c.pend_desc])), ptId = new Map(pt.map(c => [c.name_en, c.id]));
+const done = new Set(pt.filter(c => c.name !== c.name_en && !(c.pend_desc && c.pend_desc === enPend.get(c.name_en))).map(c => c.name_en)), has = { has: id => done.has(card.get(id)?.name) };
 const card = new Map(en.flatMap(c => c.card_images.map(i => [i.id, c]))); // artes alternativas têm passcode próprio
 const rank = { A: 0, B: 1, C: 2, D: 3, E: 4, S: 5 }, slug = n => n.toLowerCase().replace(/☆/g, '-').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 globalThis.window = {}; new Function('window', readFileSync(at('../data.js'), 'utf8'))(window);
@@ -40,5 +42,6 @@ const worker = async () => { for (let c; (c = todo.shift()) && bad <= 5;) {
   await new Promise(r => setTimeout(r, 450));
 } };
 await Promise.all([worker(), worker(), worker()]);
+for (const c of en) { const p = ptId.get(c.name); if (p && p !== c.id && out[c.id]) out[p] = out[c.id]; } // o catálogo em português às vezes usa outro código para a mesma carta
 writeFileSync(OUT, JSON.stringify(out));
 console.log('com português:', Object.values(out).filter(Boolean).length, 'sem:', Object.values(out).filter(v => !v).length);

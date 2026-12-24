@@ -90,21 +90,27 @@ function draw(pool, n, rnd) { // sorteia decks com mais peso para os que estão 
   return out;
 }
 
+// tudo que dá para escolher nas perguntas de lista fechada (só o que algum deck usa)
+const LISTS = { invocacao: MECH, odeia: HATE, agora: NOW, vencer: WIN };
+export const options = (decks, type) => (LISTS[type] || []).filter(t => decks.some(d => d.lv[t]));
+
 // próxima pergunta. `can(d)` diz quais decks podem aparecer na tela (têm ficha e não são proibidos)
-export function nextQuestion(decks, answers, { can = () => true, rnd = Math.random } = {}) {
+// `type` força o tipo, `not` evita um tipo e `avoid` evita decks que já estão na tela (janela "Outras opções")
+export function nextQuestion(decks, answers, { can = () => true, rnd = Math.random, type: only, not, avoid = [] } = {}) {
   const now = affinity(decks, answers), k = answers.length, last = answers.at(-1)?.type;
   const uses = Object.fromEntries(TYPES.map(t => [t, answers.filter(q => q.type === t).length]));
   const seen = new Set(answers.filter(q => BY_DECK.includes(q.type)).flatMap(q => q.opts)), duel = k >= 15;
   let pool = now.filter(x => can(x.d)).sort((a, b) => b.p - a.p);
   if (duel) pool = pool.slice(0, 12); // duelo final: só entre os finalistas
-  const fresh = pool.filter(x => !seen.has(x.d.n)), decksFrom = duel || fresh.length < 12 ? pool : fresh;
+  const fresh = pool.filter(x => !seen.has(x.d.n)); let decksFrom = duel || fresh.length < 12 ? pool : fresh;
   const missing = TYPES.filter(t => !uses[t]);
   let types = duel ? BY_DECK : k < 12 && missing.length >= 12 - k ? missing : TYPES; // nas 12 primeiras, todo tipo aparece
   if (types.length > 1) types = types.filter(t => t !== last);
-  const live = keys => keys.filter(t => decks.some(d => d.lv[t]));
-  const sets = {
-    invocacao: () => sample(live(MECH), 4, rnd), odeia: () => sample(live(HATE), 4, rnd), agora: () => sample(live(NOW), 3, rnd), vencer: () => sample(live(WIN), 3, rnd), turno: () => [0, 0.5, 1],
-  };
+  if (only) types = [only];
+  else if (not) types = types.some(t => t !== not) ? types.filter(t => t !== not) : (duel ? BY_DECK : TYPES).filter(t => t !== not && t !== last);
+  if (avoid.length) { const other = decksFrom.filter(x => !avoid.includes(x.d.n)); if (other.length >= 6) decksFrom = other; }
+  const sets = { turno: () => [0, 0.5, 1] };
+  for (const t in LISTS) { const every = options(decks, t); sets[t] = () => sample(every, t === 'invocacao' || t === 'odeia' ? 4 : 3, rnd); }
   let best = null;
   for (const type of types) {
     const old = answers.filter(q => q.type === type).map(q => [...q.opts].sort().join());

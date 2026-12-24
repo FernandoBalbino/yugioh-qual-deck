@@ -21,6 +21,7 @@ if (!cache.ptText) {
   const [en, pt] = await Promise.all([api(''), api('?language=pt')]);
   cache.ptText = Object.fromEntries(pt.filter(c => c.name !== c.name_en).map(c => [c.name_en, [c.name, c.desc]]));
   cache.enName = Object.fromEntries(en.map(c => [c.id, c.name]));
+  cache.enText = Object.fromEntries(en.flatMap(c => c.card_images.map(i => [i.id, c.desc])));
   delete cache.pt;
   writeFileSync(at('./.cache-api.json'), JSON.stringify(cache));
 }
@@ -28,7 +29,10 @@ const key = n => n.toLowerCase().replace(/[^a-z0-9★☆]/g, ''); // o yugiohmet
 const PT = Object.fromEntries(Object.entries(cache.ptText).map(([n, v]) => [key(n), v]));
 const NOSSA = nossa();
 for (const list of [JSON.parse(readFileSync(at('./pt-oficial.json'), 'utf8')), NOSSA]) for (const [id, v] of Object.entries(list)) // a nossa por último: só preenche o que falta
-  if (v && cache.enName[id]) PT[key(cache.enName[id])] ??= [v[0], v[2] ? `[Efeito de Pêndulo]\n${v[2]}\n[Efeito de Monstro]\n${v[1]}` : v[1]];
+  if (v && cache.enName[id]) {
+    const k = key(cache.enName[id]), t = [v[0], v[2] ? `[Efeito de Pêndulo]\n${v[2]}\n[Efeito de Monstro]\n${v[1]}` : v[1]];
+    PT[k] = !PT[k] || /\[ ?Pendulum Effect ?\]/.test(PT[k][1]) ? t : PT[k]; // o YGOPRODeck deixa o efeito de Pêndulo em inglês
+  }
 
 // nome em português + marca de tradução nossa (não oficial), que o site avisa no zoom
 const ours = new Set(Object.entries(NOSSA).filter(([id, v]) => PT[key(cache.enName[id])]?.[0] === v[0]).map(([id]) => key(cache.enName[id])));
@@ -40,6 +44,12 @@ const seen = {}; for (const d of window.DECKS) { const l = JSON.parse(readFileSy
 const EXTRA = /Fusion|Synchro|Xyz|Link/;
 const hand = (rows, d, campo) => rows.filter(r => { const c = cache.cards[r[0]]; return r[3] && c && !EXTRA.test(c.mt.join()) && !c.ht && (seen[r[1]] < 9 || d.k.includes(r[1])); })
   .sort((a, b) => d.k.includes(b[1]) - d.k.includes(a[1]) || campo.some(c => c.p === b[3]) - campo.some(c => c.p === a[3]) || b[2] - a[2]).slice(0, 5);
+// o que a mesa faz com o oponente (scripts/mesas.txt): deck -> [[trecho da carta, frase, trava?]]
+const MESAS = Object.fromEntries(readFileSync(at('./mesas.txt'), 'utf8').replace(/\r/g, '').split(/^== /m).slice(1).map(b => {
+  const [name, ...lines] = b.trim().split('\n');
+  return [name.trim(), lines.filter(Boolean).map(l => { const i = l.indexOf(': '); return [l.slice(0, i).replace(/^!/, ''), l.slice(i + 2).trim(), l[0] === '!']; })];
+}));
+const LOCK = /cannot|can only|can also only|neither player|skip|instead|negate|become|changed? to|discard 1 card or/i; // toda trava tem que proibir, limitar ou trocar algo no texto oficial
 const M_ORDER = [2, 1, 3, 0, 4], S_ORDER = [2, 1, 3, 0, 4];
 for (const file of readdirSync(at('./fichas/')).filter(f => f.endsWith('.txt')).sort()) {
   for (const block of readFileSync(at('./fichas/' + file), 'utf8').replace(/\r/g, '').split(/^== /m).slice(1)) {
@@ -90,7 +100,16 @@ for (const file of readdirSync(at('./fichas/')).filter(f => f.endsWith('.txt')).
     if (out[d.n]) fail('ficha repetida');
     const best = hand(rows, d, campo), mao = [...best, ...best.filter(r => r[2] > 1)].slice(0, 5).map(put); // poucas cartas próprias: repete uma que o deck usa 2 ou 3 vezes
     if (mao.length < 5) fail(`mão com ${mao.length} cartas`);
-    out[d.n] = { faz: text(f.faz), como: [text(f['1']), text(f['2']), text(f['3'])], vez: text(f.vez), fraco: text(f.fraco), campo, mao, cartas, capa: rows.find(r => r[0] === d.cover)?.[3] || codeOf[cache.cards[d.cover]?.n || d.k[0]] };
+    // resumo da mesa: a carta citada tem que estar no campo final
+    const names = Object.fromEntries(campo.map(c => [c.p, cache.enName[c.p] || rows.find(r => r[3] === c.p)[1]])), mesa = (MESAS[d.n] || []).map(([q, t, lock]) => {
+      const exact = q.endsWith('='), low = q.replace(/=$/, '').toLowerCase(), hits = Object.entries(names).filter(([, n]) => exact ? n.toLowerCase() === low : n.toLowerCase().includes(low));
+      if (hits.length !== 1) { fail(`mesa: "${q}" ${hits.length ? 'serve para ' + hits.map(h => h[1]).join(' / ') : 'não está no campo'}`); return null; }
+      if (t.length > 88) fail(`mesa: frase com ${t.length} letras: ${t}`);
+      if (lock && cache.enText && !LOCK.test(cache.enText[hits[0][0]] || '')) fail(`mesa: trava sem proibição no texto de ${hits[0][1]}`);
+      return [+hits[0][0], t, ...(lock ? [1] : [])];
+    }).filter(Boolean);
+    if (!mesa.length || mesa.length > 3) fail(`mesa com ${mesa.length} frases (de 1 a 3)`);
+    out[d.n] = { mesa, faz: text(f.faz), como: [text(f['1']), text(f['2']), text(f['3'])], vez: text(f.vez), fraco: text(f.fraco), campo, mao, cartas, capa: rows.find(r => r[0] === d.cover)?.[3] || codeOf[cache.cards[d.cover]?.n || d.k[0]] };
   }
 }
 const missing = window.DECKS.filter(d => !out[d.n]);

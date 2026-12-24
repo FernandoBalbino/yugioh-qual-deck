@@ -44,12 +44,15 @@ node scripts/decks.mjs     # data.js, lists/<deck>.json (com o código de cada c
 node scripts/fichas.mjs    # guides/<deck>.json e guides.js: fichas de scripts/fichas/*.txt com nomes e textos em PT. Rode SEMPRE depois do decks.mjs (ele também põe os nomes em PT em lists/)
 node scripts/pt-nossa.mjs ../ygoproxies/src/data   # manda as traduções para o YGO Proxies
 node scripts/teste-afinidade.mjs                   # simula pessoas respondendo ao quiz detalhado
+node scripts/teste-marca.mjs                       # confere o destaque das palavras-chave dos efeitos
 node scripts/art.mjs .     # art/<id>.webp: recorte da arte das capas e das opções (precisa do Playwright e do Edge)
 ```
 
 - Para cada deck, o script lê as listas de torneio mais recentes (até 8 legais), tira as cartas genéricas (hand traps e cartas usadas por muitos decks) e marca as tags pelo tipo e pelo texto das cartas que sobram.
 - **Uma tag só fica se a lista de exemplo mostrada no site tiver uma carta que a justifique.** Essas cartas vão em `lists/<deck>.json` (campo `why`) e aparecem na página do deck em "Por que essas tags"; o script confere isso no fim e para com erro se alguma tag ficar sem carta.
 - **Fichas** (`scripts/fichas/*.txt`): o que o deck faz, três passos, o turno do oponente, o ponto fraco e a mesa final. Foram escritas por nós a partir das listas e do texto das cartas; o script para se uma carta citada não existir na lista.
+- **Mesas** (`scripts/mesas.txt`): o que o campo final faz com o oponente, uma frase por carta, com as travas (floodgates) marcadas com `!`. O `fichas.mjs` para se a carta não estiver no campo ou se a trava não existir no texto oficial.
+- **Destaque dos efeitos** (`marca.js`): amarelo é o que a carta faz, vermelho é o que trava o oponente.
 - **Afinidade** (`afinidade.js`): cada resposta aumenta ou diminui a chance de cada deck, e a próxima pergunta é a que mais separa os que ainda estão no páreo. Hand traps e cartas genéricas não contam.
 - **Português**: texto oficial do YGOPRODeck; o que falta lá vem do banco de dados da Konami (`scripts/pt-oficial.mjs` → `scripts/pt-oficial.json`); cartas que a Konami nunca publicou em português usam a nossa tradução (`scripts/pt-nossa.txt`), e o site avisa no zoom da carta. O texto oficial sempre ganha.
 - **Imagens das cartas em PT**: [ygoproxies-hd-cards](https://github.com/FernandoBalbino/ygoproxies-hd-cards) (240, 480 e 720 px) e [ygoproxies-hd-zoom-0](https://github.com/FernandoBalbino/ygoproxies-hd-zoom-0) / [ygoproxies-hd-zoom-1](https://github.com/FernandoBalbino/ygoproxies-hd-zoom-1) (1080 px para o zoom, separadas por código par ou ímpar porque o GitHub Pages aceita até 1 GB por site). Sem a imagem em PT, o site mostra a carta em inglês.

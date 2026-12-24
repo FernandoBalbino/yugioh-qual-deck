@@ -90,7 +90,7 @@
     </header>
     <div class="det-count"><span class="dbox" id="detBox" aria-hidden="true"><i></i><b>0</b></span><p><b id="detLeft"></b> decks ainda combinam com você</p></div>
     <div id="detBody"></div>
-    <div class="dock two"><button type="button" class="cta ghost" id="detSwap">Outras opções</button><button type="button" class="cta" id="detPick" disabled>Escolher</button></div>
+    <div class="dock two"><button type="button" class="cta ghost" id="detSwap"><span>Outras opções</span><i></i></button><button type="button" class="cta" id="detPick" disabled>Escolher</button></div>
   </section>
 
   <!-- Resultado -->
@@ -145,6 +145,9 @@
     <div id="tierRows"></div>
   </section>
 
+  <dialog class="swap" id="swap" aria-labelledby="swTitle"><div class="sw-box"><h2 id="swTitle"></h2><p class="sw-sub"></p><div class="sw-grid"></div>
+    <div class="sw-foot"><button type="button" class="cta" data-s="cards">Mostrar outras cartas</button><button type="button" class="cta ghost" data-s="type">Trocar o tipo de pergunta</button></div>
+    <button type="button" class="circle" aria-label="Fechar"><span aria-hidden="true">×</span></button></div></dialog>
   <dialog class="zoom" id="zoom"><img alt=""><div class="zoom-text" tabindex="0" hidden><b></b><p></p></div><button type="button" class="circle" aria-label="Fechar"><span aria-hidden="true">×</span></button></dialog>
 
   <!-- Imprimir deck: PDF montado com o motor do YGO Proxies -->

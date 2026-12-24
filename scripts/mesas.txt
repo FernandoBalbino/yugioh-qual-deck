@@ -1,0 +1,1687 @@
+O que o campo final de cada deck faz com o oponente, para a animação do quiz detalhado. Lido no texto oficial de cada carta.
+Formato: "== Deck", depois uma linha por efeito: "trecho do nome em inglês: frase curta". "!" no começo = trava (floodgate): proíbe algo enquanto a carta está em campo.
+A carta tem que estar no campo final do deck (scripts/fichas). scripts/fichas.mjs confere os nomes, o tamanho e se a trava existe no efeito.
+
+== Blue-Eyes
+!Blue-Eyes Spirit Dragon: ninguém pode invocar 2 ou mais monstros de uma vez
+Ultimate Spirit: nega uma carta ou efeito ativado no campo
+Majesty: destrói até 3 cartas do oponente
+
+== Clown Crew
+Biancaviso: faz uma Invocação-Tributo no turno do oponente
+Meteor: o oponente não pode responder à sua Invocação-Tributo
+Finale: descarta cartas suas e destrói a mesma quantidade no campo
+
+== Magistus Fairy Tail
+Zoroa: nega um efeito de monstro e pode destruir uma carta
+Fairy Tail Ball: nega os efeitos de um monstro quando o oponente faz Invocação-Especial
+Luna: devolve um monstro do oponente para a mão
+
+== Maliss
+Hearts Crypter: bane uma carta do campo, até no turno do oponente
+MTP-07: bane mais uma carta do campo
+Red Ransom: troca o ATK e a DEF dos monstros do oponente
+
+== Power Patron
+Mediclius: pode banir todo o campo do oponente no turno dele
+Diactorus: nega uma ativação no campo e destrói a carta
+Impasto: nega um efeito de monstro
+
+== Radiant Typhoon
+Vibrant Vortex: nega um efeito de monstro do oponente
+Fonix: devolve 2 cartas do oponente ao Deck quando uma Magia Rápida é ativada
+Mystical Space Typhoon: destrói uma Magia ou Armadilha
+
+== Sky Striker
+Widow Anchor: nega os efeitos de um monstro e pode tomar o controle dele
+Zero: destrói uma carta do campo no turno do oponente
+Lemnisgate: devolve cartas do campo para a mão
+
+== Witchcrafter
+Distortion: nega qualquer ativação e destrói a carta
+Vice-Madame: destrói uma carta do campo quando uma Magia é ativada
+Celebration: destrói uma carta do oponente em troca de uma maga sua
+
+== Resonators
+Abyss: nega os efeitos de uma carta do oponente até o fim do turno
+Chains: nega os efeitos de vários monstros do oponente
+Crimson King: traz um dragão com ATK dobrado quando o oponente ativa um efeito de monstro
+
+== Tearlaments
+Sulliek: nega os efeitos de um monstro do oponente
+Kaleido-Heart: devolve cartas do oponente ao Deck
+Mixousia: faz uma Fusão no turno do oponente
+
+== Ashtra
+Domain: nega uma Magia ou Armadilha se o oponente não tiver carta virada para baixo
+Akasuna: vira todos os monstros do oponente para baixo
+Howl: destrói um monstro do oponente
+
+== Dark Time Wizard
+Dark Time Wizard: joga uma moeda e, se acertar, destrói todos os monstros do oponente
+Exceed: ignora Magias e efeitos de monstro ativados pelo oponente
+
+== Destiny HERO
+Destroyer Phoenix: destrói uma carta sua e outra do campo, até no turno do oponente
+Mask Change: troca um HERO por um Masked HERO no meio do turno
+
+== Magnet Warrior
+Koa'ki Meiru: nega um efeito de monstro e destrói o monstro
+Flux Ochsenfeld: devolve uma carta do oponente para a mão
+
+== Rokket
+Borrelend: nega os efeitos de um monstro, e o oponente não pode responder
+Borrelend: ataca todos os monstros do oponente e não pode ser destruído
+
+== Sun God
+Sun God of Darkness: manda ao Cemitério os monstros do oponente nas zonas que você escolher
+Leading Down: quando um monstro cai em batalha, o dono leva dano igual ao ATK dele
+Egyptian God Slime: segura o campo com 3000 de DEF e não é destruída por efeitos
+
+== DoomZ
+!DoomZ Destruction: o oponente não pode buscar cartas do Deck
+Drastrius: nega um efeito de monstro e pode equipar um monstro do oponente
+
+== Invoked
+Mechaba: nega uma ativação e bane a carta
+Virakam: nega a resposta do oponente aos seus monstros de Fusão
+
+== Phantom Knights
+Dark Requiem: nega um efeito de monstro e destrói a carta
+Fog Blade: nega os efeitos de um monstro, que também não pode atacar
+Bardiche: destrói uma carta quando um Xyz de TREVAS chega na zona dele
+
+== Umi
+Neo-Daedalus Rage: manda todas as cartas do campo ao Cemitério, menos "Umi"
+Levia-Dragoon: troca a mão inteira do oponente por cartas novas
+Monster Arms: nega um efeito de monstro
+
+== Mermail Atlantean
+!Abyssgaios: monstros de Nível 5 ou mais não podem atacar
+Abyssgaios: nega os efeitos dos monstros do oponente com menos ATK que ele
+Monster Arms: nega um efeito de monstro
+
+== Lunalight
+Liger Dancer: destrói todos os monstros do oponente que vieram por Invocação-Especial
+
+== Orcust
+Crescendo: nega qualquer ativação e bane a carta
+Babel: libera os efeitos "Orcust" do Cemitério no turno do oponente
+Dingirsu: manda uma carta do oponente ao Cemitério ao ser invocado
+
+== Crystron Trains
+Gustav Rocket: nega um efeito de monstro, destrói a carta e causa 1000 de dano
+Eleskeletus: tira 500 de ATK e DEF dos monstros do oponente
+
+== Pendulum Magician
+Vortex: nega uma ativação e destrói a carta
+Horoscope: nega uma Magia do oponente
+
+== R.B.
+Ga10 Cutter: nega uma Magia ou Armadilha e destrói a carta
+Next Phase: nega um efeito de monstro e destrói a carta
+Lambda Blade: toma um monstro do oponente no turno dele
+
+== Cyber Dragon
+Infinity: nega uma ativação por turno e destrói a carta
+Infinity: no seu turno, prende um monstro em ataque como matéria
+
+== Regenesis
+Sage: nega uma ativação e destrói a carta
+Warrior: devolve um monstro do oponente para a mão
+Regenesis Dragon: bane uma Magia ou Armadilha do oponente
+
+== Runick
+!Rivalry: cada jogador só pode ter monstros de um Tipo no campo
+Freezing Curses: nega os efeitos de um monstro e bane 3 cartas do Deck do oponente
+Fountain: libera as Magias "Rúnika" da mão no turno do oponente
+
+== Trirealm Rift
+!Vilvortex: com o seu Deck vazio, o oponente não ativa nada no seu turno
+Havocs: nega um efeito de monstro do oponente
+Darkness: destrói uma carta do campo por turno
+
+== Kewl Tune
+B2B: faz um Sincro no turno do oponente e sobe em 2 os Níveis dos monstros dele
+Loudness War: usa um efeito do Cemitério quando o oponente ativa algo
+
+== Memento
+!Mementomictlan=: o oponente não ativa Magias nem Armadilhas quando o seu "Memento" luta
+Creation King: destrói monstros seus e a mesma quantidade de cartas do oponente
+Combined Creation: traz um "Memento" de volta quando o oponente ativa algo
+
+== Earth Machine
+Gustav Rocket: nega um efeito de monstro, destrói a carta e causa 1000 de dano
+Flying Launcher: no seu turno, destrói Magias e Armadilhas
+
+== HEROs
+!Dark Law: tudo que iria ao Cemitério do oponente é banido
+!Plasma: os monstros do oponente ficam com os efeitos negados
+Dark Law: bane uma carta da mão do oponente quando ele busca no Deck
+
+== White Forest Azamina
+Diabell: traz um Sincro quando o oponente ativa uma carta ou efeito
+Sinful Spoils: faz uma Fusão no turno do oponente
+Rciela: seus Sincros magos não são destruídos por efeitos do oponente
+
+== Snake-Eye
+Winter Raven: nega os efeitos de uma carta do campo
+Flamberge: traz um monstro da zona de Magias no turno do oponente
+Divine Temple: traz mais um quando o oponente invoca
+
+== Zenet
+Sphinx: vira todos os monstros do oponente para baixo
+Sphinx: equipado, ignora os efeitos ativados pelo oponente
+
+== Marincess
+!Aqua Argonaut: o oponente só pode atacar ele
+Aqua Argonaut: nega uma Magia ou Armadilha no turno do oponente
+Wave: nega os efeitos de um monstro do oponente
+
+== Tenpai Dragon
+!Transcendent: o oponente não ativa nada na Fase de Batalha
+Transcendent: obriga todos os monstros do oponente a atacar
+Sangen Summoning: na sua Fase Principal 1, seus dragões de FOGO ignoram os efeitos do oponente
+
+== Banquet FTK
+Banquet: bane cartas do Deck Adicional do oponente até o fim do turno
+Dynamite: causa 300 de dano por carta banida do oponente
+
+== D/D/D
+!Eternal Darkness: o oponente não pode usar monstros em Fusão, Sincro, Xyz nem Tributo
+Caesar: nega um efeito que invoca monstros e destrói a carta
+Ragnarok: nega um efeito de monstro ativado na mão
+
+== Exosister
+Magnifica: bane uma carta do oponente
+Karmael: troca o efeito do oponente por um que devolve uma carta à SUA mão
+Returnia: bane uma carta do campo ou do Cemitério do oponente
+
+== Gem-Knights
+Master Diamond: traz até 3 cavaleiros no turno do oponente
+Lady Rose: no seu turno, destrói uma carta quando o oponente responde com um monstro
+
+== Odion
+Verdict: nega uma Magia ou Armadilha e pode destruir todos os monstros do oponente
+Swamp: nega os efeitos de várias cartas do oponente
+Divine Serpent: destrói uma carta do oponente quando uma Armadilha é ativada
+
+== Phantom Knights Orcust
+Crescendo: nega qualquer ativação e bane a carta
+Dark Requiem: nega um efeito de monstro e destrói a carta
+Fog Blade: nega os efeitos de um monstro, que também não pode atacar
+
+== Shaddoll
+!Winda: cada jogador só faz uma Invocação-Especial por turno
+Schism: faz uma Fusão e manda um monstro do oponente ao Cemitério
+Meshahrail: ignora Magias e Armadilhas do oponente
+
+== Stun
+!Inspector: limita quantos efeitos de monstro cada jogador ativa por turno
+!Shatranga: o oponente só tenta ativar 5 efeitos de monstro por turno
+Disturbance: passa um anjo ao oponente e nega as cartas vizinhas dele
+
+== Tellarknight
+!Diamond: ninguém pode mandar cartas do Deck ao Cemitério
+Diamond: nega os efeitos de monstros de TREVAS
+Ptolemy: devolve monstros do oponente ao Deck
+
+== Azamina
+Ilia Silvia: nega uma carta ou efeito do oponente
+Moa Regina: destrói até 2 cartas quando uma "Azamina" é ativada
+Morrian: vira um monstro do campo para baixo
+
+== Fiendsmith Control
+Desirae: nega os efeitos de várias cartas do campo
+Last Stand: nega uma Magia ou Armadilha e destrói a carta
+Desperado: destrói uma carta do campo
+
+== Pumpking Zombies
+Vortex of Time: troca o efeito do oponente por uma moeda que bane monstros dele
+Undying Legion: prende um monstro do oponente como matéria
+Samuel: nega os efeitos de um monstro do oponente
+
+== Chimera
+Mirror Swordknight: nega um efeito de monstro do oponente
+Chimera the King: tira uma carta da mão do oponente quando vem por Fusão
+
+== Dogmatika
+Punishment: destrói um monstro do oponente
+Quadogmatika: traz um monstro do Cemitério ou banido no turno do oponente
+
+== Dragon Ruler
+Eclipse: nega uma Magia ou Armadilha e bane a carta
+Chasma: usa o efeito de um "Dragão Soberano" direto do Deck
+
+== K9
+Ripper: nega um efeito de monstro ativado na mão ou no Cemitério
+Werewolf: olha a mão do oponente e bane uma carta até o fim do turno
+Forced Release: sobe de Xyz e destrói uma carta do oponente
+
+== Kashtira
+!Arise-Heart: tudo que iria ao Cemitério é banido
+!Shangri-Ira: trava uma zona do campo cada vez que bane uma carta do oponente
+Big Bang: deixa cada jogador com só 1 monstro
+
+== Melffy
+Melffy of the Forest: nega os efeitos de um monstro, que também não pode atacar
+Melffy Puppy: foge para a mão quando o oponente invoca e traz outro animal
+
+== Monarchs
+Erebus: devolve uma carta do oponente ao Deck quando vem por Tributo
+Stormforth: deixa usar um monstro do oponente como Tributo
+
+== Railway
+Gustav Rocket: nega um efeito de monstro, destrói a carta e causa 1000 de dano
+Super Dora: deixa um monstro imune aos efeitos dos outros até o fim do turno
+Juggernaut: ganha 2000 de ATK e ataca vários monstros
+
+== Voiceless Voice
+!Barrier: o oponente não pode mirar seus monstros de LUZ com efeitos
+Skull Guardian: nega uma ativação e destrói a carta
+Radiance: destrói cartas do oponente
+
+== Insect
+Fly & Sting: nega um efeito de monstro e destrói o monstro
+Heavy Cavalry: bane um inseto seu e um monstro do campo
+Stag Sovereign: destrói 2 monstros quando o oponente invoca do Deck
+
+== Predaplant
+Triphyoverutum: nega uma invocação do Deck Adicional e destrói o monstro
+Dragostapelia: põe um marcador num monstro e nega os efeitos dele
+
+== Utopia
+!Future Zexal: o oponente não pode atacar nem mirar as suas outras cartas
+Draco Future: nega um efeito de monstro e toma o controle dele
+Barrier: nega qualquer ativação
+
+== Warrior Combo
+Eteo: devolve uma carta do campo para a mão quando o oponente ativa algo
+Ohime: o dano de batalha que seria seu vai para o oponente
+Home Stadium: nega os efeitos de uma carta do oponente
+
+== Ryzeal
+Detonator: destrói uma carta quando o oponente ativa algo
+Cross: nega um efeito de monstro por turno
+Plasma Hole: destrói cartas do oponente
+
+== Ryzeal Mitsurugi
+Murakumo: nega um efeito se o oponente não descartar uma carta
+Detonator: destrói uma carta quando o oponente ativa algo
+Purification: nega uma ativação e destrói a carta
+
+== Salamangreat
+Roar: nega qualquer ativação e destrói a carta
+Rage: destrói cartas do oponente
+Pyro Phoenix: causa dano igual ao ATK do Link que chegar no campo do oponente
+
+== Dragon Link
+Savage: nega uma carta ou efeito do oponente
+Dis Pater: destrói o monstro ou nega o efeito dele
+Heavenly Spheres: devolve uma carta do campo para a mão no turno do oponente
+
+== Endymion
+Jackal King: nega um efeito de monstro e destrói a carta
+Mighty Master: nega uma Magia ou Armadilha e destrói a carta
+
+== Gimmick Puppet
+Fanatix: destrói o monstro que chega ao campo do oponente e causa dano
+Service Puppet: toma monstros do oponente até o fim do turno
+Dark Strings: no seu turno, marca os monstros do oponente para destruir depois
+
+== Lightsworn
+Curious: recupera uma carta do Cemitério se o oponente tirar ela do campo
+Minerva: seus Luminosos não podem ser banidos por efeitos
+
+== Reindsurm
+Giriakarma: nega um efeito de monstro e pode devolver monstros ao Deck
+Encounter: nega qualquer ativação
+Gigalovendra: devolve até 2 monstros ao Deck quando o oponente invoca
+
+== Speedroid
+Crystal Clear: nega uma ativação por turno e destrói a carta
+Four Heavenly: faz um Sincro quando o oponente ativa algo
+Rider: traz 2 Sincros de VENTO no turno do oponente
+
+== Arcana Force
+!Chaos Ruler: o oponente não ativa efeitos de monstros no campo
+The World: se sair cara, pode pular o próximo turno do oponente
+
+== Bystial
+Dis Pater: destrói o monstro ou nega o efeito dele
+Regained: traz um "Bistial" do Cemitério quando o oponente invoca
+Chaos Angel: bane uma carta do campo ao chegar
+
+== Cubic
+Bodhi: no seu turno, marca um monstro: ele não ataca e perde os efeitos
+Infinity: destrói uma carta do oponente
+Vijam: marca e congela o monstro que lutar com ele
+
+== Fire King
+Arvata: nega um efeito de monstro
+Sky Burn: destrói monstros seus e a mesma quantidade de cartas do oponente
+Sanctuary: faz um Xyz quando o oponente faz Invocação-Especial
+
+== Fur Hire
+Rafale: nega um efeito de monstro do oponente
+Wiz: nega uma Magia ou Armadilha do oponente
+Fur All Your: destrói ou bane várias cartas do campo
+
+== Galaxy Photon
+Photon Lord: nega um efeito de monstro e pode destruir a carta
+Titanic Galaxy: nega uma Magia por turno e prende a carta como matéria
+Transmigration: nega tudo que o oponente ativou na corrente
+
+== Ghostrick
+Angel of Mischief: com 10 matérias, você vence o duelo
+Scare: vira monstros do oponente para baixo
+Dullahan: corta pela metade o ATK de um monstro
+
+== Labrynth
+Karma Cannon: vira todos os monstros para baixo e manda os outros ao Cemitério
+Lovely: destrói uma carta da mão ou do campo do oponente
+Big Welcome: do Cemitério, devolve uma carta do oponente para a mão
+
+== Lunalight Tri-Brigade
+Shuraig: bane uma carta do campo quando outra fera chega
+Liger Dancer: destrói todos os monstros do oponente que vieram por Invocação-Especial
+
+== Magical Musket
+Last Stand: nega uma Magia ou Armadilha e destrói a carta
+Desperado: destrói uma carta do campo
+Starfire: traz outro atirador quando uma Magia ou Armadilha é ativada na coluna dele
+
+== Radiant Typhoon Zoodiac
+Drident: destrói uma carta do campo, até no turno do oponente
+Mandate: nega os efeitos de uma carta quando o Tufão é ativado
+Mystical Space Typhoon: destrói uma Magia ou Armadilha
+
+== Ryu-Ge
+Dino Domains: nega um efeito de monstro no campo
+Sea Spires: devolve uma carta do campo para a mão no turno do oponente
+Ryu-Ge End: destrói um monstro do campo
+
+== Spellbook
+!Jowgen: ninguém pode fazer Invocação-Especial
+Fate: bane uma carta do oponente
+
+== Vanquish Soul
+Valius: destrói outra carta do campo, até no turno do oponente
+Razen: destrói os outros monstros da coluna dele
+Snow Devil: causa dano e pode destruir todos os monstros do campo
+
+== Winter Raven
+Vengeance: transforma um monstro em Magia Contínua no turno do oponente
+Curse of Diabell: destrói todas as cartas viradas para cima do oponente
+
+== Ancient Gear
+!Chaos Ancient Gear: monstros do oponente não ativam efeitos na Fase de Batalha
+Fortress: o oponente não pode responder às suas cartas "Mecanismo Antigo"
+Dark Golem: o oponente não ativa Magias nem Armadilhas quando ele ataca
+
+== Archfiend
+Luce: destrói uma carta quando outra carta sua é destruída por efeito
+Matador: destrói o monstro que lutar com ele e causa 1000 de dano
+
+== Armed Dragon
+Voloferniges: destrói uma carta do campo
+LV10 White: destrói uma carta quando ataca
+
+== B.E.S.
+Metal Slave: destrói uma nave sua e outra carta, até no turno do oponente
+Zelos: o oponente não pode mirar nem destruir suas naves com efeitos
+
+== Blackwings
+Assault Dragon: causa 700 de dano a cada efeito de monstro do oponente
+Assault Dragon: com 4 marcadores, destrói todas as cartas do campo
+Full Armor: no seu turno, toma um monstro do oponente que já ativou efeito
+
+== Code Talker
+Conflict: nega qualquer ativação e bane a carta
+Singularity: devolve cartas do campo ou do Cemitério do oponente para a mão
+
+== Crystron
+Gustav Rocket: nega um efeito de monstro, destrói a carta e causa 1000 de dano
+Cluster: destrói até 2 cartas do campo
+Eleskeletus: tira 500 de ATK e DEF dos monstros do oponente
+
+== Darklord
+!First Darklord: o oponente não pode mirar suas Fadas com efeitos
+Sanctified: nega os efeitos de um monstro
+Rebellion: destrói uma carta do campo
+
+== Dinomorphia
+!Rexterm: monstros com ATK igual ou maior que os seus PV não ativam efeitos
+Intact: nega um efeito de monstro e destrói o monstro
+Solemn Judgment: nega uma Invocação, Magia ou Armadilha
+
+== Dracoslayer
+Kirin: devolve um monstro do oponente para a mão no turno dele
+Ignister: no seu turno, destrói um Pêndulo e devolve uma carta do campo ao Deck
+
+== Dragunity
+!Georgius: equipado, impede o oponente de ativar monstros no Cemitério
+Areadbhair: nega um efeito de monstro e bane a carta
+Feather Storm: nega todos os efeitos de monstro do oponente no turno
+
+== Drytron
+DA Draconids: nega efeitos de monstro, até 2 vezes por turno
+Mu Beta: nega uma Magia ou Armadilha e destrói a carta
+Meteonis Draconids: manda cartas do oponente ao Cemitério no turno dele
+
+== Enneacraft
+Atil.SPIA: vira e nega uma corrente inteira do oponente
+Asta.PIXEA: vira e nega um efeito que mire nas suas cartas
+Archa.TAIL: vira e protege suas cartas de destruição
+
+== Exodia
+Unstoppable: nega uma Magia ou Armadilha por turno
+Exxod Fires: destrói todas as cartas do oponente
+
+== Galaxy Tachyon
+Titanic Galaxy: nega uma Magia por turno e prende a carta como matéria
+Transmigration: nega tudo que o oponente ativou na corrente
+Tachyon Dragon: nega os efeitos dos outros monstros na sua Fase de Batalha
+
+== Ghoti
+Deep Beyond: bane todas as cartas do campo se vier por Sincro no turno do oponente
+Fury: bane um monstro do oponente por um tempo
+Askaan: bane uma carta do oponente ao chegar
+
+== GMX
+COMPREX: com 5 dinossauros de matéria, tira 800 PV a cada invocação do oponente
+VELOX: procura outro monstro no Deck no turno do oponente
+Lab #5: o oponente não pode responder às suas invocações "GMX"
+
+== Live☆Twin
+Lil-la: o oponente paga 500 PV para declarar cada ataque
+Snitch: causa 200 de dano cada vez que o oponente invoca
+Trouble Sunny: troca de lugar com as gêmeas no turno do oponente
+
+== Magistus Charmer
+!Conflagrant: impede efeitos de um tipo à escolha: Fusão, Sincro, Xyz ou Link
+True Awakening: nega qualquer ativação e destrói a carta
+
+== Majespecter
+Tempest: nega uma Invocação-Especial ou um efeito de monstro
+Kirin: devolve um monstro do oponente para a mão no turno dele
+Bunbuku: não pode ser mirada nem destruída por efeitos do oponente
+
+== Mekk-Knights
+!Avramax: o oponente só pode atacar ele
+Secret: nega efeitos de monstro na coluna dos seus "Mekk-Cavaleiro"
+Avramax: na batalha, soma o ATK do monstro do oponente ao dele
+
+== Melodious
+Etoile: devolve cartas do oponente para a mão
+Schuberta: bane até 3 cartas de qualquer Cemitério
+Bloom: o oponente não pode responder quando sua cantora ataca
+
+== Mikanko
+Ni-Ni: toma um monstro do oponente no turno dele
+Purification Dance: devolve o monstro que o oponente invocar para a mão
+Uzuhime: o dano de batalha que seria seu vai para o oponente
+
+== Mimighoul
+!Dungeon: quem tem monstro virado para baixo não faz Invocação-Normal
+Giant Mimighoul: no seu turno, destrói cartas e causa 1000 de dano por carta
+Room: põe um baú surpresa no campo do oponente
+
+== Nekroz
+!Unicore: monstros vindos do Deck Adicional ficam sem efeitos
+Areadbhair: nega um efeito de monstro e bane a carta
+Divinemirror: faz um Ritual no turno do oponente
+
+== Odd-Eyes
+Vortex: nega uma ativação e destrói a carta
+Horoscope: nega uma Magia do oponente
+Override: no seu turno, nega uma resposta do oponente
+
+== Psychics
+FEVER: nega um efeito de monstro e destrói o monstro
+Blaster: bane um monstro do campo
+Rising Scale: vira para baixo um monstro de 2500 ou mais de ATK que ativar efeito
+
+== Purrely
+Noir: devolve uma carta do oponente ao fundo do Deck
+Beauty: nega os efeitos de um monstro do oponente
+Purrelyeap: troca de Xyz no turno do oponente
+
+== Rescue-ACE
+EXTINGUISH: destrói um monstro e impede os efeitos dele no turno
+Preventer: vira um monstro do oponente para baixo
+Turbulence: destrói uma carta quando o oponente tira outra carta sua do campo
+
+== S-Force
+!Mystify: com um monstro na coluna dela, o oponente não invoca por efeito de monstro
+Justify: nega os efeitos de um monstro e pode mudar ele de zona
+Gravitino: bane os monstros do oponente que saem do campo na coluna dos seus agentes
+
+== Spright
+Toadally: nega uma ativação, destrói a carta e pode ficar com ela
+Spright Red: nega um efeito de monstro
+Carrot: nega uma Magia ou Armadilha
+
+== Springans
+Captain Sargas: destrói uma carta no turno do oponente
+Champion: destrói ou devolve uma carta quando uma matéria é usada
+Blast: trava uma zona de monstro do oponente neste turno
+
+== SPYRAL
+Sleeper: destrói até 2 cartas do oponente, até no turno dele
+Resort: o oponente não pode mirar suas outras cartas "ESPIRÃO"
+
+== Super Quant
+!Great Magnus: com 6 matérias, o oponente não busca cartas do Deck
+Great Magnus: devolve uma carta do campo ao Deck
+Magnaliger: destrói um monstro do campo
+
+== Thunder Dragon
+!Colossus: o oponente não pode buscar cartas do Deck
+Titan: destrói uma carta quando um Trovão ativa efeito na mão
+
+== Toybox White Forest
+Diabell: traz um Sincro quando o oponente ativa uma carta ou efeito
+Silvera: vira os monstros do oponente para baixo ao chegar
+Rciela: seus Sincros magos não são destruídos por efeitos do oponente
+
+== Vaalmonica
+Zebufera: repete uma Magia ou Armadilha "Vaalmônica" no turno do oponente
+Followed Rhythm: pode destruir uma Magia ou Armadilha
+Dimonno: tira ATK dos monstros do oponente a cada marcador seu
+
+== Vanquish Soul K9
+Valius: destrói outra carta do campo, até no turno do oponente
+Ripper: nega um efeito de monstro ativado na mão ou no Cemitério
+Razen: destrói os outros monstros da coluna dele
+
+== Vendread
+!Executor: o oponente só pode mirar ele com efeitos
+!Battlelord: no seu turno, proíbe um tipo: monstros, Magias ou Armadilhas
+
+== Volcanic
+Emperor: causa 500 de dano a cada Invocação-Especial do oponente
+Detonator: destrói uma carta quando o oponente ativa algo
+Emission: causa dano igual ao ATK de um monstro
+
+== Dinos
+Astero: nega uma Invocação-Especial e destrói os monstros
+Dolkka: nega um efeito de monstro e destrói o monstro
+ALLOS: destrói o monstro do oponente antes da batalha
+
+== Invoked Fairy Tail
+Mechaba: nega uma ativação e bane a carta
+Teller: nega uma ativação e destrói a carta
+Fairy Tail Ball: nega os efeitos de um monstro quando o oponente faz Invocação-Especial
+
+== Onomat
+!Future Zexal: o oponente não pode atacar nem mirar as suas outras cartas
+Draco Future: nega um efeito de monstro e toma o controle dele
+Barrier: nega qualquer ativação
+
+== Ryzeal Umbral Horror
+!Untopia: cada jogador só faz 2 Invocações do Deck Adicional por turno
+Seal: nega uma ativação e pode prender um monstro
+Detonator: destrói uma carta quando o oponente ativa algo
+
+== Mitsurugi
+Murakumo: nega um efeito se o oponente não descartar uma carta
+Purification: nega uma ativação e destrói a carta
+Futsu: traz outra serpente quando o oponente faz Invocação-Especial
+
+== Performapal
+Vortex: nega uma ativação e destrói a carta
+Horoscope: nega uma Magia do oponente
+
+== Umbral Horror
+!Untopia: cada jogador só faz 2 Invocações do Deck Adicional por turno
+Victory: destrói uma carta do oponente
+Giant Hand: trava os efeitos de um monstro enquanto está em campo
+
+== 60 Card Pile
+Allied Code: nega uma ativação e bane a carta
+Hearts Crypter: bane uma carta do campo, até no turno do oponente
+
+== Dark Magician
+Dragoon: nega uma ativação por turno e destrói a carta
+Dragoon: não pode ser mirado nem destruído por efeitos
+Dark Magicians: compra uma carta quando uma Magia ou Armadilha é ativada
+
+== Fairy Tail
+Teller: nega uma ativação e destrói a carta
+Fairy Tail Ball: nega os efeitos de um monstro quando o oponente faz Invocação-Especial
+Luna: devolve um monstro do oponente para a mão
+
+== Gladiator Beasts
+Domitianus: nega um efeito de monstro e destrói o monstro
+Domitianus: você escolhe quem os monstros do oponente atacam
+Heraklinos: nega Magias e Armadilhas descartando 1 carta
+
+== Mitsurugi Orcust
+Crescendo: nega qualquer ativação e bane a carta
+Murakumo: nega um efeito se o oponente não descartar uma carta
+Babel: libera os efeitos "Orcust" do Cemitério no turno do oponente
+
+== Phantom Knight Pumpking
+Undying Legion: prende um monstro do oponente como matéria
+Pumpking: o oponente não mira seus Zumbis com efeitos de monstro
+Umbrage: vira monstro e muda um monstro do oponente para defesa
+
+== Radiant Typhoon Tenpai
+!Transcendent: o oponente não ativa nada na Fase de Batalha
+Transcendent: obriga todos os monstros do oponente a atacar
+Mandate: nega os efeitos de uma carta quando o Tufão é ativado
+
+== @Ignister
+Darkfluid: nega efeitos de monstro gastando marcadores
+Allied Code: nega uma ativação e bane a carta
+
+== ABC
+Dragon Buster: bane uma carta do campo, até no turno do oponente
+Hyper Dragon: destrói uma carta no turno do oponente
+
+== Abyss Actor
+!Fantastic Theater: os efeitos de monstro do oponente viram "destrua uma carta baixada"
+Super Producer: destrói uma carta sua para ganhar um efeito no turno do oponente
+Rise of the Abyss: no seu turno, destrói várias cartas do campo
+
+== Adamancipator
+Dragite: nega uma Magia ou Armadilha e destrói a carta
+Reframing: nega qualquer ativação
+Tiamite: pode devolver cartas do oponente para a mão quando ele ativa um monstro
+
+== Adventure Phantom Knights
+Gryphon Rider: nega uma ativação e destrói a carta
+Fog Blade: nega os efeitos de um monstro, que também não pode atacar
+Bardiche: destrói uma carta quando um Xyz de TREVAS chega na zona dele
+
+== Alien
+!Zer'oll: monstros com Marcador A ficam em defesa e não ativam efeitos
+Brainwashing: toma o controle de um monstro marcado
+Cell Explosion: destrói os monstros em ataque quando um marcado ataca
+
+== Altergeist
+Hexstia: nega uma Magia ou Armadilha e destrói a carta
+Protocol: nega um efeito de monstro e destrói a carta
+Silquitous: devolve uma carta do oponente para a mão
+
+== Amazement
+Horror House: nega os efeitos de um monstro ou vira ele para baixo
+Family Faces: toma o controle de um monstro com uma "Atração"
+Abomination: deixa um monstro com 0 de ATK no turno do oponente
+
+== Amorphage
+!Goliath: ninguém invoca do Deck Adicional, só "Amórfago"
+!Gluttony: ninguém ativa efeitos de monstro, só "Amórfago"
+Lysis: tira ATK e DEF de todos os monstros que não são "Amórfago"
+
+== Ancient Warriors
+Lu Feng: destrói o monstro mais forte do oponente, até no turno dele
+Guan Yun: o oponente não pode mirar seus outros guerreiros
+Chivalrous: traz uma Ficha quando o oponente faz Invocação-Especial
+
+== Aroma
+Marjoram: destrói uma carta do oponente quando você ganha PV
+Rosemary: nega os efeitos de uma carta quando você ganha PV
+Dried Winds: destrói um monstro quando você ganha PV
+
+== Ashtra Labrynth
+Domain: nega uma Magia ou Armadilha se o oponente não tiver carta virada para baixo
+Akasuna: vira todos os monstros do oponente para baixo
+Lovely: destrói uma carta da mão ou do campo do oponente
+
+== Batteryman
+Industrial: destrói um monstro e uma Magia ou Armadilha no seu turno
+Fuel Cell: devolve uma carta do oponente para a mão no seu turno
+
+== Battlewasp
+Ballista: tira 500 de ATK dos monstros do oponente por inseto banido
+Hama: se causar dano, tira 1000 de ATK dos monstros do oponente
+Halberd: corta pela metade o ATK do monstro que ele atacar
+
+== Battlin' Boxer
+General Kaiser: nega uma Invocação-Especial e destrói os monstros
+Cross Counter: nega um efeito de monstro e destrói o monstro
+Jolt: nega qualquer ativação na Fase de Batalha
+
+== Beetrooper
+Fly & Sting: nega um efeito de monstro e destrói o monstro
+Scale Bomber: destrói o monstro do oponente que ativar efeito
+Atlas: não pode ser mirada nem destruída por efeitos do oponente
+
+== Black Luster Soldier
+Shield: nega e destrói uma carta que mire em um monstro
+Envoy: bane um monstro do campo no seu turno
+
+== Bujin
+Bujincandescence: nega os efeitos de uma carta do oponente no seu turno
+Susanowo: ataca todos os monstros do oponente
+
+== Burning Abyss
+Fire Lake: destrói até 3 cartas do campo
+Pilgrim: tira uma carta da mão do oponente se ele destruir ela
+Virgil: devolve uma carta do oponente ao Deck no seu turno
+
+== Buster Blader
+!Destroyer Swordsman: monstros Dragão do oponente ficam em defesa e não ativam efeitos
+!Buster Dragon: todos os monstros do oponente viram Dragão
+
+== Centur-Ion
+Legatia: destrói o monstro mais forte do oponente ao chegar
+Auxila: suas Magias e Armadilhas não são destruídas por efeitos
+Primera: na zona de Magias, protege seus "Centur-Ião" de Nível 5 ou mais
+
+== Chronomaly
+Vimana: nega um efeito de monstro
+Chateau: deixa o ATK de um monstro em 0, até no turno do oponente
+Chaos Atlandis: no seu turno, equipa um monstro do oponente
+
+== Cipher
+Neo Galaxy-Eyes: no seu turno, toma até 3 monstros do oponente
+Cipher X: o oponente não pode mirar seus monstros de LUZ
+
+== Cloudian
+Cirrostratus: no seu turno, destrói um monstro gastando 2 marcadores
+Eye of the Typhoon: não pode ser destruído em batalha
+
+== Constellar
+Pleiades: devolve uma carta do campo para a mão, até no turno do oponente
+Ptolemy: devolve monstros do oponente ao Deck
+
+== Crusadia
+!Avramax: o oponente só pode atacar ele
+Equimax: nega os efeitos de uma carta do oponente
+Avramax: não pode ser mirado por efeitos do oponente
+
+== Crystal Beast
+Miracle: nega qualquer ativação e destrói a carta
+Bridge of the Heart: devolve uma carta quando uma fera vai para a zona de Magias
+
+== Crystron K9
+Cluster: destrói até 2 cartas do campo
+Lupis: faz um Xyz no turno do oponente
+Eleskeletus: tira 500 de ATK e DEF dos monstros do oponente
+
+== Cyberse Combo
+Allied Code: nega uma ativação e bane a carta
+Transcode: o oponente não pode mirar os Links ligados a ele
+Superfactorial: faz um Sincro ou Xyz no turno do oponente
+
+== Danger Dark World
+Bigfoot: destrói uma carta do oponente quando é descartado
+Mothman: faz os dois jogadores comprarem e descartarem
+
+== Dark World
+Dragon Overlord: troca o efeito do oponente por "seu oponente descarta 1 carta"
+Dragon Lord: destrói uma carta do oponente quando é descartado
+
+== Deskbot
+Deskbot 009: o oponente não ativa nada quando ele luta
+Jet: destrói uma carta do campo no seu turno
+
+== Dinomist
+Powerload: o oponente não ativa nada quando seu "Dinonévoa" luta
+Plesios: nega um efeito que mire em um "Dinonévoa"
+Rex: ao atacar, devolve uma carta da mão ou do campo do oponente ao Deck
+
+== Dinowrestler
+!King T: o oponente só pode atacar ele
+!World Dino: cada jogador só ataca com 1 monstro por turno
+Pankratops: destrói uma carta do oponente, até no turno dele
+
+== Dogmatika Mitsurugi
+Murakumo: nega um efeito se o oponente não descartar uma carta
+Purification: nega uma ativação e destrói a carta
+Fallen: destrói uma carta do campo
+
+== Dragonmaid
+Sheou: nega uma ativação e destrói a carta
+House: destrói um monstro quando outro dragão volta para a mão
+Tidying: devolve uma carta do oponente para a mão
+
+== Dream Mirror
+Oneiromancy: nega uma Magia ou Armadilha e destrói a carta
+Erlking: destrói uma carta quando outro monstro seu vira Tributo
+Morpheus: destrói uma carta ao ser trazido por um "Espelho Onírico"
+
+== Eldlich
+Forever: nega qualquer ativação e destrói a carta
+Conquistador: destrói uma carta do campo
+Mad Golden: toma um monstro do oponente no seu turno
+
+== Evil Eye
+Gorgon: nega os efeitos de um monstro do oponente
+Zerrziel: destrói uma carta do oponente, até no turno dele
+Retribution: nega uma Magia ou Armadilha e destrói a carta
+
+== Evil HERO
+Darkest Knight: tira ATK dos monstros do oponente ao vir por Fusão
+Malicious Bane: não pode ser destruído em batalha nem por efeitos
+Malicious Bane: no seu turno, destrói os monstros mais fracos que ele
+
+== Evolsaur
+Laggia: nega uma Invocação, Magia ou Armadilha
+Dolkka: nega um efeito de monstro e destrói o monstro
+
+== F.A.
+Dawn: nega uma Magia ou Armadilha e destrói a carta
+Grand Prix: o oponente não pode mirar seus carros com efeitos
+Dark Dragster: destrói uma carta do campo no seu turno
+
+== Fabled
+!Unicore: com mãos do mesmo tamanho, nega tudo que o oponente ativar
+Levilazebul: toma monstros do oponente, até no turno dele
+Treason: destrói uma carta e traz um monstro de volta
+
+== Fire Fist
+Sinto: nega uma Magia ou Armadilha e destrói a carta
+Tiger King: nega os efeitos dos outros monstros até o fim do turno do oponente
+Swan: destrói uma carta do oponente na Fase de Batalha
+
+== Flame Swordsman
+Charles: destrói uma carta quando um monstro recebe um Equipamento
+Salamandra: vira um monstro do campo para baixo
+
+== Flamvell
+Counter: nega uma Magia ou Armadilha e destrói a carta
+Deity: bane cartas do Cemitério do oponente ao chegar
+
+== Floowandereeze
+!Empen: monstros de Invocação-Especial em ataque não ativam efeitos
+Map: invoca outro pássaro quando o oponente faz Invocação-Normal
+Feather Storm: nega todos os efeitos de monstro do oponente no turno
+
+== Flower Cardian
+!Boardefly: pode impedir efeitos e invocações do Cemitério até o próximo turno
+Lightflare: nega uma Magia ou Armadilha e destrói a carta
+Lightshower: causa 1500 de dano na Fase de Compra do oponente
+
+== Fluffal
+Tiger: destrói cartas do campo ao vir por Fusão
+Sabre-Tooth: com 3 matérias, não pode ser destruído
+
+== Fortune Lady
+Bending Destiny: nega uma Magia, Armadilha ou Invocação-Normal e bane a carta
+Every: bane um monstro do oponente na sua Fase de Apoio
+
+== Gaia The Fierce Knight
+!Galloping Gaia=: o oponente não ativa nada na Fase de Batalha
+Magical Knight: destrói outra carta do campo, até no turno do oponente
+Sky Galloping: muda a posição do monstro que ele atacar
+
+== Geargia
+Gigant XG: na batalha, nega todas as cartas do oponente e ele não ativa nada
+
+== Generaider
+Utgarda: bane uma carta do campo, até no turno do oponente
+Laevatein: tira 1000 de ATK e DEF dos monstros do oponente
+Boss Stage: traz um chefe quando o oponente busca no Deck
+
+== Genex
+Return Zero: nega um efeito de monstro e destrói o monstro
+Return Zero: no seu turno, destrói cartas nas zonas de Magias e Armadilhas
+
+== Gishki
+Neremanas: nega um efeito de monstro e devolve o monstro ao Deck
+Zielgigas: pode devolver uma carta do campo ao Deck no seu turno
+
+== Gladiator Beast Tri-Brigade
+Domitianus: nega um efeito de monstro e destrói o monstro
+Heraklinos: nega Magias e Armadilhas descartando 1 carta
+Charge: destrói cartas do campo
+
+== Goblin Biker
+Gabonga: prende um monstro como matéria quando uma matéria é usada
+Troika: nega um ataque do oponente por turno
+
+== Gold Pride
+Eradicator: destrói um monstro do Deck Adicional no turno do oponente
+Engines: destrói um monstro que o oponente acabou de invocar
+Star Leon: com menos PV, destrói um monstro do oponente
+
+== Gouki
+Powerload: destrói cartas do campo no seu turno
+Solid: não pode ser destruído enquanto aponta para um "Gouki"
+
+== Gravekeeper's
+!Necrovalley: ninguém move nem bane cartas do Cemitério
+Descendant: destrói uma carta do oponente no seu turno
+
+== Gunkan
+Uni-class: nega os efeitos de cartas do oponente, até na Fase de Batalha dele
+Ikura-class: destrói uma carta quando um sushi causa dano
+Shirauo-class: seus sushis não são destruídos por efeitos do oponente
+
+== Gusto
+Sphreez: o dano de batalha que seria seu vai para o oponente
+Eguls: destrói uma carta baixada do oponente na sua Fase Final
+
+== Hecahands
+Ib'al: nega um efeito de monstro e pode ficar com o monstro
+Yad'al: nega uma Magia ou Armadilha e pode ficar com a carta
+Xeno: rouba um monstro do Deck Adicional do oponente
+
+== Heraldic Beast Ryzeal
+!Patriarch: destrói monstros repetidos e proíbe o oponente de invocar outro igual
+Detonator: destrói uma carta quando o oponente ativa algo
+Cross: nega um efeito de monstro por turno
+
+== Heroic
+Kusanagi: nega uma Armadilha e destrói a carta
+Retribution: destrói o monstro que lutar com o seu
+Excalibur: dobra o próprio ATK
+
+== Ice Barrier
+!Raiho: o oponente descarta 1 carta ou o efeito do monstro dele é negado
+Terror: bane uma carta do campo e outra do Cemitério do oponente
+Lancea: traz outro monstro quando o oponente faz Invocação-Especial
+
+== Icejade
+!Kosmochlor: monstros do oponente só ativam efeitos no turno em que são invocados
+!Curse: monstros invocados no turno não ativam efeitos
+Gymir: protege seus monstros e pode banir a carta que o oponente ativou
+
+== Igknight
+Champion: devolve um monstro do oponente ao Deck no seu turno
+Lancer: devolve uma Magia ou Armadilha do oponente ao Deck no seu turno
+
+== Infernity
+Barrier: nega uma ativação e destrói a carta
+Break: destrói uma carta do oponente
+Doom Archfiend: nega os efeitos de uma carta no seu turno
+
+== Infernoid
+Flood: nega uma Invocação-Especial e bane o monstro
+Onuncu: nega uma Magia ou Armadilha e bane a carta
+
+== Infinitrack
+Spin Turn: destrói um monstro, uma Magia ou uma Armadilha do oponente
+Outrigger: o oponente não pode mirar seus Xyz Máquina
+Megaclops: prende uma carta do oponente como matéria no seu turno
+
+== Invoked Thunder Dragon
+!Colossus: o oponente não pode buscar cartas do Deck
+!Winda: cada jogador só faz uma Invocação-Especial por turno
+Mechaba: nega uma ativação e bane a carta
+
+== Inzektor
+Hornet: no seu turno, equipado, destrói uma carta do campo
+Exa-Stag: equipa um monstro do oponente no seu turno
+
+== Jurrac
+Astero: nega uma Invocação-Especial e destrói os monstros
+Dolkka: nega um efeito de monstro e destrói o monstro
+Impact: destrói todas as cartas do campo
+
+== Jurrac Fire King
+Astero: nega uma Invocação-Especial e destrói os monstros
+Sky Burn: destrói monstros seus e a mesma quantidade de cartas do oponente
+Sanctuary: faz um Xyz quando o oponente faz Invocação-Especial
+
+== Karakuri
+"Burei": muda a posição de um monstro no seu turno
+
+== Kozmo
+Dark Planet: nega uma Magia e destrói a carta
+Dark Lady: nega um efeito de monstro e destrói o monstro
+Kozmojo: bane uma carta do campo ou do Cemitério do oponente
+
+== Krawler
+!Deus: depois de virado, nega todo efeito de monstro no campo do oponente
+Spine: ao virar, destrói um monstro
+Neurogos: dobra o dano dos seus "Krawler" que ele aponta
+
+== Kuriboh
+Mirror Force: destrói os monstros em ataque quando o oponente ataca
+LV10: destrói os monstros em ataque e causa a força deles em dano
+Linkuriboh: deixa o ATK do atacante em 0
+
+== Laval
+Exlord: destrói o monstro que ativar efeito e causa 1000 de dano
+Dustflame: destrói várias cartas do campo
+Stennon: nega um efeito que mire nele
+
+== Libromancer
+Intervention: nega uma carta ou efeito do oponente
+Origin Story: destrói uma Magia ou Armadilha quando você faz um Ritual
+Doombroker: se causar dano, devolve um monstro ao Deck
+
+== Lyrilusc Tri-Brigade
+Robin: devolve para a mão um monstro que o oponente invocar
+Shuraig: bane uma carta do campo quando outra fera chega
+
+== Machina
+Citadel: destrói os monstros mais fracos que a sua máquina, até no turno do oponente
+Machina Fortress: tira uma carta da mão do oponente se ele mirar nela
+
+== Madolche
+Tiarafraise: devolve até 2 cartas do oponente ao Deck no turno dele
+Promenade: nega os efeitos de uma carta do oponente
+
+== Magikey
+Garesglasser: nega um efeito de monstro e destrói a carta
+Unlocking: nega uma Magia ou Armadilha e destrói a carta
+Andrabime: destrói todos os monstros de um Atributo no seu turno
+
+== Malefic
+Claw Stream: destrói um monstro do oponente
+Cyber End: ataca com 4000 de ATK
+
+== Materiactor
+Critical: nega qualquer ativação
+Exagard: devolve uma carta do campo para a mão quando o oponente invoca
+
+== Mathmech
+Allied Code: nega uma ativação e bane a carta
+Laplacian: tira cartas da mão e do campo do oponente ao chegar
+Superfactorial: faz um Sincro ou Xyz no turno do oponente
+
+== Mayakashi
+!Ghost Meets Girl: no turno, ninguém invoca da mão, do Deck nem do Deck Adicional
+Yuki-Onna: zera o ATK e nega um monstro quando algo sai do Cemitério
+
+== Mecha Phantom Beast
+Barrel Roll: nega qualquer ativação e destrói a carta
+Dracossack: destrói uma carta do campo no seu turno
+Jaculuslan: descarta cartas da mão do oponente ao chegar
+
+== Megalith
+Notrah Plura: nega uma ativação e destrói a carta
+Phul: faz um Ritual no turno do oponente
+Anastasis: usa um monstro do oponente como Tributo quando você faz um Ritual
+
+== Meklord
+Emperor Wisel: nega uma Magia por turno e destrói a carta
+Emperor Wisel: equipa um Sincro do oponente no seu turno
+
+== Metalfoes
+Alkahest: equipa um monstro do campo no turno do oponente
+Mithrilium: devolve uma carta do campo para a mão no seu turno
+
+== Metaphys
+Dimension: bane uma carta do oponente quando outra carta sua é banida
+Daedalus: bane os outros monstros vindos de Invocação-Especial
+Factor: o oponente não pode responder aos seus "Metafis"
+
+== Mitsurugi Sky Striker
+Murakumo: nega um efeito se o oponente não descartar uma carta
+Widow Anchor: nega os efeitos de um monstro e pode tomar o controle dele
+Zero: destrói uma carta do campo no turno do oponente
+
+== Morphtronic
+!Bind: monstros do oponente de Nível 4 ou mais não atacam nem mudam de posição
+Braver: nega os efeitos de um monstro, até no turno do oponente
+
+== Myutant
+Ultimus: nega uma ativação e bane a carta
+Beast: nega uma Magia e bane a carta
+Arsenal: bane um monstro quando o oponente ativa um efeito de monstro
+
+== Naturia
+Naturia Beast: nega Magias mandando 2 cartas do seu Deck ao Cemitério
+Barkion: nega Armadilhas banindo 2 cartas do seu Cemitério
+Horneedle: destrói o monstro que o oponente trouxer por Invocação-Especial
+
+== Nephthys
+Cerulean: destrói monstros do oponente no seu turno
+Sacred Flame: na Zona Extra, protege seus outros monstros de ataques
+
+== Ninja
+Mitsu: nega um efeito de monstro desvirando um ninja
+Yaguramaru: bane uma carta do campo ao chegar ou ao virar
+Meizen: traz um ninja do Deck quando o oponente ativa algo
+
+== Nordic
+Svalinn: nega todas as cartas viradas para cima do oponente no turno
+Gungnir: destrói uma carta do campo
+Thor: nega os monstros do oponente no seu turno
+
+== Ogdoadic
+Aron: tira uma carta da mão do oponente quando ele busca
+Snapper: destrói Magias e Armadilhas do oponente no seu turno
+
+== Ojama
+!Ojama King: trava 3 zonas de monstro do oponente
+!Ojama Knight: trava mais 2 zonas de monstro
+Country: troca o ATK e a DEF de todos os monstros
+
+== P.U.N.K.
+Rising Scale: vira para baixo um monstro de 2500 ou mais de ATK que ativar efeito
+Gabu: nega os efeitos de um monstro do oponente
+Sharakusai: faz um Sincro no turno do oponente
+
+== Penguin
+Soldier: ao virar, devolve até 2 monstros para a mão
+Penguin Ninja: ao virar, devolve até 2 Magias ou Armadilhas
+Brave: desvira um pinguim quando o oponente ativa um efeito de monstro
+
+== Performage
+Trick Box: toma o controle de um monstro do oponente
+High Magician: o dano de efeito que seria seu vai para o oponente
+High Magician: não pode ser destruído enquanto tiver matéria
+
+== Plants
+Hyperyton: no turno do oponente, nega uma ativação e destrói a carta
+Benghalancer: devolve um monstro do oponente para a mão
+Hunting Dance: destrói cartas do oponente
+
+== Plunder Patroll
+Lys: nega um efeito de monstro e destrói o monstro
+Moerk: bane um monstro do oponente
+Whitebeard: traz um navio do Deck Adicional no turno do oponente
+
+== Prank-Kids
+Battle Butler: destrói todos os monstros do oponente, até no turno dele
+Rip-Roarin: destrói todas as Magias e Armadilhas do oponente
+
+== Primite
+Desirae: nega os efeitos de várias cartas do campo
+Drillbeam: nega os efeitos de uma carta e bane ela
+Chaos Angel: bane uma carta do campo ao chegar
+
+== Qli
+!Re-qliate: monstros de Nível 5 ou mais de Invocação-Especial perdem os efeitos no turno
+Towers: ignora Magias, Armadilhas e monstros de Nível menor
+Towers: obriga o oponente a mandar 1 monstro ao Cemitério no seu turno
+
+== Radiant Typhoon Memento
+!Mementomictlan=: o oponente não ativa Magias nem Armadilhas quando o seu "Memento" luta
+Creation King: destrói monstros seus e a mesma quantidade de cartas do oponente
+Mystical Space Typhoon: destrói uma Magia ou Armadilha
+
+== Raidraptor
+!Ultimate Falcon: no seu turno, o oponente não pode ativar nada
+Glorious Bright: nega os efeitos de uma carta do oponente
+Ultimate Falcon: não é afetado por outros efeitos
+
+== Red-Eyes
+Fullmetal: nega uma ativação e pode causar dano
+Dragoon: nega uma ativação por turno e destrói a carta
+Burn: causa dano aos dois quando um "Olhos Vermelhos" cai
+
+== Reptilianne
+Melusine: zera o ATK de um monstro quando o oponente ativa um efeito de monstro
+Recoil: toma o controle de um monstro com 0 de ATK
+Vaskii: destrói um monstro do oponente no seu turno
+
+== Ritual Beast
+Gaiapelio: nega uma ativação e destrói a carta
+Steeds: destrói vários monstros do campo
+Kimunfalcos: vira 2 monstros para fugir de um efeito
+
+== Roid
+Emergeroid: nega qualquer ativação e tira as cópias dela do Deck
+Expressroid: recupera 2 carrinhos do Cemitério ao chegar
+
+== Rose Dragon
+Bramble: causa 600 de dano a cada efeito de monstro do oponente
+Bramble: vira um "Dragão da Rosa Negra" no turno do oponente
+Rage Rose: suas Plantas não são destruídas por efeitos
+
+== Scareclaw
+!Tri-Heart: todos os monstros do campo ficam em defesa
+Twinsaw: destrói 2 cartas do oponente
+Reichphobia: destrói uma carta do oponente no seu turno
+
+== Shark
+Toadally: nega uma ativação, destrói a carta e pode ficar com ela
+LeVeiss: nega os efeitos de um monstro e zera o ATK dele
+Virtue Stream: destrói 2 cartas do oponente em troca de um monstro seu
+
+== Shining Sarcophagus
+!Moremarshmallon: o oponente só pode atacar ele
+Gandora: no seu turno, destrói e bane as outras cartas do campo
+Sarcophagus: devolve ao Cemitério um monstro que o oponente reviver
+
+== Shinobird
+Salvation: destrói uma carta quando um Espírito seu volta para a mão
+Shinobaron Peacock: devolve até 3 monstros do oponente para a mão ao chegar
+Shinobaroness: devolve até 3 Magias e Armadilhas ao Deck ao chegar
+
+== Shiranui
+Swallow's Slash: destrói 2 cartas do campo
+Skillsaga: traz de volta um Sincro banido no turno do oponente
+Sunsaga: destrói cartas do oponente ao chegar
+
+== Six Samurai
+!Great Shogun: o oponente só ativa 1 Magia ou Armadilha por turno
+Legendary Six Samurai - Shi En: nega uma Magia ou Armadilha e destrói a carta
+Legendary Lord: nega um efeito de monstro e destrói a carta
+
+== Snake-Eye Fiendsmith
+Ilia Silvia: nega uma carta ou efeito do oponente
+Fiendsmith's Lacrima: tira 600 de ATK dos monstros do oponente
+Rcielago: tira 500 de ATK e DEF por "Azamina" sua
+
+== Snake-Eye Fire King
+Sky Burn: destrói monstros seus e a mesma quantidade de cartas do oponente
+Sanctuary: faz um Xyz quando o oponente faz Invocação-Especial
+
+== Solfachord
+Coolia: nega uma carta ou efeito do oponente
+Solfegia: nega um efeito de monstro no campo
+Gracia: o oponente não pode responder à sua Invocação-Pêndulo
+
+== Starry Knight
+Blast: nega uma carta ou efeito e destrói a carta
+Starry Dragon: destrói uma carta quando desce da mão
+
+== Steelswarm
+Roach: nega a Invocação-Especial de um monstro de Nível 5 ou mais
+Infestation Wave: destrói uma carta do oponente
+Caucastag: ao vir por Tributo, destrói todos os outros monstros ou todas as Magias e Armadilhas
+
+== Subterror
+Dragoon: nega uma ativação por turno e destrói a carta
+Strike: nega uma Invocação-Especial ou um efeito de monstro
+Guru: vira um monstro para baixo, até no turno do oponente
+
+== Superheavy Samurai
+Baronne: nega uma ativação e destrói a carta
+Stardust: faz um Sincro no turno do oponente
+
+== Supreme King Melodious
+Savage: nega uma carta ou efeito do oponente
+Rebellion: destrói até 2 monstros do oponente no seu turno
+
+== Swordsoul
+Chixiao: nega os efeitos de um monstro
+Blackout: destrói 2 cartas do oponente em troca de um monstro seu
+Chengying: bane uma carta do campo e outra do Cemitério quando algo é banido
+
+== Sylvan
+Alsei: devolve uma carta do campo ao Deck quando seu Deck perde cartas
+Orea: devolve cartas do campo para a mão no seu turno
+
+== T.G.
+Halberd: nega uma Invocação por turno e destrói o monstro
+Close: nega qualquer ativação e destrói a carta
+Glaive: bane monstros vindos do Deck Adicional
+
+== Tenyi
+Fists: nega qualquer ativação
+Berserker: bane o monstro do oponente que ativar efeito
+Baxia: devolve cartas do campo ao Deck ao chegar
+
+== The Agent
+Divine Punishment: nega qualquer ativação e destrói a carta
+Masterflare: bane uma carta quando o oponente ativa algo
+Master Hyperion: destrói uma carta do campo no seu turno
+
+== The Weather
+Rainbow: nega uma Invocação-Especial e destrói os monstros
+Rainy: libera devolver uma Magia ou Armadilha para a mão
+Aurora: o oponente não mira nem destrói suas cartas de clima com efeitos
+
+== Time Thief
+Retrograde: nega uma Magia ou Armadilha e prende a carta como matéria
+Double Barrel: rouba ou nega um monstro quando o oponente ativa algo
+Redoer: devolve uma carta do oponente ao topo do Deck
+
+== Timelord
+Metaion: depois da batalha, devolve todos os outros monstros para a mão
+Michion: depois da batalha, corta os PV do oponente pela metade
+Metaion: não pode ser destruído em batalha nem por efeitos
+
+== Tindangle
+!Euler: com 3 "Tindângulo", os monstros do oponente não podem atacar
+Nagel: seus monstros não são destruídos em batalha nem por efeitos do oponente
+
+== Tistina
+Embrace: vira para baixo o monstro do oponente que ativar efeito no campo
+Embrace: na Fase Final, toma um monstro virado para baixo
+Crystal God: no seu turno, vira os monstros e varre as cartas do oponente
+
+== Traptrix
+Floodgate: vira para baixo o monstro invocado, que fica preso assim
+Rafflesia: usa uma Armadilha "Buraco" direto do Deck
+Mantis: troca uma Armadilha baixada por outra da mão no turno do oponente
+
+== Tri-Brigade
+Shuraig: bane uma carta do campo quando outra fera chega
+Rugal: traz uma fera no turno do oponente
+Revolt: faz um Link no turno do oponente
+
+== Tri-Brigade Spright
+Spright Red: nega um efeito de monstro
+Carrot: nega uma Magia ou Armadilha
+Shuraig: bane uma carta do campo quando outra fera chega
+
+== Triamid
+Pulse: destrói uma carta do campo
+Master: destrói uma carta baixada no seu turno
+Triamid Fortress: seus "Triâmide" não são destruídos por efeitos
+
+== Trickstar
+Reincarnation: bane a mão inteira do oponente, que compra a mesma quantidade
+Noble Angel: destrói uma carta quando há dano de efeito
+Candina: causa 200 de dano por Magia ou Armadilha do oponente
+
+== True Draco
+Master Peace: destrói uma carta do campo por turno, até no do oponente
+Ignis Heat: traz uma Magia Contínua quando o oponente ativa algo
+Return: faz uma Invocação-Tributo no turno do oponente
+
+== U.A.
+Perfect Ace: no turno do oponente, nega uma ativação e destrói a carta
+Penalty Box: bane por 2 turnos o monstro que lutar com o seu
+Dunker: destrói uma carta quando causa dano
+
+== Ursarctic
+!Septentrion: monstros sem Nível vindos do Deck Adicional ficam sem efeitos
+Grand Chariot: nega um efeito que mire nas suas ursas
+Big Dipper: toma o controle de um monstro do oponente
+
+== Valkyrie
+!Erda: cartas do oponente destruídas são banidas
+Erda: tira 1000 de ATK dos monstros do oponente
+Verdict: o oponente não mira nem destrói suas Valquírias com efeitos
+
+== Vampire
+Domination: nega qualquer ativação e destrói a carta
+Fascinator: toma um monstro do oponente no seu turno
+Sheridan: manda uma carta do oponente ao Cemitério no seu turno
+
+== Vaylantz
+Arktos: troca monstros de lugar no turno do oponente e destrói uma carta
+Konig: transforma um monstro do oponente em Magia Contínua no seu turno
+
+== Venom
+Command: nega uma Magia do oponente e destrói a carta
+Swamp: tira 500 de ATK por marcador e destrói quem chegar a 0
+Ambush: nega um ataque e encerra a batalha
+
+== Virtual World
+!Shenshen: tudo que iria do campo ao Cemitério é banido
+Chuche: destrói uma carta do campo
+Qinglong: no seu turno, nega os efeitos de um monstro
+
+== Voiceless Voice Nouvelles
+Recipe: nega qualquer ativação
+Baelgrill: usa um monstro do oponente em ataque como Tributo
+Angry Burger: obriga os monstros do oponente a atacar ele
+
+== Vylon
+Omega: nega um efeito de monstro e destrói o monstro
+Epsilon: destrói um monstro do oponente no seu turno
+
+== War Rock
+!Medium: na Fase Principal 1, ninguém ativa efeitos de monstros no campo
+Dignity: nega um efeito de monstro do oponente
+Meteoragon: nega os efeitos do monstro que lutar com ele
+
+== Watt
+!Kingdom: na mesma coluna, monstros do oponente não ativam efeitos ao serem invocados
+Solemn Judgment: nega uma Invocação, Magia ou Armadilha
+Wattfox: se o oponente destruir ela, ele para de invocar e ativar no turno
+
+== Wind-Up
+Zenmaines: não cai fácil e destrói uma carta na Fase Final
+Zenmaioh: destrói 2 cartas baixadas no seu turno
+
+== World Chalice
+World Legacy - "World Chalice": manda ao Cemitério os monstros que vieram do Deck Adicional
+Ningirsu: manda uma carta de cada campo ao Cemitério no seu turno
+
+== X-Saber
+Souza: destrói uma carta quando o oponente ativa algo
+Saber Hole: nega uma Invocação e destrói o monstro
+Gottoms: tira uma carta da mão do oponente quando causa dano
+
+== Yang Zing
+!Chaofeng: o oponente não ativa monstros dos Atributos usados no Sincro
+Pillars: nega qualquer ativação e devolve a carta ao Deck
+Baxia: devolve cartas do campo ao Deck ao chegar
+
+== Yosenju
+Secret Move: nega qualquer ativação e destrói a carta
+Daibak: devolve até 2 cartas do campo para a mão ao chegar
+Kama 1: devolve uma carta do oponente para a mão no seu turno
+
+== Yubel
+Phantom: troca um efeito de monstro por "seu oponente destrói 1 Yubel"
+Nightmare Pain: obriga o oponente a atacar e o dano volta para ele
+Spirit: não cai em batalha, e você não leva dano
+
+== Angelechy
+!Shatranga: o oponente só tenta ativar 5 efeitos de monstro por turno
+Verdict: nega os efeitos de uma carta do oponente
+Castellan: no seu turno, bane uma carta do oponente na coluna ao lado
+
+== Angelechy Blitzclique
+Whisker: nega um efeito de monstro e destrói o monstro
+Alternator: tira 300 de ATK e DEF por Trovão seu
+Enlisted: no seu turno, bane um monstro na coluna ao lado
+
+== Angelechy Toon
+!Shatranga: o oponente só tenta ativar 5 efeitos de monstro por turno
+Verdict: nega os efeitos de uma carta do oponente
+Evil Box: tira uma carta do Cemitério, até no turno do oponente
+
+== Ars Magna Chaos Ritual
+Mediclius: pode banir todo o campo do oponente no turno dele
+Black Chaos: bane uma carta do oponente virada para baixo no seu turno
+Mind Shuffle: troca um monstro por um Ritual quando o oponente ativa algo
+
+== Artmage
+Nerva: transforma um efeito seu em "destrua todas as cartas do oponente"
+Diactorus: nega uma ativação no campo e destrói a carta
+Impasto: nega um efeito de monstro
+
+== Ashtra Blitzclique
+Whisker: nega um efeito de monstro e destrói o monstro
+Alternator: tira 300 de ATK e DEF por Trovão seu
+
+== Blitzclique
+Whisker: nega um efeito de monstro e destrói o monstro
+Alternator: tira 300 de ATK e DEF por Trovão seu
+
+== Branded
+Mirrorjade: bane um monstro do campo, até no turno do oponente
+Rindbrumm: nega um efeito de Fusão, Sincro, Xyz ou Link
+Retribution: nega um efeito que invoca monstros e destrói a carta
+
+== Chaos Ritual
+Black Chaos=: no seu turno, bane 2 cartas do oponente
+Mind Shuffle: troca um monstro por um Ritual quando o oponente ativa algo
+Soldier of Light: bane uma carta do oponente ao chegar
+
+== Dark Magician Chaos Ritual
+Pharaoh's Servant: descarta uma Magia e destrói as Magias e Armadilhas do oponente
+Mind Shuffle: troca um monstro por um Ritual quando o oponente ativa algo
+Black Chaos: bane uma carta do oponente virada para baixo no seu turno
+
+== Dracotail
+Mirrorjade: bane um monstro do campo, até no turno do oponente
+Gulamel: destrói uma carta quando você ativa um "Caudraco"
+Flame: nega os efeitos de uma Magia
+
+== Elfnote
+!June Pride: só monstros da zona central podem atacar
+Rhapsodia: pode negar os efeitos de uma carta do oponente
+Lucina: devolve um monstro de Nível 6 ou menos no turno do oponente
+
+== Harpie/Amazoness
+Swordmaster: nega os efeitos de um monstro, até no turno do oponente
+Rakshasa: toma um monstro ou destrói todos os do oponente
+Rescue: devolve um monstro do campo para a mão
+
+== Mitsurugi Chaos Ritual
+Murakumo: nega um efeito se o oponente não descartar uma carta
+Purification: nega uma ativação e destrói a carta
+Habakiri: tira 800 de ATK dos monstros do oponente
+
+== Raise Moon
+!Cielo: a busca do oponente no Deck vira "compre 1 carta"
+!Squeeze: o oponente só pode atacar ele
+Squeeze: devolve cartas do oponente ao fundo do Deck
+
+== Ryzeal Toon
+Toon Terror: nega qualquer ativação e destrói a carta
+Mind Scan: mostra a mão do oponente e nega cartas com o nome que você disser
+Detonator: destrói uma carta quando o oponente ativa algo
+
+== Sacred Beast
+Raviel: destrói todos os monstros do oponente, até no turno dele
+Uria: destrói uma Magia ou Armadilha, e ninguém pode responder
+Combined Assault: nega e destrói uma carta do oponente
+
+== Toon
+Toon Terror: nega qualquer ativação e destrói a carta
+Mind Scan: mostra a mão do oponente e nega cartas com o nome que você disser
+Animimicat: usa um monstro do oponente como Tributo
+
+== Toon Tri-Brigade
+Toon Terror: nega qualquer ativação e destrói a carta
+Mind Scan: mostra a mão do oponente e nega cartas com o nome que você disser
+Shuraig: bane uma carta do campo quando outra fera chega
+
+== Sacred Beast Chaos Ritual
+Raviel: destrói todos os monstros do oponente, até no turno dele
+Hamon: causa 1000 de dano quando um monstro do oponente vai ao Cemitério
+Mind Shuffle: troca um monstro por um Ritual quando o oponente ativa algo
+
+== Unchained
+Soul of Rage: usa um monstro do oponente para fazer um Link no turno dele
+Escape: destrói uma carta sua e outra do campo
+Abomination: destrói outra carta quando algo é destruído
+
+== Yummy
+Cooky: volta para o Deck e traz 2 "Nhamy" quando o oponente ativa algo
+Surprise: devolve 2 cartas do oponente para a mão
+Snatchy: faz um Sincro no turno do oponente
+
+== Chaos Ritual Pile
+Black Chaos=: no seu turno, bane 2 cartas do oponente
+Mind Shuffle: troca um monstro por um Ritual quando o oponente ativa algo
+Soldier of Light: bane uma carta do oponente ao chegar
+
+== Branded Chaos Ritual
+Mirrorjade: bane um monstro do campo, até no turno do oponente
+Rindbrumm: nega um efeito de Fusão, Sincro, Xyz ou Link
+Fallen: destrói uma carta do campo
+
+== Synchrons
+Stardust Dragon=: nega um efeito que destruiria cartas
+Accel: faz um Sincro no turno do oponente
+Junk Signal: nega a resposta do oponente ao seu Sincro
+
+== Clown Crew Chaos Ritual
+Biancaviso: faz uma Invocação-Tributo no turno do oponente
+Meteor: o oponente não pode responder à sua Invocação-Tributo
+Finale: descarta cartas suas e destrói a mesma quantidade no campo
+
+== Power Patron Elfnote
+!June Pride: só monstros da zona central podem atacar
+Mediclius: pode banir todo o campo do oponente no turno dele
+Rhapsodia: pode negar os efeitos de uma carta do oponente
+
+== Ashtra Angelechy
+!Shatranga: o oponente só tenta ativar 5 efeitos de monstro por turno
+Domain: nega uma Magia ou Armadilha se o oponente não tiver carta virada para baixo
+Akasuna: vira todos os monstros do oponente para baixo
+
+== Zenet Chaos Ritual
+Sphinx: vira todos os monstros do oponente para baixo
+Mind Shuffle: troca um monstro por um Ritual quando o oponente ativa algo
+Black Chaos: bane uma carta do oponente virada para baixo no seu turno
+
+== Red Dragon Archfiend Chaos Ritual
+Abyss: nega os efeitos de uma carta do oponente até o fim do turno
+Chains: nega os efeitos de vários monstros do oponente
+Crimson King: traz um dragão com ATK dobrado quando o oponente ativa um efeito de monstro
+
+== Rikka
+Sacred Queen: manda Magias e Armadilhas ao Cemitério e usa um monstro como Tributo
+Rikka Queen: usa um monstro do oponente como Tributo, até no turno dele
+Konkon: deixa usar um monstro do oponente como Tributo dos seus efeitos
+
+== Azamina Chaos Ritual
+Ilia Silvia: nega uma carta ou efeito do oponente
+Soldier of Light: bane uma carta do oponente ao chegar
+Mind Shuffle: troca um monstro por um Ritual quando o oponente ativa algo
+
+== Harpie/Amazoness Dracotail
+Swordmaster: nega os efeitos de um monstro, até no turno do oponente
+Gulamel: destrói uma carta quando você ativa um "Caudraco"
+Rescue: devolve um monstro do campo para a mão
+
+== Angelechy Chaos Ritual
+!Shatranga: o oponente só tenta ativar 5 efeitos de monstro por turno
+Verdict: nega os efeitos de uma carta do oponente
+Mind Shuffle: troca um monstro por um Ritual quando o oponente ativa algo
+
+== Angelechy Elfnote
+!Shatranga: o oponente só tenta ativar 5 efeitos de monstro por turno
+!June Pride: só monstros da zona central podem atacar
+Rhapsodia: pode negar os efeitos de uma carta do oponente
+
+== Angelechy White Forest
+!Shatranga: o oponente só tenta ativar 5 efeitos de monstro por turno
+Verdict: nega os efeitos de uma carta do oponente
+Diabell: traz um Sincro quando o oponente ativa uma carta ou efeito
+
+== Elfnote Kewl Tune
+!June Pride: só monstros da zona central podem atacar
+B2B: faz um Sincro no turno do oponente e sobe em 2 os Níveis dos monstros dele
+Loudness War: usa um efeito do Cemitério quando o oponente ativa algo
+
+== Fairy Tail Dracotail
+Teller: nega uma ativação e destrói a carta
+Fairy Tail Ball: nega os efeitos de um monstro quando o oponente faz Invocação-Especial
+Flame: nega os efeitos de uma Magia
+
+== Invoked Dracotail
+Gulamel: destrói uma carta quando você ativa um "Caudraco"
+Horn: devolve um monstro em ataque para a mão
+Flame: nega os efeitos de uma Magia
+
+== Primite Angelechy
+!Shatranga: o oponente só tenta ativar 5 efeitos de monstro por turno
+Phoenix: bane todas as Magias e Armadilhas do oponente ao chegar
+Disturbance: passa um anjo ao oponente e nega as cartas vizinhas dele
+
+== Ryzeal Blitzclique
+Whisker: nega um efeito de monstro e destrói o monstro
+Return Stroke: nega uma Magia e destrói a carta
+Detonator: destrói uma carta quando o oponente ativa algo
+
+== Adventure Mitsurugi Chaos Ritual
+Gryphon Rider: nega uma ativação e destrói a carta
+Murakumo: nega um efeito se o oponente não descartar uma carta
+Purification: nega uma ativação e destrói a carta
+
+== Elfnote White Forest
+Diabell: traz um Sincro quando o oponente ativa uma carta ou efeito
+Rhapsodia: pode negar os efeitos de uma carta do oponente
+Strelitzia: traz um "Elfnota" no turno do oponente
+
+== Mitsurugi Yummy
+Murakumo: nega um efeito se o oponente não descartar uma carta
+Cooky: volta para o Deck e traz 2 "Nhamy" quando o oponente ativa algo
+Surprise: devolve 2 cartas do oponente para a mão
+
+== Predaplant Dracotail
+Mirrorjade: bane um monstro do campo, até no turno do oponente
+Dragostapelia: põe um marcador num monstro e nega os efeitos dele
+Horn: devolve um monstro em ataque para a mão
+
+== Radiant Typhoon Yummy
+Mandate: nega os efeitos de uma carta quando o Tufão é ativado
+Cooky: volta para o Deck e traz 2 "Nhamy" quando o oponente ativa algo
+Mystical Space Typhoon: destrói uma Magia ou Armadilha
+
+== Solfachord Yummy
+Coolia: nega uma carta ou efeito do oponente
+Solfegia: nega um efeito de monstro no campo
+Cooky: volta para o Deck e traz 2 "Nhamy" quando o oponente ativa algo
+
+== Yummy Mimighoul
+Naturia Beast: nega Magias mandando 2 cartas do seu Deck ao Cemitério
+Cooky: volta para o Deck e traz 2 "Nhamy" quando o oponente ativa algo
+Room: põe um baú surpresa no campo do oponente
+
+== Yummy Orcust
+Crescendo: nega qualquer ativação e bane a carta
+Babel: libera os efeitos "Orcust" do Cemitério no turno do oponente
+Cooky: volta para o Deck e traz 2 "Nhamy" quando o oponente ativa algo

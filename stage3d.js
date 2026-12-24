@@ -34,7 +34,7 @@ function tex(url, alt) {
     let done; const ready = new Promise(r => (done = r));
     const fail = () => { cache.delete(url); done(false); };
     // sem a imagem pronta, usa a versão em inglês da mesma carta: nunca um quadro vazio
-    const t = loader.load(url, () => done(true), undefined, () => alt ? loader.load(alt, a => { t.image = a.image; t.needsUpdate = true; done(true); }, undefined, fail) : fail());
+    const t = loader.load(url, () => done(true), undefined, () => alt ? loader.load(alt, a => { t.userData.alt = true; t.image = a.image; t.needsUpdate = true; done(true); }, undefined, fail) : fail());
     t.userData.ready = ready;
     t.colorSpace = THREE.SRGBColorSpace;
     t.anisotropy = 4;
@@ -325,25 +325,49 @@ export function fan(canvas, ids) {
 const COL = 1.1, ROW = 1.6, HOLO = 1.9;
 const zonePos = z => z[0] === 'm' ? [(+z[1] - 2) * COL, 0] : z[0] === 's' ? [(+z[1] - 2) * COL, -ROW] : z[0] === 'e' ? [z[1] === '0' ? -COL : COL, ROW] : null;
 
-function holoMat(map) {
+// monstro recortado do fundo da arte + mapa de profundidade: a malha ganha volume e a luz acompanha o relevo.
+// `cut` = 0 quando só existe a arte inteira: aí as bordas somem, como antes.
+const GRID = 56;
+function holoMat(map, depth) {
   return new THREE.ShaderMaterial({
     transparent: true, depthWrite: false, side: THREE.DoubleSide,
-    uniforms: { map: { value: map }, k: { value: 0 }, t: { value: 0 }, tint: { value: new THREE.Color(0x7fd8ff) } },
-    vertexShader: 'varying vec2 v; void main(){ v = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-    // bordas somem, base se dissolve no campo, linhas finas correm para cima e a luz da arte aumenta: leitura de holograma sem cobrir a arte
-    fragmentShader: `uniform sampler2D map; uniform float k, t; uniform vec3 tint; varying vec2 v;
+    uniforms: { map: { value: map }, depth: { value: depth }, cut: { value: 0 }, k: { value: 0 }, t: { value: 0 }, tint: { value: new THREE.Color(0x7fd8ff) } },
+    vertexShader: `uniform sampler2D depth; uniform float cut, k; varying vec2 v; varying float z;
+      void main(){ v = uv; z = texture2D(depth, uv).r; vec3 p = position; p.z += cut * (z - 0.45) * 0.62 * k; gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0); }`,
+    // a base se dissolve no campo, linhas finas correm para cima e a borda do recorte acende: leitura de holograma sem cobrir a arte
+    fragmentShader: `uniform sampler2D map, depth; uniform float cut, k, t; uniform vec3 tint; varying vec2 v; varying float z;
       void main(){
-        vec3 c = texture2D(map, v).rgb;
+        vec4 a = texture2D(map, v); vec3 c = a.rgb;
         vec2 q = abs(v - 0.5) * 2.0;
-        float edge = (1.0 - smoothstep(0.78, 1.0, q.x)) * (1.0 - smoothstep(0.8, 1.0, v.y * 2.0 - 1.0)) * smoothstep(0.0, 0.2, v.y);
+        float soft = (1.0 - smoothstep(0.78, 1.0, q.x)) * (1.0 - smoothstep(0.8, 1.0, v.y * 2.0 - 1.0)) * smoothstep(0.0, 0.2, v.y);
+        float crisp = a.a * (1.0 - smoothstep(0.93, 1.0, q.x)) * (1.0 - smoothstep(0.95, 1.0, v.y)) * smoothstep(0.0, 0.1, v.y);
+        float edge = mix(soft, crisp, cut);
+        // relevo tirado da profundidade: a luz gira devagar em volta do monstro
+        vec2 e = vec2(0.012, 0.0);
+        vec3 n = normalize(vec3(texture2D(depth, v - e.xy).r - texture2D(depth, v + e.xy).r, texture2D(depth, v - e.yx).r - texture2D(depth, v + e.yx).r, 0.16));
+        float lit = dot(n, normalize(vec3(sin(t * 0.7) * 0.9, 0.55, 0.75)));
+        c *= mix(1.0, 0.72 + 0.46 * lit, cut);
+        float rim = cut * smoothstep(0.98, 0.35, a.a) * step(0.02, a.a);
         float scan = 0.975 + 0.025 * sin((v.y * 110.0 - t * 4.0));
         float sweep = smoothstep(0.06, 0.0, abs(v.y - (k * 1.3 - 0.1)));
         float show = smoothstep(v.y - 0.08, v.y + 0.02, k * 1.12);
-        vec3 col = mix(c, tint * dot(c, vec3(0.3, 0.6, 0.1)), 0.1 + 0.5 * (1.0 - k)) * scan + tint * (sweep * (1.0 - k) * 0.9 + smoothstep(0.7, 1.0, q.x) * 0.25);
-        gl_FragColor = vec4(col, edge * show * 0.96);
+        vec3 col = mix(c, tint * dot(c, vec3(0.3, 0.6, 0.1)), 0.06 + 0.5 * (1.0 - k)) * scan + tint * (sweep * (1.0 - k) * 0.9 + mix(smoothstep(0.7, 1.0, q.x) * 0.25, rim * 0.7, cut));
+        gl_FragColor = vec4(col, edge * show * 0.98);
         #include <colorspace_fragment>
       }`,
   });
+}
+const depths = new Map();
+function depthTex(url) { // cinza de 180 px: claro é o que está mais perto
+  if (!depths.has(url)) { const t = loader.load(url, undefined, undefined, () => depths.delete(url)); t.userData.shared = true; depths.set(url, t); }
+  return depths.get(url);
+}
+// `url` é a arte inteira (h/); o recorte (r/) e a profundidade (d/) têm o mesmo código
+function makeHolo(url, size) {
+  const map = tex(url.replace('/h/', '/r/'), url), m = new THREE.Mesh(new THREE.PlaneGeometry(size, size, GRID, GRID), holoMat(map, depthTex(url.replace('/h/', '/d/'))));
+  m.visible = false; m.renderOrder = 4; m.userData.ready = map.userData.ready;
+  map.userData.ready.then(ok => { m.userData.off = ok === false; m.material.uniforms.cut.value = map.userData.alt ? 0 : 1; }); // sem nenhuma arte em HD, fica só a carta
+  return m;
 }
 
 export function field(canvas, campo, { src, alt, holo, onStep, onPick, quick } = {}) {
@@ -371,11 +395,11 @@ export function field(canvas, campo, { src, alt, holo, onStep, onPick, quick } =
     card.userData.i = i; card.visible = false; mat.add(card);
     const it = { c, card, front, x: spots[i][0], y: spots[i][1], k: 0, h: 0, down: 0 };
     if (c.b && holo) {
-      const map = tex(holo(c.p)), m = new THREE.Mesh(new THREE.PlaneGeometry(HOLO, HOLO), holoMat(map));
-      m.renderOrder = 5 - Math.round(it.y); m.userData.i = i; m.visible = false;
+      const m = makeHolo(holo(c.p), HOLO);
+      m.renderOrder = 5 - Math.round(it.y); m.userData.i = i;
       const stand = new THREE.Group(); stand.position.set(it.x, it.y, 0.05); stand.rotation.x = TILT; // de pé, de frente para quem joga
       m.position.y = HOLO / 2; stand.add(m); mat.add(stand); it.holo = m;
-      map.userData.ready.then(ok => { if (ok === false) { stand.visible = false; it.holo = null; } }); // sem a arte em HD, fica só a carta
+      m.userData.ready.then(ok => { if (ok === false) { stand.visible = false; it.holo = null; } }); // sem a arte em HD, fica só a carta
     }
     return it;
   });
@@ -433,7 +457,7 @@ export function field(canvas, campo, { src, alt, holo, onStep, onPick, quick } =
     drag = null;
   });
   canvas.addEventListener('pointercancel', () => { drag = null; });
-  const ready = hold(s, [backTex().userData.ready, ...items.map(it => it.front.userData.ready), ...items.filter(it => it.holo).map(it => it.holo.material.uniforms.map.value.userData.ready)]);
+  const ready = hold(s, [backTex().userData.ready, ...items.map(it => it.front.userData.ready), ...items.filter(it => it.holo).map(it => it.holo.userData.ready)]);
   return { ready, go(i) { auto = false; go(i); }, get step() { return step; }, dispose: () => s.dispose() };
 }
 
@@ -449,12 +473,6 @@ function onTap(s, objs, cb) {
     while (o && o.userData.i === undefined) o = o.parent;
     if (o) cb?.(o.userData.i);
   });
-}
-function makeHolo(url, size) {
-  const map = tex(url), m = new THREE.Mesh(new THREE.PlaneGeometry(size, size), holoMat(map));
-  m.visible = false; m.renderOrder = 4;
-  map.userData.ready.then(ok => { m.userData.off = ok === false; }); // sem a arte em HD, fica só a carta
-  return m;
 }
 function setHolo(m, h, t) { m.visible = h > 0 && !m.userData.off; m.material.uniforms.k.value = ease(h); m.material.uniforms.t.value = REDUCED ? 0 : t; }
 const LIE = 1.12, DROP = 0.8; // a carta deita no campo e o monstro fica de pé em cima dela
@@ -621,4 +639,28 @@ export function rival(canvas, c) {
     glint(card, t * 0.12);
   });
   return { ready: whenLoaded(s, [card]), react(k) { act = k; at = s.t; return new Promise(r => setTimeout(r, REDUCED ? 0 : 1050)); }, dispose: () => s.dispose() };
+}
+
+// ---------- sinal do botão "Outras opções" ----------
+// As invocações que não estão na tela saltam de trás do botão, viram e voltam, como uma compra do deck.
+// Aqui 1 unidade é 1 pixel; uma pílula invisível no lugar do botão esconde o que está atrás dele. `rise` é a altura livre acima do botão.
+export function signal(canvas, btn, kinds, rise) {
+  const s = new Stage(canvas, { fov: 34 }), box = canvas.getBoundingClientRect(), b = btn.getBoundingClientRect(), r = b.height / 2, W2 = b.width / 2;
+  s.cam.near = 1; s.cam.far = 5000; s.fit = { w: box.width, h: box.height }; s.resize();
+  const root = new THREE.Group(), pill = new THREE.Shape(); root.position.set(b.left + W2 - box.left - box.width / 2, box.height / 2 - (b.top + r - box.top), 0); s.scene.add(root);
+  pill.absarc(W2 - r, 0, r, -Math.PI / 2, Math.PI / 2); pill.absarc(r - W2, 0, r, Math.PI / 2, Math.PI * 1.5);
+  const hide = new THREE.Mesh(new THREE.ShapeGeometry(pill, 20), new THREE.MeshBasicMaterial({ colorWrite: false })); hide.renderOrder = -1; root.add(hide);
+  const items = kinds.map(c => {
+    const card = makeCard(tex(c.src, c.alt)), glow = new THREE.Mesh(new THREE.PlaneGeometry(170, 170), glowMat(SUMMON_COLOR[c.k] || 0xe8c674));
+    glow.material.map = glowTex(); glow.renderOrder = 3; root.add(card, glow); return { card, glow };
+  });
+  const GAP = 0.58, AIR = 1.75, loop = Math.max(items.length * GAP, AIR);
+  s.tickers.push((dt, t) => items.forEach(({ card, glow }, i) => {
+    const u = (((t - i * GAP) % loop) + loop) % loop / AIR, k = Math.min(1, u), up = Math.sin(k * Math.PI), dir = i % 2 ? 1 : -1;
+    card.visible = glow.visible = u < 1 && t >= i * GAP;
+    card.position.set((i % 3 - 1) * b.width * 0.27 + dir * k * 16, up * (r + rise), -42); card.scale.setScalar(50 * (0.7 + 0.3 * Math.min(1, up * 2.4)));
+    card.rotation.set(0, Math.PI * (1 - easeIO(seg(k, 0.06, 0.34))) + Math.PI * easeIO(seg(k, 0.7, 0.26)), dir * -0.16 * up); glint(card, k * 1.4 + i);
+    glow.position.set(card.position.x, card.position.y, -72); glow.material.opacity = up * 0.85;
+  }));
+  return { ready: whenLoaded(s, items.map(it => it.card)), dispose: () => s.dispose() };
 }

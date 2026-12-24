@@ -1,5 +1,6 @@
 // Quiz detalhado: cada pergunta mostra cartas de verdade em 3D; o motor (afinidade.js) escolhe a próxima pela dúvida que sobrou.
-import { affinity, nextQuestion, inGame, reasons, SIZES } from './afinidade.js';
+import { affinity, nextQuestion, inGame, reasons, options, SIZES } from './afinidade.js';
+import { mark, spans } from './marca.js';
 import { FAZ, HD, enUrl, hdArt, esc, loadGuide, openCard, closeField } from './ficha.js';
 
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -44,10 +45,11 @@ export function why(d) {
 const any = a => a[Math.floor(Math.random() * a.length)];
 const VERB = /negu|negar|destru|bani|bana|devolv|compr|adicion|Invoqu|envi|tom(e|ar) o controle|ganh|cause|causar|equip|mude|coloqu|ofere|descart|reduz|dobr|atac/i;
 const RULE = /^(Você só pode|Só pode|Não pode ser|Este card não pode|Deve |Precisa |\(|Você não pode|Este efeito|Esse efeito|Se fizer)/i;
+const locks = x => spans(x).some(s => s[2] === 'lock'); // trava o oponente (floodgate): vem antes de qualquer outro efeito
 // o trecho mais marcante do efeito, com os nomes de carta escondidos
 export function effect(text) {
-  const parts = text.replace(/\[Efeito[^\]]*\]/g, '\n').split(/\n|●|(?<=\.)\s+(?=[A-ZÀ-Ú])/).map(x => x.trim().replace(/"[^"]+"/g, '“???”')).filter(x => x.length >= 45 && VERB.test(x) && !RULE.test(x));
-  const score = x => (/negu|destru|bani|bana|devolv|controle/i.test(x) ? 2 : 0) + (/\(Efeito Rápido\)/i.test(x) ? 1.5 : 0) - Math.max(0, x.length - 230) / 40 - (x.match(/\?\?\?/g) || []).length * 0.4;
+  const parts = text.replace(/\[Efeito[^\]]*\]/g, '\n').split(/\n|●|(?<=\.)\s+(?=[A-ZÀ-Ú])/).map(x => x.trim().replace(/"[^"]+"/g, '“???”')).filter(x => x.length >= 45 && (VERB.test(x) || locks(x)) && !RULE.test(x));
+  const score = x => (locks(x) ? 3 : 0) + (/negu|destru|bani|bana|devolv|controle/i.test(x) ? 2 : 0) + (/\(Efeito Rápido\)/i.test(x) ? 1.5 : 0) - Math.max(0, x.length - 230) / 40 - (x.match(/\?\?\?/g) || []).length * 0.4;
   return parts.sort((a, b) => score(b) - score(a))[0];
 }
 const bosses = g => g.campo.filter(c => c.b).map(c => c.p);
@@ -58,8 +60,8 @@ function choose(type, g) {
   }
   return { p: type === 'maos' ? g.mao[0] : any(bosses(g)) };
 }
-async function make() {
-  const demo = await loadGuide('_demo'), q = nextQuestion(FREE, st.answers, { can });
+async function make(how = {}) {
+  const demo = await loadGuide('_demo'), q = nextQuestion(FREE, st.answers, { can, ...how });
   if (!demo || !q) return null;
   if (['monstros', 'efeitos', 'mesas', 'maos'].includes(q.type)) {
     const gs = await Promise.all(q.opts.map(n => loadGuide(env.slug(n))));
@@ -75,7 +77,7 @@ async function make() {
 /* ---------- desenho ---------- */
 const COPY = {
   monstros: ['Qual monstro tem a sua cara?', 'Toque numa carta e o monstro sai dela.', 'É esse'],
-  efeitos: ['Qual efeito você queria ter?', 'Só o texto. A carta vira depois que você escolher.', 'Quero esse efeito'],
+  efeitos: ['Qual efeito você queria ter?', 'Bata o olho no que está marcado. A carta vira depois que você escolher.', 'Quero esse efeito'],
   mesas: ['Qual mesa você queria ter?', 'São campos finais de verdade. Arraste para girar e toque numa carta para ler.', 'Quero essa mesa'],
   maos: ['Qual mão você queria comprar?', 'Cinco cartas de três decks de verdade. Toque numa carta para ler.', 'Quero essa mão'],
   invocacao: ['Qual invocação você prefere?', 'Toque para ver como cada uma funciona.', 'Prefiro essa'],
@@ -101,7 +103,7 @@ function body(q) {
     case 'maos': return ['tabs', guides.map((g, i) => opt(i, 'tab', `<span class="q-fan">${g.mao.map((p, j) => `<img style="--i:${j - 2}" src="${card(p)}" data-en="${enUrl(g.cartas[p][0])}" alt="" decoding="async">`).join('')}</span><b>Mão ${i + 1}</b>`)).join('')];
     case 'invocacao': return ['tabs four', q.opts.map((k, i) => opt(i, 'tab', `${tagPic(k)}<b>${esc(tag(k)[0])}</b>`)).join('')];
     case 'odeia': return ['tabs four hate', q.opts.map((k, i) => opt(i, 'tab', `${tagPic(k)}<b>${esc(tag(k)[0])}</b>`)).join('')];
-    case 'efeitos': return ['texts', q.texts.map((t, i) => opt(i, 'fx', `<span class="q-back" aria-hidden="true"></span><span class="q-fxt">${esc(t)}</span>`)).join('')];
+    case 'efeitos': return ['texts', q.texts.map((t, i) => opt(i, 'fx', `<span class="q-back" aria-hidden="true"></span><span class="q-fxt">${mark(t)}</span>`)).join('')];
     case 'turno': { const ps = Object.keys(demo.cartas).slice(0, 12); return ['texts', TURNS.map(([n, a, b], i) => opt(i, 'fx seq', `<span class="row-text"><b>${a}</b><small>${b}</small></span><span class="q-seq" style="--n:${n}">${ps.slice(0, n).map((p, j) => `<img style="--j:${j}" src="${card(p)}" alt="" decoding="async">`).join('')}</span>`)).join('')]; }
     default: return ['rows', rows.join('')];
   }
@@ -117,11 +119,11 @@ function render() {
     ${stage}<div class="q-side"><div class="q-opts ${layout}">${opts}</div><p class="explain q-explain" aria-live="polite" hidden></p></div></div>`;
   const p = $('#detProgress'); p.style.setProperty('--p', n / st.size); p.setAttribute('aria-valuemax', st.size); p.setAttribute('aria-valuenow', n); p.querySelector('span').textContent = `${n} de ${st.size}`;
   $('#detBack').href = n === 1 ? '#/tamanho' : '#/detalhado/' + (n - 1);
-  $('#detPick').textContent = go; $('#detPick').disabled = true; $('#detSwap').hidden = q.type === 'turno';
+  $('#detPick').textContent = go; $('#detPick').disabled = true; $('#detSwap i').textContent = LIST[q.type] ? '+' + (options(FREE, q.type).length - q.opts.length) : '';
   paintBox(st.answers.length, inGame(affinity(FREE, st.answers)));
   if (q.type === 'monstros') $('.q-zoom').hidden = true; // só depois de escolher qual carta ler
   pick = null; scrollTo(0, 0);
-  mount(q);
+  mount(q); signal(q);
   $('#detBody h1').focus({ preventScroll: true });
 }
 function paintBox(cards, left) {
@@ -132,7 +134,22 @@ function paintBox(cards, left) {
 }
 
 /* ---------- cena 3D de cada pergunta ---------- */
-function unmount() { scene?.dispose(); scene = null; clearInterval(timer); }
+function unmount() { scene?.dispose(); scene = null; clearInterval(timer); hush(); }
+// as invocações que faltam saltam do botão "Outras opções" até a pessoa escolher uma
+let beacon = null;
+function hush() { beacon?.dispose(); beacon = null; $('.dock canvas.sig')?.remove(); }
+async function signal(q) {
+  hush();
+  if (REDUCED || !env.webgl || q.type !== 'invocacao') return;
+  const m = await env.load3d(), btn = $('#detSwap'), dock = btn.parentElement;
+  if (st?.q !== q || pick != null || !m || swap.open || $('.dock canvas.sig')) return;
+  const r = btn.getBoundingClientRect(), d = dock.getBoundingClientRect(), free = r.top - $('#detBody .q-opts').getBoundingClientRect().bottom, up = 132, cv = Object.assign(document.createElement('canvas'), { className: 'sig' });
+  cv.setAttribute('aria-hidden', 'true');
+  const left = Math.min(40, r.left); Object.assign(cv.style, { left: r.left - left - d.left + 'px', top: r.top - up - d.top + 'px', width: r.width + left + 40 + 'px', height: innerHeight - r.top + up + 'px' });
+  dock.append(cv);
+  const rest = options(FREE, q.type).filter(k => !q.opts.includes(k)).sort(() => Math.random() - 0.5).slice(0, 6);
+  try { beacon = m.signal(cv, btn, rest.map(k => ({ k, ...side(demo, demo.mechs[k][1]) })), Math.max(-16, Math.min(50, free - 34))); beacon.ready.then(ok => ok && cv.classList.add('live')); } catch { hush(); }
+}
 export function close() { unmount(); }
 const side = (g, p) => ({ src: card(p), alt: enUrl(g.cartas[p][0]), holo: hdArt(p) });
 const read = (g, p) => { const [id, name, text, ours] = g.cartas[p]; openCard(id, { p, name, text, ours }); };
@@ -174,7 +191,7 @@ function fall(k) { // contador de pontos do oponente
 /* ---------- escolher ---------- */
 function select(i) {
   if (busy) return;
-  const { q } = st, before = pick; pick = i;
+  const { q } = st, before = pick; pick = i; hush();
   $('#detBody').querySelectorAll('.q-opt').forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
   $('#detPick').disabled = false; if (q.type === 'monstros') $('.q-zoom').hidden = false;
   if (['monstros', 'maos', 'invocacao'].includes(q.type)) { scene?.select(i); if (q.type !== 'monstros' && !scene) flat(q, i); }
@@ -200,10 +217,12 @@ async function confirm() {
   busy = true; $('#detPick').disabled = true;
   const { q } = st, i = pick, btn = $('#detBody').querySelectorAll('.q-opt')[i], k = q.opts[i];
   const src = q.cards ? card(q.cards[i]) : typeof k === 'string' ? card(demo.tags[k] ?? demo.mechs[k][1]) : 'assets/back.webp';
-  st.answers.push({ type: q.type, opts: q.opts, pick: i, ...(q.cards && { cards: q.cards, names: q.names }), ...(q.texts && { texts: q.texts }), ...(q.rival && { rival: q.rival }), ...(q.duel && { duel: true }) });
+  // quem escolheu na lista inteira comparou com todas as opções, não só com as que estavam na tela
+  st.answers.push({ type: q.type, ...(q.wide ? { opts: q.wide, pick: q.wide.indexOf(k), shown: q.opts } : { opts: q.opts, pick: i }), ...(q.cards && { cards: q.cards, names: q.names }), ...(q.texts && { texts: q.texts }), ...(q.rival && { rival: q.rival }), ...(q.duel && { duel: true }) });
   st.q = null; save();
   const next = done() ? null : make(); // a próxima já vai carregando durante a animação
   if (q.type === 'efeitos') await flip(guides[i], q.cards[i]);
+  if (q.type === 'mesas') await sumUp(guides[i], q.opts[i]);
   if (q.type === 'agora') await scene?.react(k);
   if (q.type === 'odeia') await bury(btn);
   else await fly(STAGE[q.type] ? $('.q-stage') : btn, src);
@@ -220,6 +239,16 @@ async function flip(g, p) {
   if (REDUCED) await new Promise(r => setTimeout(r, 900));
   el.remove();
 }
+// o que a mesa escolhida faz com o oponente (scripts/mesas.txt), uma carta por vez
+const VERBS = /^(.*?)((?:nega|destrói|bane|devolve|toma|rouba|prende|vira|tira|causa|troca|traz|faz|manda|usa|equipa|obriga|desvira|transforma|zera|marca|ignora|protege|muda|dobra|descarta|repete|compra|segura)\b.*?)(?= quando | se | por | até | no turno| ao |, |: | e |$)(.*)$/i;
+function sumUp(g, name) {
+  const el = document.createElement('dialog'); el.className = 'q-sum'; el.setAttribute('aria-labelledby', 'sumT');
+  const line = ([p, t, lock], i) => { const T = t[0].toUpperCase() + t.slice(1), m = !lock && T.match(VERBS); return `<li class="${lock ? 'lock' : ''}" style="--i:${i}"><span class="q-flip"><span></span>${pic(p, g.cartas[p][0])}</span><p><small>${lock ? 'Trava · ' : ''}${esc(g.cartas[p][1])}</small>${m ? `${esc(m[1])}<mark class="key">${esc(m[2])}</mark>${esc(m[3])}` : `<mark class="lock">${esc(T)}</mark>`}</p></li>`; };
+  el.innerHTML = `<h2 id="sumT">O que essa mesa faz com o oponente</h2><p class="sum-deck">Mesa de ${esc(name)}</p><ol style="--n:${g.mesa.length}">${g.mesa.map(line).join('')}</ol><button type="button" class="cta light" autofocus>Continuar</button>`;
+  document.body.append(el); el.showModal();
+  el.querySelector('button').onclick = () => el.close();
+  return new Promise(r => { el.onclose = () => { el.remove(); r(); }; });
+}
 async function bury(btn) {
   const img = btn.querySelector('img'), gy = $('#qGy .gy-slot').getBoundingClientRect(), a = img.getBoundingClientRect();
   $('#qGy').classList.add('full');
@@ -232,7 +261,7 @@ export async function open(at) {
   if (!st) { location.replace('#/tamanho'); return; }
   const next = st.answers.length + 1, n = Number(at) || 0;
   if (n < 1 || n > next || n > st.size) { location.replace('#/detalhado/' + Math.min(next, st.size)); return; }
-  if (n < next) { const a = st.answers[n - 1]; st.answers.length = n - 1; delete a.pick; st.q = a; save(); } // voltar desfaz a resposta e mostra a mesma pergunta
+  if (n < next) { const a = st.answers[n - 1]; st.answers.length = n - 1; delete a.pick; if (a.shown) { a.wide = a.opts; a.opts = a.shown; delete a.shown; } st.q = a; save(); } // voltar desfaz a resposta e mostra a mesma pergunta
   $('#detPick').disabled = true;
   const mine = location.hash, q = st.q || await make();
   if (location.hash !== mine) return;
@@ -247,13 +276,39 @@ export async function open(at) {
 const fail = () => { unmount(); $('#detBody').innerHTML = '<p class="empty">As cartas desta pergunta não carregaram. Confira a internet e <a href="" onclick="location.reload();return false">tente de novo</a>. Suas respostas estão guardadas.</p>'; };
 
 $('#detPick').addEventListener('click', confirm);
-$('#detSwap').addEventListener('click', async () => {
-  if (busy) return;
-  const mine = location.hash, q = await make();
-  if (location.hash !== mine) return;
-  if (!q) { fail(); return; }
-  st.q = q; save(); open(st.answers.length + 1);
+/* ---------- janela "Outras opções": a lista inteira, outras cartas ou outro tipo de pergunta ---------- */
+const LIST = { invocacao: 'Todas as invocações', odeia: 'Tudo que dá para odiar', agora: 'Todas as respostas', vencer: 'Todos os jeitos de ganhar' };
+const swap = $('#swap');
+$('#detSwap').addEventListener('click', () => {
+  const { q } = st || {};
+  if (busy || !q) return;
+  const every = LIST[q.type] ? options(FREE, q.type) : [], tagP = k => demo.tags[k] ?? demo.mechs[k][1];
+  swap.querySelector('h2').textContent = LIST[q.type] || 'Quer ver outra coisa?';
+  swap.querySelector('.sw-sub').textContent = every.length ? 'Toque em uma para trocar pela que está na tela.' : '';
+  swap.querySelector('.sw-grid').innerHTML = every.map(k => `<button type="button" class="sw-opt${q.opts.includes(k) ? ' here' : ''}" data-k="${k}">${pic(tagP(k), demo.cartas[tagP(k)][0])}<b>${esc(env.tag(k)[0])}</b></button>`).join('');
+  swap.querySelector('[data-s="cards"]').hidden = !q.cards;
+  swap.style.setProperty('--c', every.length > 12 ? 4 : 3);
+  hush(); swap.showModal();
 });
+swap.addEventListener('close', () => { if (st?.q && pick == null && !busy) signal(st.q); });
+swap.addEventListener('click', async e => {
+  const k = e.target.closest('[data-k]')?.dataset.k, how = e.target.closest('[data-s]')?.dataset.s, { q } = st || {};
+  if (e.target === swap || e.target.closest('.circle')) { swap.close(); return; }
+  if (k) {
+    let i = q.opts.indexOf(k);
+    if (i < 0) { i = pick ?? 0; q.opts = q.opts.with ? q.opts.with(i, k) : q.opts.map((o, j) => (j === i ? k : o)); q.wide = options(FREE, q.type); save(); render(); } // entra no lugar da que estava aparecendo
+    swap.close(); select(i); chosen(i);
+  } else if (how) {
+    swap.close(); busy = true;
+    const mine = location.hash, next = await make(how === 'cards' ? { type: q.type, avoid: q.opts } : { not: q.type });
+    busy = false;
+    if (location.hash !== mine) return;
+    if (!next) { fail(); return; }
+    st.q = next; save(); open(st.answers.length + 1);
+  }
+});
+// a opção trocada pisca, para a pessoa ver onde ela entrou
+function chosen(i) { const b = $('#detBody').querySelectorAll('.q-opt')[i]; b.focus({ preventScroll: true }); if (!REDUCED) b.animate([{ transform: 'rotateY(90deg) scale(.9)' }, { transform: 'rotateY(0) scale(1.06)', offset: 0.7 }, { transform: 'none' }], { duration: 460, easing: 'cubic-bezier(.2,.7,.2,1)' }); }
 $('#detBody').addEventListener('click', e => {
   const b = e.target.closest('.q-opt'), { q } = st || {};
   if (b && !b.dataset.dragged) select(Number(b.dataset.i));
