@@ -1,0 +1,206 @@
+== Abyss Actor
+faz: Uma trupe de teatro entra em cena pelo Pêndulo e usa roteiros mágicos para destruir a mesa e comprar tempo.
+1: {Dress Rehearsal} busca um ator e um roteiro. {Mellow Madonna}, na Zona de Pêndulo, paga 1000 de vida e busca mais um.
+2: {Hyper Director} tira um ator da Zona de Pêndulo e põe outro no lugar. Com as duas escalas prontas, invoque o elenco inteiro.
+3: {Superstar} baixa um roteiro direto do Deck. {Rise of the Abyss King} destrói uma carta para cada ator em Posição de Ataque.
+vez: Com um ator invocado por Pêndulo, {Fantastic Theater} troca o efeito do monstro do oponente por um que só destrói uma carta baixada sua.
+fraco: Precisa das duas escalas. Quem destrói a Zona de Pêndulo cedo fecha a cortina.
+campo: Super Producer*; Superstar*; Wild Hope; Fantastic Theater; [Rise of the Abyss King]
+
+== Alien
+faz: Alienígenas espalham marcadores nos monstros do oponente para enfraquecê-los, destruí-los ou tomar o controle deles.
+1: {Alien Kid} põe um marcador em cada monstro que o oponente trouxer por Invocação-Especial. {Alien Dog} entra de graça com a sua Invocação-Normal.
+2: {Recombination Device} manda um Alien do Deck e enche o alvo de marcadores. {Stealthbuster} põe mais dois ao cair no Cemitério.
+3: Gaste marcadores: {Mysterious Triangle} destrói o monstro e chama um Alien do Deck, e {Alien Telepath} quebra Magias e Armadilhas.
+vez: {Brainwashing Beam} toma o monstro marcado do oponente. {Zer'oll} deixa os marcados em defesa e sem ativar efeitos.
+fraco: São cartas antigas, que levam um turno para espalhar marcadores. Decks muito rápidos passam por cima.
+campo: Zer'oll*; Gol'gar*; Alien Kid; [Brainwashing Beam]; [Cell Explosion Virus]
+
+== Altergeist
+faz: Espíritos de computador baixam Armadilhas do Deck, atacam direto e devolvem para a mão o que o oponente faz.
+1: {Marionetter} na Invocação-Normal baixa uma Armadilha Altergeist do Deck.
+2: Ative qualquer Armadilha para invocar {Multifaker} da mão, que puxa {Silquitous} do Deck.
+3: {Meluseek} ataca direto e manda uma carta do oponente para o Cemitério. Quando ela cai, busca outro Altergeist.
+vez: {Silquitous} devolve uma carta sua e uma do oponente para a mão. {Hexstia} nega Magias e Armadilhas.
+fraco: Sem Armadilha na mesa o motor não liga. Tempestades que limpam as cartas baixadas doem muito.
+campo: Hexstia*; Multifaker; Silquitous; [Personal Spoofing]; [Altergeist Protocol]
+
+== Amazement
+faz: Um parque de diversões prende atrações nos monstros, e cada brinquedo faz uma coisa diferente dependendo de quem está montado nele.
+1: {Comica} baixa uma atração direto do Deck. {Amazing Time Ticket} busca o que faltar.
+2: {Abomination Arlekino} entra de graça ao lado de outro funcionário do parque e busca {Family Faces}.
+3: Equipe as atrações nos monstros do oponente e bana as usadas com {Administrator Arlekino} para destruir cartas.
+vez: {Family Faces} toma o monstro que estiver com uma atração sua. {Horror House} e {Cyclo-Coaster} atrapalham quem recebeu o brinquedo.
+fraco: Tudo passa pelas Armadilhas equipadas. Se o oponente destrói as atrações, o parque fecha.
+campo: Administrator Arlekino*; Abomination Arlekino*; Comica; [Family Faces]; [Horror House]
+
+== Amorphage
+faz: Dragões pecadores travam o jogo dos dois lados: nada sai do Deck Adicional e cada pecado proíbe mais uma coisa.
+1: Coloque dois Amorphage na Zona de Pêndulo e invoque os outros da mão.
+2: Virados para cima, eles impedem os dois jogadores de invocar do Deck Adicional, a não ser outros Amorphage.
+3: Cada pecado na Zona de Pêndulo é uma trava. {Lechery} proíbe Magias, {Greed} proíbe Armadilhas e {Gluttony} proíbe efeitos de monstro.
+vez: As travas funcionam sozinhas no turno do oponente, enquanto você tiver um Amorphage na mesa.
+fraco: As escalas pedem Tributo todo turno e as travas valem para você também. Destruir as escalas solta o jogo.
+campo: Goliath*; Pride; Envy; Amorphage Lysis; Gluttony@p
+
+== Ancient Warriors
+faz: Generais da China antiga ficam mais fortes quando o oponente tem mais monstros que você.
+1: {Three Visits} busca um guerreiro por turno quando você invoca outro. {Tenki} adianta a primeira peça.
+2: {Masterful Sun Mou} troca uma carta por outro general. {Virtuous Liu Xuan} faz o mesmo quando você está em desvantagem na mesa.
+3: Junte um líder e os seus generais. {Rebellious Lu Feng} destrói um monstro por turno, e {Fearsome Zhang Yuan} protege os aliados em batalha.
+vez: {Loyal Guan Yun} impede que os outros generais sejam escolhidos como alvo, e {Chivalrous Path} invoca mais um quando o oponente chama monstros.
+fraco: Joga melhor quando vai em segundo. Diante de uma mesa vazia, metade dos bônus não liga.
+campo: Ambitious Cao De*; Rebellious Lu Feng*; Loyal Guan Yun; Three Visits; [Chivalrous Path]
+
+== Aroma
+faz: Jardineiras que ganham vida o tempo todo e, a cada gole de chá, fazem uma coisa ruim com o oponente.
+1: {Humid Winds} paga 1000 de vida e busca uma aromante. {Aroma Garden} e {Aroma Gardening} devolvem essa vida.
+2: Com mais vida que o oponente, {Laurel} entra de graça e {Aromage Jasmine} dá uma Invocação-Normal extra.
+3: Cada vez que você ganha vida, {Dried Winds} destrói um monstro e {Cananga} devolve uma Magia ou Armadilha para a mão.
+vez: {Blessed Winds} dá vida no turno do oponente e dispara as aromantes. {Sweet Marjoram} impede que as plantas sejam alvo.
+fraco: Se a sua vida cair abaixo da do oponente, quase tudo desliga.
+campo: Sweet Marjoram*; Aromaseraphy Rosemary*; Cananga; Aroma Garden; [Dried Winds]; [Humid Winds]
+
+== Batteryman
+faz: Pilhas com perninhas se juntam e, com três na mesa, dão um curto-circuito que destrói tudo o que o oponente tem.
+1: {Batteryman 9-Volt} busca outra pilha ao ser invocado. {Batteryman Micro-Cell} invoca uma do Deck quando vira.
+2: {Batteryman AAA} chama a gêmea da mão ou do Cemitério e {Batteryman Fuel Cell} entra de graça.
+3: Com três pilhas na mesa, {Short Circuit} destrói todas as cartas do oponente. Depois é só atacar.
+vez: {Portable Battery Pack} traz duas pilhas do Cemitério e {Batteryman D} segura os ataques.
+fraco: Quase não interrompe o oponente. Sem três pilhas na mesa, o golpe final não sai.
+campo: Industrial Strength*; Batteryman Fuel Cell*; Batteryman AAA; [Portable Battery Pack]
+
+== Battlewasp
+faz: Vespas enchem a mesa rápido, viram Sincros e queimam a vida do oponente com ferroadas.
+1: {Sting the Poison} busca uma vespa ao entrar. {Battlewasp Wind} busca outra a cada invocação, até duas vezes por turno.
+2: {Pin the Bullseye} e {Twinbow the Attacker} entram de graça e completam o material dos Sincros.
+3: Suba até {Hama the Conquering Bow}, que ataca duas vezes, ou {Ballista the Armageddon}, que enfraquece a mesa inteira do oponente.
+vez: {Battlewasp - Nest} encerra o ataque do oponente e chama uma vespa do Deck.
+fraco: Vence atacando. Contra uma defesa que impede ataques, faltam respostas.
+campo: Hama the Conquering Bow*; Ballista the Armageddon*; Halberd the Charge; [Battlewasp - Nest]
+
+== Battlin' Boxer
+faz: Lutadores de boxe fazem Xyz de nível 4 que não caem e respondem cada golpe com um contra-ataque.
+1: {Promoter} entra de graça se o oponente tiver monstro e se troca por dois boxeadores do Deck.
+2: {Chief Second} dá uma Invocação-Normal extra. {Headgeared} manda um boxeador ao Cemitério para {Switchitter} trazer de volta.
+3: Faça {Lead Yoke}, que gasta matéria em vez de ser destruído, ou {King Dempsey}, que busca a próxima carta.
+vez: {Jolt Counter} nega qualquer coisa na Fase de Batalha, e {General Kaiser} nega uma invocação do oponente.
+fraco: É forte na Fase de Batalha e fraco fora dela. Remoções que não destroem passam pelo {Lead Yoke}.
+campo: General Kaiser*; Lead Yoke*; King Dempsey; [Jolt Counter]; [Cross Counter]
+
+== Beetrooper
+faz: Um esquadrão de besouros recruta sem parar, até soltar um hércules gigante que nada afeta.
+1: {Scout Buggy} invoca a própria cópia do Deck. {Scale Bomber} entra de graça com qualquer inseto.
+2: Com dois insetos, faça {Armor Horn}, que dá mais uma Invocação-Normal e volta do Cemitério depois.
+3: Junte quatro insetos com {Beetrooper Landing} para fundir {Absolute Hercules}, ou suba até {Invincible Atlas}.
+vez: {Scale Bomber} troca um inseto pelo monstro que ativou um efeito, e {Fly & Sting} nega e destrói outro.
+fraco: Só pode invocar insetos. Quem impede Invocações-Especiais segura o esquadrão inteiro.
+campo: Absolute Hercules*; Invincible Atlas*; Scale Bomber; Beetrooper Formation; [Fly & Sting]
+
+== Black Luster Soldier
+faz: O cavaleiro lendário do caos chega por Ritual ou banindo luz e trevas do Cemitério, e cada versão resolve um problema.
+1: {Gateway to Chaos} busca um soldado de Ritual ou um Gaia.
+2: Use {Beginning Knight} e {Evening Twilight Knight} como Tributo do Ritual: eles dão efeitos extras ao soldado e deixam uma luz e uma treva no Cemitério.
+3: Com uma luz e uma treva no Cemitério, {Envoy of the Beginning} entra e bane um monstro ou ataca duas vezes.
+vez: {Super Soldier Shield} nega uma carta que escolha um monstro como alvo, e {Soldier of Chaos} bem montado não pode ser alvo nem destruído.
+fraco: Tem muitas cartas grandes na mão. Sem {Gateway to Chaos} e sem material no Cemitério, demora para sair.
+campo: Black Luster Soldier - Super Soldier*; Envoy of the Beginning*; Gateway to Chaos; [Super Soldier Shield]
+
+== Bujin
+faz: Deuses xintoístas lutam sozinhos na mesa enquanto os animais sagrados os ajudam da mão e do Cemitério.
+1: {Bujin Yamato} na mesa: no fim do seu turno ele busca um Bujin e manda uma carta da mão ao Cemitério.
+2: Deixe {Bujingi Turtle}, {Bujingi Hare} e {Bujingi Quilin} no Cemitério e {Bujingi Crane} na mão.
+3: Com dois monstros de nível 4, {Bujintei Susanowo} ataca todos os monstros do oponente e busca o próximo animal.
+vez: {Bujingi Turtle} nega o que escolher um Bujin como alvo, {Bujingi Hare} evita a destruição e {Bujingi Crane} dobra a força na batalha.
+fraco: Vive de um monstro só. Tirar o Cemitério ou banir o {Bujin Yamato} deixa a mão sem função.
+campo: Susanowo*; Bujin Yamato; Bujincandescence; [Bujin Regalia - The Sword]
+
+== Burning Abyss
+faz: Demônios do inferno de Dante entram de graça e, sempre que caem no Cemitério, fazem alguma coisa boa para você.
+1: {Tour Guide} traz outro demônio de nível 3 do Deck. Os Malebranche também entram da mão se você não tiver Magia nem Armadilha na mesa.
+2: Dois de nível 3 viram {Traveler of the Burning Abyss}, que manda até três cartas do topo do Deck para o Cemitério.
+3: Cada Malebranche que cai ativa: {Graff} chama outro do Deck, {Cir} traz de volta do Cemitério e {Scarm} busca no fim do turno.
+vez: {Farfa} bane um monstro por um tempo ao cair, e {Fire Lake} troca dois demônios por até três cartas do oponente.
+fraco: Os Malebranche se destroem se você tiver um monstro de outro tema na mesa. Banir o Cemitério acaba com o deck.
+campo: Dante, Pilgrim*; (Traveler of the Burning Abyss)*; Virgil; [Fire Lake]
+
+== Chronomaly
+faz: Artefatos de civilizações perdidas ficam com o mesmo Nível para montar os Números gigantes de Atlântida.
+1: {Nebra Disk} busca qualquer carta do tema. {Crystal Bones} entra de graça e traz outro artefato junto.
+2: {Chronomaly Moai=}, {Tula Guardian} e {Moai Carrier} descem da mão sem gastar a Invocação-Normal.
+3: Faça {Machu Mech} para causar dano ou suba até {Number 6}. Depois {Chaos Atlandis} toma um monstro e reduz a vida do oponente a 100.
+vez: {Chateau Huyuk} zera o ataque de um monstro, e {Vimana} nega um efeito de monstro.
+fraco: Precisa casar os Níveis. Com poucas peças na mão, os Xyz grandes não saem.
+campo: Chaos Atlandis*; Vimana*; Chateau Huyuk; City Babylon; [Esperanza Glyph]
+
+== Cipher
+faz: Um dragão de luz toma o monstro do oponente e faz dele uma cópia de si mesmo para atacar junto.
+1: {Cipher Twin Raptor} troca uma carta por outro Cipher do Deck. {Cipher Wing} entra de graça e aumenta os Níveis em 4.
+2: Com dois monstros de nível 8, faça {Galaxy-Eyes Cipher Dragon}.
+3: Ele toma o monstro do oponente, que vira outro {Galaxy-Eyes Cipher Dragon}. {Cipher Interference} dobra o ataque quando há dois iguais.
+vez: {Cipher Ascension} evolui o dragão no turno do oponente, e {Cipher Bit} evita uma destruição.
+fraco: Quer que o oponente tenha monstros. Contra uma mesa vazia ou protegida contra alvos, perde a graça.
+campo: Neo Galaxy-Eyes Cipher Dragon*; Cipher X Dragon*; Cipher Interference; [Double Cipher]
+
+== Cloudian
+faz: Nuvens que não caem em batalha espalham neblina na mesa e transformam cada marcador em dano ou destruição.
+1: {Summon Cloud} chama uma nuvem de graça quando você não tem monstros. {Sheep Cloud} deixa duas fichas ao cair.
+2: {Cirrostratus} e {Acid Cloud} entram com um marcador para cada Cloudian e gastam marcadores para destruir.
+3: Sacrifique nuvens para {Nimbusman}, que fica 500 mais forte por marcador e não cai em batalha.
+vez: {Raging Cloudian} e {Updraft} trazem nuvens de volta, e {Mirror Force} pune o ataque do oponente.
+fraco: Em defesa, as nuvens se destroem. Um efeito que mude a posição delas limpa a mesa.
+campo: Nimbusman*; Eye of the Typhoon*; Cirrostratus; Cloudian Squall; [Raging Cloudian]
+
+== Constellar
+faz: Guerreiros das constelações fazem Xyz em sequência, um por cima do outro, e devolvem cartas para a mão.
+1: {Constellar Castor} chama outro Constellar do Deck. {Tellarknight Cygnian} busca uma peça ao entrar.
+2: {Tellarknight Lyran} e {Constellar Caduceus=} descem de graça. Com três na mesa, {Tellarknight Constellar Caduceus} recupera duas cartas.
+3: Suba sobre os Xyz: {Constellar Ptolemy M7} e {Ptolemy Ω7} usam o que já está na mesa como matéria.
+vez: {Constellar Pleiades} devolve uma carta para a mão, e {Constellar Diamond} segura decks de trevas e quem usa o Cemitério.
+fraco: Quase tudo é de luz e de nível 4. Quem trava Invocações-Especiais ou Xyz para o céu inteiro.
+campo: Constellar Pleiades*; Ptolemy Ω7*; Tellarknight Constellar Caduceus; Constellar Tellarknights; [Stellarnova Binding]
+
+== Crusadia
+faz: Cruzados descem ao lado de um Link que soma o ataque de todos eles e termina a partida em um golpe.
+1: Faça {Crusadia Magius} com qualquer Crusadia. Os outros entram de graça na zona para onde o Link aponta.
+2: Cada entrada ali ativa um Link: {Crusadia Magius} busca um monstro e {Crusadia Regulex} busca uma Magia ou Armadilha.
+3: Chegue a {Crusadia Equimax}, que fica com o ataque dos aliados. {Crusadia Leonis} dá dano perfurante e {Crusadia Maximus} dobra o dano.
+vez: {Crusadia Equimax} oferece um aliado para negar uma carta. {Avramax} não pode ser alvo.
+fraco: O golpe depende de um monstro só. Tirar o Link da mesa desfaz o plano.
+campo: Crusadia Equimax*; Avramax*; Crusadia Maximus; Crusadia Revival; [Crusadia Krawler]
+
+== Crystal Beast
+faz: Feras de cristal não vão ao Cemitério: viram joias na zona de Magias, até liberar o dragão do arco-íris.
+1: {Crystal Bond} busca uma fera e já põe outra como joia. {Sapphire Pegasus} põe mais uma ao entrar.
+2: {Rainbow Bridge of the Heart} dá uma Invocação-Normal extra e troca uma fera por uma carta de cristal do Deck.
+3: {Ruby Carbuncle} transforma todas as joias em monstros de uma vez. Ataque ou use-as nos Links.
+vez: {Crystal Miracle} destrói uma joia sua para negar qualquer carta. {Crystal Master} protege as feras de serem alvo.
+fraco: A mesa cheia de joias ocupa a zona de Magias. Destruição em massa ali desmonta tudo.
+campo: Crystal Beast Rainbow Dragon*; Sapphire Pegasus; Ruby Carbuncle; Rainbow Bridge of the Heart; [Crystal Miracle]
+
+== Deskbot
+faz: Robôs feitos de material de escritório somam força um com o outro até o último bater com mais de 10 mil de ataque.
+1: {Deskbot 003} chama {Deskbot 002} do Deck, que busca outro robô.
+2: {Machine Duplication} copia o {Deskbot 001}. Com dois robôs entrando juntos, ele volta do Cemitério.
+3: {Deskbot 009} soma o ataque de todos os outros. {Deskbot Base} aumenta mais 500 de cada um.
+vez: {Deskbot 007} e {Deskbot 008} na mesa impedem que os menores sejam atacados ou virem alvo, e {Deskbot 003} reforça um robô na batalha.
+fraco: Não nega nada no turno do oponente. Vive de crescer e atacar em um turno.
+campo: Deskbot 009*; Deskbot Jet*; Deskbot 003; Deskbot 002; Deskbot Base
+
+== Dinomist
+faz: Dinossauros a vapor protegem uns aos outros pela Zona de Pêndulo e ficam na mesa por turnos.
+1: {Dinomist Charge} busca um dinossauro ao ser ativada. {Dinomists Howling} coloca as duas escalas direto do Deck.
+2: Invoque por Pêndulo tudo o que tiver na mão. {Dinomist Ceratops} e {Dinomist Brachion} ainda entram sozinhos.
+3: {Dinomist Rex} ataca de novo oferecendo um aliado, e {Dinomist Spinos} pode atacar direto ou duas vezes.
+vez: Nas escalas, {Dinomist Plesios} nega o que escolher seus Dinomist como alvo e {Dinomist Pteran} é destruído no lugar de um deles.
+fraco: As negações se gastam. Remoção que não escolhe alvo passa direto.
+campo: Dinomist Rex*; Dinomist Spinos*; Dinomist Plesios@p; Dinomic Powerload; [Dinomist Rush]
+
+== Dinowrestler
+faz: Dinossauros de luta livre sobem no ringue, onde só um monstro ataca por turno e o seu bate mais forte.
+1: {Capaptera} manda um monstro do oponente ao Cemitério se ele tiver mais. {Systegosaur} busca o ringue ou outro lutador.
+2: {World Dino Wrestling} deixa cada jogador atacar com um só monstro e fortalece o seu lutador.
+3: {Terra Parkourio} abre caminho para {King T Wrextle}, que escolhe quem pode atacar.
+vez: {Pankratops} troca um lutador por uma carta do oponente a qualquer momento. {Martial Anga} encerra um ataque.
+fraco: Precisa da batalha para vencer. Mesas que negam efeitos sem atacar são difíceis de derrubar.
+campo: King T Wrextle*; Chimera T Wrextle*; Pankratops; World Dino Wrestling

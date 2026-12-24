@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Qual deck combina com você? · Yu-Gi-Oh!</title>
-  <meta name="description" content="Cinco toques sobre como você gosta de duelar e o site mostra os decks de Yu-Gi-Oh! liberados que combinam com você, com deck list de exemplo.">
+  <meta name="description" content="Responda como você gosta de duelar, no modo simples ou no detalhado, e veja os decks de Yu-Gi-Oh! que combinam com você: como cada um joga, a mesa final em 3D e a deck list em português.">
   <meta property="og:title" content="Qual deck de Yu-Gi-Oh! combina com você?">
   <meta property="og:description" content="Fusão, Xyz, negar, destruir… toque no que você curte e veja os decks liberados que combinam com seu jeito de jogar.">
   <meta property="og:image" content="assets/tierlist-imagens.png">
@@ -32,7 +32,7 @@
       </div>
       <div class="hero-copy">
         <h1 id="introTitle">Descubra o deck com a sua cara</h1>
-        <p class="lead">Sete toques sobre como você gosta de duelar e quanto quer gastar. A gente cruza com o meta de dezembro e mostra os decks liberados que combinam com você.</p>
+        <p class="lead">Responda sobre como você gosta de duelar e quanto quer gastar. A gente cruza com o meta de dezembro e mostra os decks liberados que combinam com você.</p>
       </div>
     </div>
     <section class="shelf" aria-labelledby="shelfTop">
@@ -48,10 +48,10 @@
       <div class="rail" id="railCasual"></div>
     </section>
     <footer class="foot">
-      <p>Tags estimadas pelas cartas mais jogadas em cada deck nas listas de torneio do <a href="https://www.yugiohmeta.com" target="_blank" rel="noopener">Yu-Gi-Oh! Meta</a> e do <a href="https://www.masterduelmeta.com" target="_blank" rel="noopener">Master Duel Meta</a> (19/12/2026). Confira a lista antes de montar.</p>
+      <p>Tags estimadas pelas cartas mais jogadas em cada deck nas listas de torneio do <a href="https://www.yugiohmeta.com" target="_blank" rel="noopener">Yu-Gi-Oh! Meta</a> e do <a href="https://www.masterduelmeta.com" target="_blank" rel="noopener">Master Duel Meta</a>; as dos decks casuais vêm do <a href="https://ygoprodeck.com" target="_blank" rel="noopener">YGOPRODeck</a> (24/12/2026). Textos das cartas em português da Konami; onde ela não traduziu, a tradução é nossa e o zoom avisa. Confira a lista antes de montar.</p>
       <p>Yu-Gi-Oh! e as imagens das cartas pertencem à Konami. Site de fã, sem fins lucrativos.</p>
     </footer>
-    <div class="dock"><a class="cta" href="#/passo/1"><span class="cta-art" id="ctaArt" aria-hidden="true"></span>Descobrir meu deck</a></div>
+    <div class="dock"><a class="cta" href="#/modo"><span class="cta-art" id="ctaArt" aria-hidden="true"></span>Descobrir meu deck</a></div>
   </section>
 
   <!-- Perguntas -->
@@ -65,12 +65,40 @@
     <div class="dock"><a class="cta" id="qNext" href="#/passo/2">Continuar</a></div>
   </section>
 
+  <!-- Simples ou detalhado -->
+  <section class="screen mode" id="mode" aria-labelledby="modeTitle" hidden>
+    <header class="bar"><a class="circle" href="#/" aria-label="Voltar"><span aria-hidden="true">←</span></a><span class="bar-title">Escolha o quiz</span><span class="circle ghost" aria-hidden="true"></span></header>
+    <h1 class="step-title" id="modeTitle">Como você quer descobrir?</h1>
+    <div class="m-cards" id="modeCards"></div>
+  </section>
+
+  <!-- Tamanho do quiz detalhado -->
+  <section class="screen mode" id="size" aria-labelledby="sizeTitle" hidden>
+    <header class="bar"><a class="circle" href="#/modo" aria-label="Voltar"><span aria-hidden="true">←</span></a><span class="bar-title">Quiz detalhado</span><span class="circle ghost" aria-hidden="true"></span></header>
+    <h1 class="step-title" id="sizeTitle">Quantas perguntas?</h1>
+    <p class="step-sub">Quanto mais perguntas, mais certeza no resultado.</p>
+    <div class="s-piles" id="sizePiles"></div>
+    <a class="cta outline" id="sizeResume" hidden></a>
+  </section>
+
+  <!-- Quiz detalhado -->
+  <section class="screen det" id="det" aria-label="Quiz detalhado" hidden>
+    <header class="bar">
+      <a class="circle" id="detBack" href="#/tamanho" aria-label="Voltar"><span aria-hidden="true">←</span></a>
+      <div class="progress" role="progressbar" aria-label="Progresso das perguntas" aria-valuemin="1" id="detProgress"><i></i><span></span></div>
+      <a class="circle" href="#/" aria-label="Fechar"><span aria-hidden="true">×</span></a>
+    </header>
+    <div class="det-count"><span class="dbox" id="detBox" aria-hidden="true"><i></i><b>0</b></span><p><b id="detLeft"></b> decks ainda combinam com você</p></div>
+    <div id="detBody"></div>
+    <div class="dock two"><button type="button" class="cta ghost" id="detSwap">Outras opções</button><button type="button" class="cta" id="detPick" disabled>Escolher</button></div>
+  </section>
+
   <!-- Resultado -->
   <section class="screen results" id="results" aria-labelledby="resTitle" hidden>
     <header class="bar">
       <a class="circle" href="#/passo/7" aria-label="Voltar às perguntas"><span aria-hidden="true">←</span></a>
       <span class="bar-title">Seus decks</span>
-      <a class="circle" href="#/passo/1" id="restart" aria-label="Refazer do começo"><span aria-hidden="true">↺</span></a>
+      <a class="circle" href="#/modo" id="restart" aria-label="Refazer do começo"><span aria-hidden="true">↺</span></a>
     </header>
     <div class="res-head">
       <h1 id="resTitle">Esses combinam com você</h1>
@@ -78,7 +106,7 @@
       <label class="switch"><input type="checkbox" id="showBanned"><span class="track" aria-hidden="true"></span>Mostrar proibidos (tier S)</label>
     </div>
     <div class="best" id="best"></div>
-    <h2 class="list-title" id="moreTitle">Também combinam</h2>
+    <h2 class="list-title" id="moreTitle">Também combinam com você</h2>
     <ol class="deck-list" id="deckList"></ol>
     <button type="button" class="more" id="more" hidden>Mostrar mais</button>
   </section>
@@ -112,12 +140,12 @@
       <span class="circle ghost" aria-hidden="true"></span>
     </header>
     <h1 id="tTitle" class="t-title">Tier list do grupo</h1>
-    <p class="t-lead">S é proibido no presencial. De A a D, liberados do mais forte ao mais fraco. E reúne decks com listas de torneio que estão fora dos tops recentes, bons para casual.</p>
+    <p class="t-lead">S é proibido no presencial. De A a D, liberados do mais forte ao mais fraco. E reúne decks fora dos tops recentes, com lista de torneio antiga ou lista casual, bons para jogar com amigos.</p>
     <div class="seg"><a href="assets/tierlist-imagens.png" target="_blank" rel="noopener">Abrir com imagens</a><a href="assets/tierlist-nomes.png" target="_blank" rel="noopener">Abrir só com nomes</a></div>
     <div id="tierRows"></div>
   </section>
 
-  <dialog class="zoom" id="zoom"><img alt=""><button type="button" class="circle" aria-label="Fechar"><span aria-hidden="true">×</span></button></dialog>
+  <dialog class="zoom" id="zoom"><img alt=""><div class="zoom-text" tabindex="0" hidden><b></b><p></p></div><button type="button" class="circle" aria-label="Fechar"><span aria-hidden="true">×</span></button></dialog>
 
   <!-- Imprimir deck: PDF montado com o motor do YGO Proxies -->
   <dialog class="printing" id="printing" aria-labelledby="pTitle" aria-describedby="pLabel">
@@ -146,6 +174,7 @@
 
   <script src="data.js"></script>
   <script src="cards.js"></script>
+  <script src="guides.js"></script>
   <script type="module" src="app.js"></script>
 </body>
 </html>

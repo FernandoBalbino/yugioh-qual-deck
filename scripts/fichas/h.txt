@@ -1,0 +1,161 @@
+== Infinitrack
+faz: Máquinas de construção se empilham em Xyz cada vez maiores, até uma fortaleza que só outro Xyz consegue afetar.
+1: {Infinitrack Harvester} busca outra máquina e soma os Níveis dela com os de outra na mesa.
+2: {Infinitrack Brutal Dozer} oferece uma máquina de terra, entra da mão e chama outra do Deck. Dois de nível 5 fazem {Infinitrack River Stormer}, que busca mais uma.
+3: Com três Xyz, monte {Infinitrack Fortress Megaclops}: 4000 de ataque, e ele rouba uma carta do oponente como matéria.
+vez: {Outrigger Extension} impede que os seus Xyz sejam alvo, e {Spin Turn} mexe com um monstro ou destrói cartas do oponente.
+fraco: Gasta muita coisa para chegar ao topo. Outro Xyz é justamente o que derruba a fortaleza.
+campo: Infinitrack Fortress Megaclops*; Infinitrack Earth Slicer*; Infinitrack River Stormer; Outrigger Extension; [Spin Turn]
+
+== Inzektor
+faz: Insetos de armadura se equipam uns nos outros e, ao soltar a peça, destroem uma carta atrás da outra.
+1: {Inzektor Centipede} e {Inzektor Dragonfly} equipam outro inseto da mão ou do Cemitério.
+2: {Inzektor Hornet} equipado vai ao Cemitério para destruir uma carta. A queda dele faz {Inzektor Centipede} buscar e {Inzektor Dragonfly} chamar outro do Deck.
+3: Repita com cada inseto. {Inzektor Exa-Beetle} manda mais uma carta de cada lado ao Cemitério.
+vez: {Inzektor Gauntlet} evita que efeitos destruam o seu inseto. O resto acontece no seu turno, quando {Inzektor Exa-Stag} toma um monstro do oponente como equipamento.
+fraco: O segredo é o {Inzektor Hornet}. Se ele for banido ou negado, a corrente de destruição para.
+campo: Inzektor Exa-Beetle*; Inzektor Exa-Stag*; Inzektor Dragonfly; Inzektor Hornet@s2; [Inzektor Gauntlet]
+
+== Karakuri
+faz: Bonecos mecânicos japoneses mudam de posição sem parar e montam um general atrás do outro.
+1: {Karakuri Merchant} busca uma carta Karakuri na Invocação-Normal. As máquinas {Infinitrack Harvester} e {Superheavy Samurai Prodigy Wakaushi} completam a mesa.
+2: Junte um Regulador e outra máquina para fazer {Karakuri Shogun} ou {Karakuri Steel Shogun}. Os dois chamam um Karakuri do Deck.
+3: Use o que chegou para fazer o próximo general. {Karakuri Steel Shogun} compra uma carta quando um Karakuri muda de posição.
+vez: Um Karakuri atacado muda de posição sozinho, e isso também faz {Karakuri Steel Shogun} comprar.
+fraco: Os Karakuri são obrigados a atacar. Negar o primeiro general corta a sequência.
+campo: Karakuri Steel Shogun*; Karakuri Shogun*; (Karakuri Strategist); Infinitrack River Stormer
+
+== Kozmo
+faz: Pilotos saem de campo e trazem naves enormes no lugar, a qualquer momento, inclusive no turno do oponente.
+1: {Kozmo Farmgirl}, {Kozmo Goodwitch} e {Kozmoll Wickedwitch} se banem para invocar uma nave da mão.
+2: {Kozmo Sliprider} destrói uma Magia ou Armadilha ao chegar, e {Kozmo Dark Destroyer} destrói um monstro.
+3: {Kozmotown} devolve o piloto banido para a mão. Quando uma nave é destruída, ela se bane e chama outra do Deck.
+vez: {Kozmoll Dark Lady} nega um efeito de monstro, {Kozmo Dark Eclipser} nega Armadilhas e {Kozmo Dark Planet} nega Magias.
+fraco: As naves só se repõem quando são destruídas. Banir ou devolver para a mão quebra a frota.
+campo: Kozmo Dark Planet*; Kozmo Dark Destroyer*; Kozmoll Dark Lady; Kozmotown; [Kozmojo]
+
+== Krawler
+faz: Insetos robôs ficam escondidos virados para baixo e disparam um efeito quando se revelam.
+1: {Krawler Receptor} busca outro inseto quando vira. {World Legacy in Shadow} invoca um pequeno da mão, até virado para baixo.
+2: {Krawler Soma} esconde um monstro seu, entra da mão e troca parte do Nível por insetos do Deck.
+3: {Krawler Spine} destrói um monstro e {Krawler Axon} destrói uma Magia ou Armadilha. {World Legacy Pawns} vira um deles na hora que você quiser.
+vez: Se o oponente tira um Krawler do campo, dois outros saem do Deck virados para baixo. {Deus X-Krawler} nega quem o escolher como alvo.
+fraco: É preciso esperar para virar. Decks que atacam sem dar tempo passam na frente.
+campo: X-Krawler Neurogos*; [Deus X-Krawler]; [Krawler Spine]; World Legacy in Shadow; World Legacy Pawns
+
+== Kuriboh
+faz: As bolinhas de pelo mais famosas do jogo seguram ataques e explodem em cima da mesa do oponente.
+1: {The Flute of Summoning Kuriboh} traz {Kuriboh=} ou {Winged Kuriboh=} do Deck.
+2: {Multiply} transforma um {Kuriboh=} em uma mesa cheia de fichas. {Detonate} explode todas e destrói uma carta do oponente por ficha.
+3: {Transcendent Wings} troca {Winged Kuriboh=} por {Winged Kuriboh LV10}, que destrói os monstros em Ataque do oponente e causa a força deles em dano.
+vez: Quase todos funcionam da mão quando você é atacado. {Winged Kuriboh LV10} destrói os atacantes, e {Mirror Force} também.
+fraco: Defende bem, mas demora para vencer. Oponentes que não atacam escapam das surpresas.
+campo: Winged Kuriboh LV10*; Kuriboh=; Linkuriboh; [Mirror Force]; [Detonate]
+
+== Laval
+faz: Guerreiros de lava querem ir para o Cemitério: com três diferentes lá, os outros entram de graça.
+1: {Molten Conduction Field} manda dois Laval do Deck ao Cemitério, e {Laval Volcano Handmaiden} puxa mais.
+2: Com três nomes diferentes lá, {Laval Burner} e {Laval Coatl} entram da mão e fazem um Sincro.
+3: {Rekindling} traz de volta vários monstros de fogo com 200 de defesa para mais Sincros. {Lavalval Dragon} devolve cartas do oponente para a mão.
+vez: {Lavalval Exlord} destrói o monstro que ativar um efeito e causa 1000 de dano. {Dustflame Blast} destrói uma carta por Laval banido.
+fraco: Sem Cemitério, não há lava. Quem bane as cartas de lá apaga o vulcão.
+campo: Lavalval Exlord*; Laval Stennon*; Lavalval Dragon; [Dustflame Blast]
+
+== Libromancer
+faz: Leitores de quadrinhos invocam os próprios heróis por Ritual, usando a história como Magia.
+1: Mostre um monstro de Ritual da mão para invocar {Libromancer Fire}, que busca um monstro, ou {Libromancer Geek Boy}, que busca uma Magia.
+2: {Libromancer First Appearance} faz a Invocação-Ritual todo turno, sem gastar outra carta.
+3: Feito com monstros do campo, {Libromancer Firestarter} não sai por efeito, e {Libromancer Doombroker} ataca direto e baixa uma Armadilha.
+vez: {Libromancer Intervention} devolve o seu Ritual para a mão e nega uma carta. {Libromancer Displaced} toma um monstro do oponente.
+fraco: Sem um Ritual na mão para mostrar, ninguém entra. Quem destrói a Magia de Campo atrasa a história.
+campo: Libromancer Doombroker*; Libromancer Firestarter*; Libromancer First Appearance; Libromancer Origin Story; [Libromancer Intervention]
+
+== Machina
+faz: Um exército de máquinas de terra volta do Cemitério de novo e de novo, trocando peças por destruição.
+1: {Machina Redeployment} troca uma carta por duas do Deck. {Machina Gearframe} busca outra na Invocação-Normal.
+2: Descarte máquinas somando nível 8 e {Machina Fortress} entra da mão ou do Cemitério. {Machina Metalcruncher} busca mais uma.
+3: Com duas máquinas grandes, suba para {Superdreadnought Rail Cannon Gustav Max} ou {Superdreadnought Rail Cannon Juggernaut Liebe} e termine o jogo.
+vez: {Machina Citadel} destrói uma máquina sua e todos os monstros mais fracos do oponente. {Machina Air Raider} troca uma máquina por outra do Deck.
+fraco: Vive no Cemitério. Se as máquinas forem banidas, o exército não volta.
+campo: Machina Citadel*; Machina Fortress*; Superdreadnought Rail Cannon Juggernaut Liebe; (Machina Gearframe)
+
+== Madolche
+faz: Um reino de doces que nunca acaba: os monstros derrotados voltam ao Deck e levam as cartas do oponente junto.
+1: {Madolche Magileine} busca outro doce. {Madolche Anjelly} se oferece e chama um do Deck.
+2: Sem monstros no Cemitério, {Madolche Petingcessoeur} entra de graça e traz mais um.
+3: Faça {Madolche Queen Tiaramisu}, que embaralha duas cartas do Cemitério e até duas do oponente. {Madolche Queen Tiarafraise} faz isso no turno dele.
+vez: {Madolche Promenade} nega uma carta, {Madolche Nights} nega monstros e {Madolche Tea Break} nega Magias e Armadilhas.
+fraco: Precisa do Cemitério sem monstros para ligar quase tudo. Quem coloca cartas lá atrapalha a festa.
+campo: Madolche Queen Tiarafraise*; Madolche Puddingcess Chocolat-a-la-Mode*; Madolche Fresh Sistart; Madolche Chateau; [Madolche Promenade]
+
+== Magikey
+faz: Chaves mágicas abrem Fusões, Rituais, Sincros e Xyz usando monstros comuns de Atributos diferentes.
+1: {Magikey World} busca um monstro do tema. {Unexpected Dai} traz {Clavkiys} direto do Deck.
+2: {Magikey Maftea} serve para Fusão e para Ritual. {Batosbuster} busca outra carta ao chegar.
+3: {Andrabime} destrói todos os monstros do oponente do Atributo que você tiver no Cemitério.
+vez: {Garesglasser} nega efeitos de monstros com o mesmo Atributo de um monstro do seu Cemitério. {Magikey Unlocking} nega Magias e Armadilhas.
+fraco: As respostas dependem do Atributo. Contra um que você não tem no Cemitério, a chave não gira.
+campo: Garesglasser*; Andrabime*; Clavkiys; Magikey World; [Magikey Unlocking]
+
+== Malefic
+faz: Versões corrompidas de dragões lendários, com até 4000 de ataque, entram da mão no primeiro turno.
+1: {Malefic Territory} coloca {Malefic World} em jogo. Os dragões só ficam de pé com uma Magia de Campo.
+2: {Malefic Paradox Gear} se oferece e busca o dragão que você quiser.
+3: Bana {Cyber End Dragon=} do Deck Adicional para {Malefic Cyber End Dragon}, ou {Stardust Dragon=} para {Malefic Stardust Dragon}, e ataque.
+vez: {Skill Drain} desliga os efeitos dos monstros e os seus continuam gigantes. {Malefic Claw Stream} destrói um monstro.
+fraco: Destruir a Magia de Campo destrói os dragões junto. Eles também têm pouca proteção própria.
+campo: Malefic Paradigm Dragon*; Malefic Cyber End Dragon*; Malefic World; Malefic Territory; [Malefic Claw Stream]
+
+== Materiactor
+faz: Criaturas de matéria usam monstros comuns de nível 3 para fazer Xyz que devolvem as próprias matérias à mão.
+1: {Materiactor Exareptor} e {Materiactor Gigadra} descartam uma carta para achar {Prima Materiactor}.
+2: {Materiactor Zeptwing} entra de graça ao lado de outra carta do tema e busca mais uma.
+3: Faça {Materiactor Exagard}, que chama um monstro ou busca uma Magia ou Armadilha, e {Materiactor Gigaboros}, que cresce 500 por carta na sua mão.
+vez: Se o oponente invoca, {Materiactor Exagard} recupera matérias e devolve uma carta para a mão. {Materiactor Critical} nega qualquer ativação.
+fraco: Gasta cartas da mão no começo. Sem um Xyz na mesa, {Materiactor Critical} fica parada.
+campo: Materiactor Exagard*; Materiactor Gigaboros*; Materiactor Zeptwing; Materiactor Meltthrough; [Materiactor Critical]
+
+== Mecha Phantom Beast
+faz: Aviões criam hologramas, que são fichas, e gastam essas cópias para destruir, negar e subir de nível.
+1: {Mecha Phantom Beast Tetherwolf} cria uma ficha na Invocação-Normal. Com uma ficha na mesa, os aviões não são destruídos.
+2: Faça {Mecha Phantom Beast Auroradon}, que cria três fichas. Gaste duas para chamar um avião do Deck.
+3: As fichas aumentam o Nível dos aviões e abrem {Mecha Phantom Beast Dracossack}, que gasta uma para destruir uma carta por turno.
+vez: {Do a Barrel Roll} oferece as fichas e nega qualquer ativação. {Vertical Landing} troca aviões por fichas na hora do perigo.
+fraco: Sem fichas os aviões caem. Limpar a mesa de uma vez é o maior perigo.
+campo: Mecha Phantom Beast Dracossack*; Mecha Phantom Beast Jaculuslan*; Mecha Phantom Beast Auroradon; Mecha Phantom Beast Megaraptor; [Do a Barrel Roll]
+
+== Meklord
+faz: Imperadores mecânicos engolem os monstros Sincro do oponente e entram quando algo seu é destruído.
+1: {Meklord Nucleus Infinity Core} busca uma Magia ou Armadilha Meklord ao ser invocada.
+2: Destrua {Meklord Nucleus Infinity Core} por um efeito para chamar um imperador do Deck. {Meklord Fortress} busca outro quando cai.
+3: {Meklord Astro Mekanikle} entra mandando três Meklord da mão ao Cemitério: 4000 de ataque logo de cara.
+vez: {Meklord Emperor Wisel=} nega uma Magia por turno e entra da mão quando um monstro seu é destruído por efeito.
+fraco: Contra quem não usa Sincro, metade dos poderes não faz nada. Também precisa das peças certas na mão.
+campo: Meklord Astro Mekanikle*; Meklord Emperor Wisel=*; Meklord Army of Wisel; Meklord Fortress; [Meklord Astro the Eradicator]
+
+== Metalfoes
+faz: Pilotos de metal quebram as próprias cartas na Zona de Pêndulo para baixar Fusões direto do Deck.
+1: Ponha {Metalfoes Silverd} ou {Metalfoes Steelen} na escala e destrua outra carta sua: isso baixa uma Magia ou Armadilha Metalfoes do Deck.
+2: {Raremetalfoes Bismugear} busca um monstro quando é destruído. O que cai volta depois pela Invocação-Pêndulo.
+3: Funda {Metalfoes Crimsonite}, {Metalfoes Adamante} ou {Metalfoes Mithrilium}, que devolve uma carta para a mão.
+vez: {Fullmetalfoes Fusion} faz uma Fusão no turno do oponente, e {Fullmetalfoes Alkahest} equipa um monstro dele.
+fraco: Usa as próprias cartas como combustível. Se a escala for negada, o motor não pega.
+campo: Metalfoes Crimsonite*; Fullmetalfoes Alkahest*; Metalfoes Mithrilium; Metalfoes Silverd@p; Metalfoes Goldriver@p; Metalfoes Combination
+
+== Metaphys
+faz: Dragões de luz agem quando são banidos: um turno depois, cada um volta para o Deck e deixa um presente.
+1: {Metaphys Ragnarok} bane as três cartas do topo do Deck e fica mais forte com cada Metaphys banido.
+2: {Asymmetaphys} bane uma carta da mão e compra outra. {Metaphys Factor} deixa invocar os grandes sem Tributo.
+3: Na Fase de Apoio seguinte, as cartas banidas ativam: {Metaphys Nephthys} busca e {Metaphys Tyrant Dragon} invoca. {Gren Maju Da Eiza} cresce com cada banida.
+vez: {Metaphys Dimension} invoca um Metaphys banido quando o oponente faz uma Invocação-Especial.
+fraco: Os efeitos chegam um turno atrasados. Quem acelera ganha antes de o relógio bater.
+campo: Metaphys Executor*; Metaphys Daedalus*; Metaphys Ragnarok; Metaphys Factor; Metaphys Dimension
+
+== Morphtronic
+faz: Aparelhos eletrônicos viram robôs, e cada um tem um efeito em ataque e outro em defesa.
+1: {Morphtronic Telefon} e {Morphtronic Celfon} rolam um dado para trazer outros robôs.
+2: {Morphtronic Scannen} busca uma Magia ou Armadilha do tema, e {Morphtronic Accelerator} destrói uma carta e compra outra.
+3: Suba até {Power Tool Braver Dragon} ou {Life Stream Dragon}. Com {Morphtronic Boarden} em ataque, todos os robôs atacam direto.
+vez: {Morphtronic Bind} impede monstros de nível 4 ou mais de atacar. {Morphtronic Forcefield} nega uma carta que destruiria um robô.
+fraco: Depende do dado e da posição certa de cada aparelho. Mudar a posição deles bagunça tudo.
+campo: Power Tool Braver Dragon*; Life Stream Dragon*; Morphtronic Boarden; Morphtronic Map; Morphtronic Bind

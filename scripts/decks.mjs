@@ -7,6 +7,8 @@ import assert from 'node:assert';
 
 const H = { 'User-Agent': 'Mozilla/5.0 (qual-deck fan site)', Accept: 'application/json' };
 const SITE = { ygo: 'https://www.yugiohmeta.com', mdm: 'https://www.masterduelmeta.com' };
+// decks sem lista de torneio nos dois sites: listas TCG/OCG do YGOPRODeck, já conferidas na banlist (2 autores ou mais, ou torneio)
+const CASUAIS = JSON.parse(readFileSync(new URL('./casuais.json', import.meta.url), 'utf8'));
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const CACHE_FILE = new URL('./.cache-api.json', import.meta.url);
 const cache = existsSync(CACHE_FILE) ? JSON.parse(readFileSync(CACHE_FILE, 'utf8')) : {};
@@ -112,6 +114,23 @@ await pool(extra, 4, async ({ site, dt }) => {
   if (++done % 50 === 0) { process.stdout.write(`${done}/${extra.length} `); save(); }
   if (legalOf(ls).length || ls.some(l => l.d >= '2025-01-01')) decks.push({ name: dt.name.trim(), tier: 'E', badge: '', site, dt, ls });
 });
+// casuais: traduz o código de cada carta para o id do yugiohmeta e entra com as mesmas regras de tag dos outros
+cache.pass ??= {};
+const pass = [...new Set(CASUAIS.flatMap(d => d.lists.flatMap(l => [...l.main, ...l.extra, ...l.side].map(c => c[0]))))].filter(p => !cache.pass[p]);
+const pb = []; for (let i = 0; i < pass.length; i += 40) pb.push(pass.slice(i, i + 40));
+await pool(pb, 3, async b => { for (const c of (await fetchJson(`${SITE.ygo}/api/v1/cards?limit=200&konamiID[$in]=${b.map(p => `${p},${String(p).padStart(8, '0')}`).join(',')}`)) || []) if (!c.alternateArt || !cache.pass[+c.konamiID]) cache.pass[+c.konamiID] = c._id; });
+const NAME = new Map(CASUAIS.flatMap(d => d.lists.flatMap(l => [...l.main, ...l.extra, ...l.side].map(c => [c[0], c[1]]))));
+for (const p of pass.filter(p => !cache.pass[p])) cache.pass[p] = ((await fetchJson(`${SITE.ygo}/api/v1/cards?name=${encodeURIComponent(NAME.get(p))}`)) || []).filter(c => c.name.toLowerCase() === NAME.get(p).toLowerCase())[0]?._id || null;
+console.log('cartas dos casuais sem par no yugiohmeta:', [...NAME.keys()].filter(p => !cache.pass[p]).map(p => NAME.get(p)).join(', ') || 'nenhuma');
+for (const c of CASUAIS) {
+  const rows = a => a.map(([p, n, q]) => [cache.pass[p] || 'p' + p, q]);
+  const ls = c.lists.map(l => ({ d: l.date, il: 0, inc: 0, ocg: l.fmt === 'OCG' ? 1 : 0, gen: 0, url: l.url, au: l.user, pl: null, ev: l.ev, pp: null, cas: l.tour ? 0 : 1,
+    main: rows(l.main), extra: rows(l.extra), side: rows(l.side), names: Object.fromEntries([...l.main, ...l.extra, ...l.side].map(r => [cache.pass[r[0]] || 'p' + r[0], r[1]])) }));
+  const old = decks.find(d => norm(d.name) === norm(c.n));
+  if (old && !old.nolist) { console.log('já tem lista de torneio:', c.n); continue; }
+  if (old) Object.assign(old, { ls, nolist: false, cas: 1 }); // da tier list, que só tinha lista do Master Duel
+  else decks.push({ name: c.n, tier: 'E', badge: '', site: 'ygp', dt: { id: norm(c.n), name: c.n }, ls, cas: 1 });
+}
 save();
 console.log(`\n${decks.length} decks no total`);
 
@@ -120,15 +139,15 @@ for (const d of decks) {
   const legal = legalOf(d.ls);
   const byDate = [...d.ls].sort((a, b) => b.d.localeCompare(a.d));
   // exemplo: a legal mais nova, de preferência TCG avançado (dá pra montar no presencial); sem legal, a mais nova
-  d.ex = legal.find(l => !l.ocg && !l.gen) || legal.find(l => !l.gen) || legal[0] || byDate[0];
+  d.ex = (d.cas && d.ls[0]) || legal.find(l => !l.ocg && !l.gen) || legal.find(l => !l.gen) || legal[0] || byDate[0];
   d.use = legal.length ? legal.slice(0, 8) : byDate.slice(0, 3);
   if (!d.use.includes(d.ex)) d.use = [d.ex, ...d.use.slice(0, 7)];
   const y = new Date(); y.setMonth(y.getMonth() - 6);
-  d.recent = legal.filter(l => l.d >= y.toISOString().slice(0, 10)).length;
+  d.recent = d.cas ? 0 : legal.filter(l => l.d >= y.toISOString().slice(0, 10)).length;
 }
 
 // ---------- 4. detalhes das cartas ----------
-const ids = [...new Set(decks.flatMap(d => d.use.concat(d.ex).flatMap(l => [...l.main, ...l.extra, ...l.side].map(c => c[0]))))].filter(id => !cache.cards[id] || !('p' in cache.cards[id]));
+const ids = [...new Set(decks.flatMap(d => d.use.concat(d.ex).flatMap(l => [...l.main, ...l.extra, ...l.side].map(c => c[0]))))].filter(id => /^[0-9a-f]{24}$/.test(id) && (!cache.cards[id] || !('p' in cache.cards[id]))); // carta nova ainda sem id no site: um id inválido faz a API recusar o lote todo
 const keep = c => ({ n: c.name, t: c.type, mt: c.monsterType || [], r: c.race || '', a: c.attribute || '', atk: c.atk ?? null, lv: c.level ?? null,
   x: (c.description || '') + ' ' + (c.pendulumEffect || ''), ht: c.handtrap ? 1 : 0, fg: c.floodgate ? 1 : 0,
   p: c.usdPrice ?? null, tcg: c.tcgRelease ? 1 : 0 }); // p = preço do TCGplayer (US$) na versão mais barata
@@ -139,6 +158,33 @@ await pool(mb, 3, async b => { for (const c of (await fetchJson(`${SITE.mdm}/api
 save();
 const CARD = cache.cards;
 console.log(`${Object.keys(CARD).length} cartas`);
+
+// cartas para quebrar campo que qualquer deck usa: não dizem nada sobre o arquétipo
+const BREAKERS = new Set(['Dark Ruler No More', 'Evenly Matched', 'Lightning Storm', 'Forbidden Droplet', "Harpie's Feather Duster", 'Raigeki', 'Triple Tactics Talent',
+  'Book of Eclipse', 'Cosmic Cyclone', 'Twin Twisters', 'Interrupted Kaiju Slumber', 'Super Polymerization', 'Lava Golem', 'Heavy Storm', 'Dark Hole', 'Torrential Tribute',
+  'Mind Control', 'Pot of Prosperity', 'Ice Dragon\'s Prison', 'Nibiru, the Primal Being', 'Forbidden Crown', 'Triple Tactics Thrust', 'Change of Heart', 'Kurikara Divincarnate', 'Typhoon', 'Transaction Rollback', 'Called by the Grave', 'Crossout Designator']);
+// decks cujo nome não aparece (ou aparece pouco) nas cartas: [nome do deck, trechos do nome ou do texto das cartas]; '*' = toda carta não genérica
+const SERIES = [
+  [/Chaos Ritual/, ['black chaos', 'light and darkness', 'archfiend of chaos', 'griffoh', 'ragged records of rites', 'mind shuffle', 'spell shattering sword', 'dark chaos']],
+  [/^(Stun|Good Stuff)$/, ['*']],
+  [/Railway|Train|Earth Machine/, ['machine', 'machina', 'rail', 'train', 'switchyard', 'convex knight', 'recycler']],
+  [/Pumpking|Zombies/, ['pumpking', 'zenet', 'zombie', 'snake hair', 'officiat', 'drudge', 'ectoplasmic', 'vortex of time']],
+  [/White Forest|Winter Raven/, ['white forest', 'winter raven', 'azamina', 'sinful spoils', 'diabell']],
+  [/Snake-Eye/, ['sinful spoils', 'diabell']],
+  [/^Utopia$/, ['utopi', 'onomat', 'gagaga', 'gogogo', 'dodod', 'zubab']],
+  [/Sun God/, ['winged dragon of ra', 'egyptian god']],
+  [/Odion/, ['temple of the kings', 'apophis', 'serket', 'embodiment']],
+  [/Plants/, ['plant', 'rikka', 'sunseed', 'sunavalon', 'aroma']],
+  [/Warrior Combo/, ['warrior']], [/^Insect$/, ['insect']], [/Psychics/, ['psychic', 'p.u.n.k']], [/^GMX$/, ['dinosaur', 'evolzar']],
+  [/^Rokket$/, ['borrel', 'varrel']], [/Dragon Link/, ['rokket', 'borrel', 'dragon', 'bystial']], [/Code Talker/, ['cyberse', 'cynet', 'firewall']], [/Mathmech/, ['cynet']],
+  [/Galaxy/, ['galaxy', 'photon', 'tachyon']], [/Resonators/, ['red dragon archfiend', 'red-dragon']], [/Magnet/, ['magnet']], [/HERO/, ['hero', 'mask change']],
+  [/^Fluffal$/, ['frightfur', 'edge imp', 'toy vendor']], [/^Nordic$/, ['aesir', 'odin', 'thor', 'loki', 'gullveig']], [/^Crystal Beast$/, ['rainbow dragon', 'rainbow bridge', 'advanced dark']],
+  [/^Roid$/, ['vehicroid', 'megaroid']], [/^Gaia/, ['gaia', 'galloping']], [/^Black Luster/, ['black luster', 'envoy', 'chaos form', 'gaia']], [/^The Agent$/, ['hyperion', 'sanctuary in the sky', 'kristya']],
+  [/^Ice Barrier$/, ['trishula', 'brionac', 'gungnir']], [/^True Draco$/, ['true king', 'dragonic d']], [/^Vendread$/, ['revendread']], [/^Super Quant$/, ['super quantum', 'magnus']],
+  [/^Geargia$/, ['gear']], [/^Machina$/, ['commander covington']], [/^Evolsaur$/, ['evoltile', 'evolzar', 'evo-']],
+  [/D\/D\/D/, ['d/d', 'dark contract']], [/Branded|Dracotail/, ['albaz', 'ecclesia', 'branded']], [/Toybox/, ['toy box', 'toy soldier', 'toy tank']], [/Umi/, ['umi', 'legendary ocean']],
+  [/^Yummy|Yummy$/, ['yummy']], [/Exodia/, ['exodia', 'forbidden one', 'millennium']],
+];
 
 // ---------- 5. núcleo de cada deck e cartas genéricas ----------
 for (const d of decks) {
@@ -153,11 +199,32 @@ for (const d of decks) {
 const deckCount = new Map();
 for (const d of decks) for (const id of new Set(d.core.map(o => o.id))) deckCount.set(id, (deckCount.get(id) || 0) + 1);
 const STAPLE_MIN = Math.max(10, Math.round(decks.length * 0.04));
+// Só carta do arquétipo (ou do motor que o arquétipo cita) entra em tag, afinidade e carta-chave. Hand trap, quebra-campo e Extra Deck
+// genérico ficam de fora: o que a pessoa escolhe tem que vir do deck, não das cartas que todo mundo usa.
+const GENERIC_WORDS = new Set(('dragon dragons knight knights warrior combo control pure machine zombies light dark magic magician king fire time master turbo beast monster normal '
+  + 'the of world force white black blue eyes star stun ritual chaos soul code lord train trains earth tribal burn good stuff link fusion synchro armed ancient gear phantom winter forest god warriors war rock ice barrier gold pride true mirror flower').split(' '));
+const seriesOf = name => {
+  const low = name.toLowerCase(), parts = low.split(/[\s/]+/), out = new Set([low.replace(/s$/, '')]);
+  parts.forEach((p, i) => { if (parts[i + 1]) out.add((p + ' ' + parts[i + 1]).replace(/s$/, '')); if (p.length >= 3 && !GENERIC_WORDS.has(p)) out.add(p.length > 4 ? p.replace(/s$/, '') : p); });
+  return [...out, ...SERIES.filter(([re]) => re.test(name)).flatMap(([, w]) => w)].map(x => x.toLowerCase());
+};
 for (const d of decks) {
-  const words = d.name.toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length >= 4);
-  // carta usada por muitos decks é genérica (hand traps, Links genéricos…), exceto se for do próprio arquétipo do deck
-  d.own = d.core.filter(o => !(o.c.ht || deckCount.get(o.id) >= STAPLE_MIN) || words.some(w => o.c.n.toLowerCase().includes(w)));
+  const series = seriesOf(d.name), hit = t => series.some(w => t.toLowerCase().includes(w)), all = series.includes('*');
+  const staple = o => o.c.ht || BREAKERS.has(o.c.n) || deckCount.get(o.id) >= STAPLE_MIN;
+  const usable = o => !o.c.ht && !BREAKERS.has(o.c.n);
+  // para saber se o deck vive sem Extra Deck, contam também os motores emprestados
+  d.wide = d.core.filter(o => usable(o) && (deckCount.get(o.id) < STAPLE_MIN || hit(o.c.n)));
+  const direct = d.core.filter(o => usable(o) && (hit(o.c.n) || hit(o.c.x) || (all && !staple(o))));
+  // um passo além: cartas que o arquétipo cita entre aspas (ex.: Invoked cita "Aleister the Invoker")
+  const cited = new Set(direct.filter(o => hit(o.c.n)).flatMap(o => [...o.c.x.matchAll(/"([^"]{4,60})"/g)].map(m => m[1].toLowerCase())));
+  const linked = o => [...cited].some(q => o.c.n.toLowerCase().includes(q));
+  d.own = d.core.filter(o => direct.includes(o) || (usable(o) && (linked(o) || deckCount.get(o.id) <= 2)) || (o.c.ht && hit(o.c.n) && !BREAKERS.has(o.c.n) && deckCount.get(o.id) < STAPLE_MIN)); // hand trap do próprio arquétipo fica
+  d.generic = c => staple({ id: c.id, c }) && !(hit(c.n) && !BREAKERS.has(c.n));
+  const w = a => a.filter(o => !o.c.ht && !BREAKERS.has(o.c.n)).reduce((n, o) => n + o.w, 0);
+  d.cover_ = w(d.own) / (w(d.core) || 1);
 }
+if (process.env.DUMP) writeFileSync(process.env.DUMP, JSON.stringify(decks.map(d => ({ n: d.name, t: d.tier, nl: d.nolist ? 1 : 0, cov: +d.cover_.toFixed(2),
+  own: d.own.map(o => [o.id, o.zone, +o.w.toFixed(1)]), rest: d.core.filter(o => !d.own.includes(o)).map(o => [o.id, o.zone, +o.w.toFixed(1)]), ex: [...d.ex.main, ...d.ex.extra] }))));
 console.log('genéricas mais comuns:', [...deckCount].sort((a, b) => b[1] - a[1]).slice(0, 25).map(([id, k]) => `${CARD[id].n} (${k})`).join(', '));
 
 // ---------- 6. tags ----------
@@ -166,9 +233,6 @@ const isExtra = o => o.zone === 'e';
 const mon = o => o.c.t === 'Monster';
 const txt = o => o.c.x;
 const mt = (o, k) => o.c.mt.includes(k);
-const BREAKERS = new Set(['Dark Ruler No More', 'Evenly Matched', 'Lightning Storm', 'Forbidden Droplet', "Harpie's Feather Duster", 'Raigeki', 'Triple Tactics Talent',
-  'Book of Eclipse', 'Cosmic Cyclone', 'Twin Twisters', 'Interrupted Kaiju Slumber', 'Super Polymerization', 'Lava Golem', 'Heavy Storm', 'Dark Hole', 'Torrential Tribute',
-  'Droplet', 'Mind Control', 'Pot of Prosperity', 'Ice Dragon\'s Prison', 'Nibiru, the Primal Being']);
 // [chave, função que diz se a carta conta, nível 1, nível 2]  — valores em cópias por lista
 const RULES = {
   // invocação
@@ -194,7 +258,8 @@ const RULES = {
   otk: [o => mon(o) && /(gains?|increase)[^.]*ATK|attack (twice|all)|piercing|ATK becomes|double/i.test(txt(o)), 'p'],
   burn: [o => /inflict[^.]*damage to your opponent|inflict \d+ damage/i.test(txt(o)), 2, 5],
   cemiterio: [o => /\b(from|in) your GY\b|send[^.]*from your Deck to the GY/i.test(txt(o)), 'p'],
-  segundo: null, // calculado à parte (usa também as cartas genéricas)
+  // cartas do próprio deck que entram de graça ou limpam a mesa quando o oponente já montou o campo
+  segundo: [o => /(if|while) (only )?your opponent controls|opponent controls (more|a monster|\d)[^.]*(you can )?Special Summon|destroy all (cards|monsters|Spells)[^.]*opponent|using monsters? (on|from) (either field|your opponent)/i.test(txt(o)), 1.5, 4],
   direto: [o => /attack (your opponent )?directly/i.test(txt(o)), 2, 4],
   gigantes: [o => mon(o) && !isExtra(o) && (o.c.atk || 0) >= 3000, 2.5, 5], // chefões no Main Deck (quase todo Extra tem um 3000+)
   tokens: [o => /\bTokens?\b/.test(txt(o)), 2, 5],
@@ -233,12 +298,8 @@ for (const d of decks) {
     d.raw[k] = hits.reduce((s, o) => s + o.w, 0);
     d.sup[k] = hits.sort((a, b) => b.w - a.w);
   }
-  // jogar segundo: quebra-campos no main (genéricas contam)
-  const br = d.core.filter(o => o.zone === 'm' && (BREAKERS.has(o.c.n) || (/Kaiju\b/.test(o.c.n) && mon(o))));
-  d.raw.segundo = br.reduce((s, o) => s + o.w, 0); d.sup.segundo = br.sort((a, b) => b.w - a.w);
-  d.ownExtra = d.own.filter(isExtra).reduce((s, o) => s + o.w, 0);
+  d.ownExtra = d.wide.filter(isExtra).reduce((s, o) => s + o.w, 0);
 }
-RULES.segundo = [null, 3, 6];
 for (const d of decks) d.lv = {};
 for (const [k, rule] of Object.entries(RULES)) {
   let a = rule[1], b = rule[2];
@@ -251,7 +312,7 @@ for (const [k, rule] of Object.entries(RULES)) {
 }
 const MECH = ['Fusion', 'Synchro', 'Xyz', 'Link', 'Ritual', 'Pendulum'];
 for (const d of decks) {
-  const top = Math.max(...MECH.map(m => d.raw[m]));
+  const top = Math.max(...MECH.map(m => d.wide.filter(RULES[m][0]).reduce((s, o) => s + o.w, 0)));
   d.lv.Main = d.ownExtra <= 2 && top < 2.5 ? 2 : d.ownExtra <= 4 && top < 4 ? 1 : 0;
   // a tag só fica se a lista de exemplo tiver carta que a justifique
   const inEx = new Set([...d.ex.main, ...d.ex.extra].map(c => c[0]));
@@ -285,13 +346,11 @@ const t1 = cx[Math.floor(cx.length / 3)], t2 = cx[Math.floor((2 * cx.length) / 3
 // ---------- preço: Main + Extra da lista de exemplo, cada carta na versão mais barata do TCGplayer ----------
 for (const d of decks) {
   if (d.nolist) continue;
-  const words = d.name.toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length >= 4);
-  // genérica = hand trap ou carta do núcleo de muitos decks (a mesma regra do passo 5); dá pra trocar por opções baratas
-  const generic = c => (c.ht || deckCount.get(c.id) >= STAPLE_MIN) && !words.some(w => c.n.toLowerCase().includes(w));
+  // genérica = hand trap, quebra-campo ou carta do núcleo de muitos decks (a mesma regra do passo 5); dá pra trocar por opções baratas
   let usd = 0, own = 0, np = 0; const each = [];
   for (const [id, amt] of [...d.ex.main, ...d.ex.extra]) {
     const c = CARD[id];
-    if (c?.p != null && c.tcg) { usd += c.p * amt; const g = generic({ ...c, id }); if (!g) own += c.p * amt; each.push([c.n, c.p, amt, g ? 1 : 0]); } else np += amt; // np = cartas sem preço (ex.: só saíram no OCG)
+    if (c?.p != null && c.tcg) { usd += c.p * amt; const g = d.generic({ ...c, id }); if (!g) own += c.p * amt; each.push([c.n, c.p, amt, g ? 1 : 0]); } else np += amt; // np = cartas sem preço (ex.: só saíram no OCG)
   }
   d.usd = Math.round(usd); d.uo = Math.round(own); d.np = np;
   d.top = each.sort((a, b) => b[1] * b[2] - a[1] * a[2]).slice(0, 3);
@@ -319,17 +378,17 @@ for (const d of decks) {
   const e = d.ex, name = id => CARD[id]?.n || e.names[id] || id;
   const row = ([id, amt]) => [id, name(id), amt];
   // sem lista TCG/OCG: as tags vêm das listas do Master Duel, mas nenhuma lista é mostrada
-  if (d.nolist) writeFileSync(new URL(s + '.json', LISTS), JSON.stringify({ deck: d.name, nolist: 1, analysed: d.use.length, why: d.why }));
+  if (d.nolist) writeFileSync(new URL(s + '.json', LISTS), JSON.stringify({ deck: d.name, nolist: 1, analysed: d.use.length, why: d.why, pool: [...e.main, ...e.extra].map(row) }));
   else writeFileSync(new URL(s + '.json', LISTS), JSON.stringify({
     deck: d.name, player: e.au, event: e.ev, place: e.pl, players: e.pp, date: e.d, old: e.il ? 1 : 0, price: { usd: d.usd, own: d.uo, np: d.np, top: d.top },
-    format: e.gen ? 'Genesys' : e.ocg ? 'OCG' : d.site === 'mdm' ? 'Master Duel' : 'TCG',
-    url: SITE[d.site] + '/top-decks' + e.url, analysed: d.use.length,
+    format: e.gen ? 'Genesys' : e.ocg ? 'OCG' : d.site === 'mdm' && !d.cas ? 'Master Duel' : 'TCG',
+    url: d.cas ? e.url : SITE[d.site] + '/top-decks' + e.url, analysed: d.use.length, ...(d.cas ? { cas: e.cas ? 1 : 2 } : {}), // cas: 1 = lista casual, 2 = de torneio, as duas do YGOPRODeck
     main: e.main.map(row), extra: e.extra.map(row), side: e.side.map(row), why: d.why,
   }));
   out.push({
     n: d.name, t: d.tier, b: d.badge, id: d.dt.id, src: d.site, cover: d.cover,
     pend: CARD[d.cover]?.mt.includes('Pendulum') ? 1 : 0,
-    url: `${SITE[d.site]}/tier-list/deck-types/${encodeURIComponent(d.dt.name)}`,
+    url: d.site === 'ygp' ? d.ex.url : `${SITE[d.site]}/tier-list/deck-types/${encodeURIComponent(d.dt.name)}`,
     lv: Object.fromEntries(Object.entries(d.lv).filter(([, v]) => v)),
     r: d.races, a: d.attr, k: d.key,
     dif: DIF[d.name] || (d.complexity <= t1 ? 1 : d.complexity <= t2 ? 2 : 3),

@@ -1,0 +1,224 @@
+== Dream Mirror
+faz: Um sonho que vira pesadelo: os monstros trocam de forma entre luz e trevas conforme o campo muda.
+1: {Dream Mirror Phantasms} busca um sonhador. {Neiroy, the Dream Mirror Traitor} busca o parceiro ao entrar.
+2: Coloque {Dream Mirror of Joy} ou {Dream Mirror of Terror} em jogo com {Hypnagogia}. Cada campo troca de lugar com o outro no fim do turno.
+3: Na Fase Principal ou de Batalha, cada monstro se oferece como Tributo e chama a outra forma do Deck, com um efeito novo.
+vez: As trocas também acontecem no turno do oponente: {Morpheus, the Dream Mirror Black Knight} destrói uma carta ao entrar. {Oneiromancy} nega conforme o campo.
+fraco: Sem o campo certo os sonhos não trocam. Quem destrói a Magia de Campo acorda o deck.
+campo: Oneiros, the Dream Mirror Erlking*; Oneiros, the Dream Mirror Tormentor*; Morpheus, the Dream Mirror Black Knight; Dream Mirror of Joy; [Oneiromancy]
+
+== Evil HERO
+faz: Os heróis caem para as trevas e viram Fusões cruéis, invocadas só com a {Dark Fusion}.
+1: {Adusted Gold} se descarta e busca a {Dark Fusion} ou uma carta que a mencione.
+2: {Evil Assault} traz um herói das trevas direto do Deck. {Sinister Necrom}, no Cemitério, chama outro.
+3: Com {Supreme King's Castle}, qualquer Fusão faz os heróis malignos. {Malicious Bane} destrói todos os monstros mais fracos e cresce.
+vez: {Malicious Fiend} obriga os monstros do oponente a atacarem. {Darkest Knight} deixa todos eles mais fracos.
+fraco: Quase não nega nada. Se a primeira {Dark Fusion} falhar, falta carta para tentar de novo.
+campo: Malicious Bane*; Darkest Knight*; Infernal Rider; Supreme King's Castle
+
+== Evolsaur
+faz: Lagartixas evoluem em dinossauros, que viram dragões capazes de negar qualquer jogada.
+1: {Evo-Diversity} busca a lagartixa ou o dinossauro que falta.
+2: {Evoltile Najasho} oferecido como Tributo com {Evo-Force} ou {Evo-Instant} chama um Evolsaur do Deck, às vezes dois.
+3: Dois dinossauros de nível 4 viram um dragão. {Evo-Singularity} monta um com as cartas do Cemitério.
+vez: {Evolzar Laggia} nega qualquer invocação, Magia ou Armadilha, e {Evolzar Dolkka} nega efeitos de monstro.
+fraco: Precisa de um turno para evoluir, e as lagartixas são muito fracas sozinhas.
+campo: Evolzar Laggia*; Evolzar Dolkka*; Evolsaur Lios; [Evo-Singularity]
+
+== F.A.
+faz: Carros de corrida ganham Nível a cada carta usada, e quanto maior o Nível, mais ataque e mais proteção.
+1: {U.A. Hyper Stadium} busca um piloto ou uma pista. {F.A. Off-Road Grand Prix} também ajuda a montar a largada.
+2: Com um carro acima do Nível original, {F.A. Auto Navigator} entra e completa um Sincro.
+3: {F.A. Dark Dragster} chega ao lado de um carro de nível 7 ou mais. Cada Magia F.A. acelera mais um nível, e no seu turno ele gasta 3 níveis para destruir uma carta.
+vez: {F.A. City Grand Prix} impede que os carros sejam alvo. {F.A. Dawn Dragster} gasta 2 níveis para negar uma Magia ou Armadilha.
+fraco: Os carros protegem só contra monstros de nível menor. Sem a pista, a corrida perde velocidade.
+campo: F.A. Motorhome Transport*; F.A. Dawn Dragster*; F.A. Dark Dragster; F.A. City Grand Prix; [F.A. Dead Heat]
+
+== Fabled
+faz: Demônios travessos querem ser descartados: quanto mais cartas você joga fora, mais monstros aparecem.
+1: Descarte {The Fabled Ganashia}, {The Fabled Cerburrel} ou {Fabled Lurrie} com qualquer custo e eles entram de graça.
+2: {Fabled Grimro} busca o que falta, {Fabled Krus} traz um monstro de volta quando é descartado e {The Fabled Catsith} destrói uma carta.
+3: Junte os Reguladores e suba até {Fabled Leviathan} ou {Fabled Levilazebul}. {Fabled Ragin} enche a mão de novo.
+vez: {The Fabled Unicore} nega tudo enquanto as duas mãos tiverem o mesmo número de cartas, e {Fabled Levilazebul} toma monstros do oponente.
+fraco: Gasta a mão muito rápido. Se o Cemitério for banido, os descartes viram prejuízo.
+campo: Fabled Levilazebul*; The Fabled Unicore*; Fabled Valkyrus; Stairway to a Fabled Realm; [Fabled Treason]
+
+== Fire Fist
+faz: Artistas marciais de fogo usam formações, que são Magias e Armadilhas, como golpes.
+1: {Fire Formation - Tenki} busca um lutador. {Fire Fist - Ram} e {Fire Fist - Dragon} baixam formações do Deck.
+2: {Fire Fist - Panda} entra quando você ativa uma formação e traz um companheiro do Cemitério.
+3: Faça {Fire Fist - Tiger King} ou {Fire Fist - Horse Prince}, que chama outro lutador do Deck.
+vez: {Sinto} nega uma Magia ou Armadilha, e {Fire Fist - Swan} gasta uma formação para destruir uma carta na Fase de Batalha.
+fraco: As formações são o combustível. Destruir Magias e Armadilhas esvazia o deck.
+campo: Fire Fist - Swan*; Fire Fist - Tiger King*; Fire Fist - Panda; Fire Formation - Tenki; [Sinto]
+
+== Flamvell
+faz: Guerreiros de fogo atacam para chamar reforços e queimam o Cemitério do oponente.
+1: {Flamvell Poun} e {Flamvell Firedog} trazem outros monstros de fogo quando caem ou vencem uma batalha.
+2: {Neo Flamvell Origin} entra de graça se você tiver outro Flamvell e o Cemitério do oponente tiver até 3 cartas, e já serve de Regulador.
+3: Faça {Flamvell Uruquizas}, que cresce a cada dano, ou {Ancient Flamvell Deity}, que bane o Cemitério do oponente.
+vez: {Flamvell Counter} bane um monstro do seu Cemitério para negar uma Magia ou Armadilha.
+fraco: Tudo depende de vencer batalhas. Um monstro maior do outro lado já segura o começo.
+campo: Ancient Flamvell Deity*; Flamvell Uruquizas*; Flamvell Firedog; [Flamvell Counter]
+
+== Flower Cardian
+faz: Um baralho de hanafuda: cada carta de flor compra a próxima e a mesa vira uma pilha de Sincros.
+1: Comece com {Flower Cardian Pine}. As flores maiores entram enquanto você tiver uma de nível menor.
+2: Ofereça uma flor como Tributo para a versão especial dela, que compra 1 carta e continua se for outra Cardian.
+3: {Flower Cardian Lightshower} ou {Flower Cardian Lightflare} fecham com quatro ou mais cartas.
+vez: {Flower Cardian Lightflare} nega Magias e Armadilhas, e {Flower Cardian Boardefly} segura o Cemitério do oponente.
+fraco: Tem muita sorte no meio. Se a compra não for outra Cardian, a carta vai embora e o turno acaba.
+campo: Flower Cardian Lightflare*; Flower Cardian Lightshower*; Flower Cardian Boardefly; Flower Gathering
+
+== Fluffal
+faz: Bichinhos de pelúcia fofos se fundem com lâminas e viram brinquedos assassinos.
+1: {Fluffal Dog} busca outra pelúcia, {Fluffal Owl} busca a Fusão e {Fluffal Bear} baixa a {Toy Vendor}.
+2: {Toy Vendor} troca uma carta por outra e, quando vai ao Cemitério, busca a lâmina ou a pelúcia que falta.
+3: Funda um {Edge Imp Sabres} com quantas pelúcias quiser: {Frightfur Tiger} destrói uma carta por material e {Frightfur Wolf} ataca uma vez por material.
+vez: {Frightfur Cruel Whale} destrói uma carta de cada lado ao chegar. Fora isso, o plano é vencer no seu turno.
+fraco: Interrompe pouco. Se a primeira Fusão for negada, sobra uma mesa de pelúcias.
+campo: Frightfur Sabre-Tooth*; Frightfur Tiger*; Frightfur Wolf; Toy Vendor
+
+== Fortune Lady
+faz: Videntes ganham um Nível por turno, e o ataque e a defesa delas crescem junto.
+1: {Fortune Vision} busca uma Fortune Lady. {Fortune Lady Light}, ao sair de campo por um efeito, traz outra do Deck.
+2: {Fortune Lady Past} bane outros Magos para mudar o Nível de uma Fortune Lady. As banidas voltam depois ou dão duas cartas com {Fortune's Future}.
+3: Suba os Níveis com {Time Passage} e feche com {Fortune Lady Every}, que cresce até o nível 12.
+vez: {Fortune Lady Every} volta do Cemitério no fim do turno do oponente e, no começo do seu, bane um monstro dele. {Bending Destiny} nega uma carta e a devolve no fim do turno.
+fraco: Demora alguns turnos para crescer. Decks rápidos ganham antes.
+campo: Fortune Lady Every*; Fortune Lady Earth*; Fortune Lady Light; Fortune Vision; [Bending Destiny]
+
+== Gaia The Fierce Knight
+faz: O cavaleiro montado se funde com o dragão amaldiçoado e ataca duas vezes no mesmo turno.
+1: {Curse of Dragon, the Cursed Dragon} busca uma Magia ou Armadilha do tema. {Gaia the Magical Knight} entra sem Tributo.
+2: {Spiral Fusion} funde o cavaleiro com o dragão. O {Gaia the Magical Knight of Dragons} feito assim ganha 2600 de ataque e ataca duas vezes.
+3: {Galloping Gaia} impede o oponente de responder na Fase de Batalha. Ataque.
+vez: {Gaia the Magical Knight of Dragons} destrói uma carta na Fase Principal, e {Soldier Gaia} troca de lugar com o dragão.
+fraco: Depende de achar a Fusão e as duas metades. Defesa fora da batalha é o seu ponto cego.
+campo: Gaia the Magical Knight of Dragons*; Sky Galloping Gaia*; Lord Gaia the Fierce Knight; Galloping Gaia; [Spiral Reborn]
+
+== Geargia
+faz: Robôs de engrenagem se escondem virados para baixo, se abrem, buscam peças e quebram a mesa.
+1: {Geargiarmor} vira e busca outro Geargia. Ele pode se esconder de novo todo turno.
+2: {Geargiano Mk-II} traz um companheiro da mão. {Geargiagear} chama dois do Deck de uma vez.
+3: Com dois de nível 4, {Gear Gigant X} busca uma máquina por turno.
+vez: {Geargiattacker} destrói Magias e Armadilhas quando vira, e {Geargianchor} destrói monstros.
+fraco: Joga devagar e quase sem negações. Uma mesa pronta do oponente é difícil de quebrar.
+campo: Gear Gigant X*; Gigant XG*; (Geargiarmor); [Geargiagear]
+
+== Genex
+faz: Máquinas de todos os Atributos usam um mesmo controlador para montar Sincros diferentes.
+1: {Genex Undine} manda um monstro de água ao Cemitério e busca {Genex Controller}.
+2: {R-Genex Turbo}, {R-Genex Magma} e {R-Genex Crusher} buscam a próxima peça. {R-Genex Oracle} entra ao ser buscado.
+3: Cada mistura de Atributo abre um Sincro: {Thermal Genex} com fogo, {Windmill Genex} com vento, {Hydro Genex} com água.
+vez: {Return Zero} nega um efeito de monstro banindo outro do mesmo Atributo do seu Cemitério.
+fraco: São muitas peças pequenas. Se o {Genex Controller} for negado, a mesa fica fraca.
+campo: Return Zero*; Genex Ally Triforce*; Repair Genex Controller; Genex Undine
+
+== Gishki
+faz: Rituais das águas profundas devolvem as próprias peças à mão e repetem o plano sem gastar cartas.
+1: {Gishki Abyss} busca {Gishki Shadow} ou {Gishki Vision}. Eles se descartam para buscar o Ritual.
+2: {Gishki Shadow} e {Gishki Vision} também pagam sozinhos o Tributo inteiro do Ritual.
+3: {Gishki Aquamirror} volta do Cemitério e devolve o Ritual à mão. {Gishki Zielgigas} compra cartas e embaralha a mesa do oponente.
+vez: {Evigishki Neremanas} devolve um Ritual para a mão e nega um efeito de monstro. {Aquamirror Illusion} traz um Ritual de surpresa.
+fraco: Sem {Gishki Abyss} ou {Focused Aquamirror}, a mão pode travar com monstros de Ritual.
+campo: Gishki Zielgigas*; Evigishki Neremanas*; Evigishki Mind Augus; [Aquamirror Illusion]
+
+== Gold Pride
+faz: Pilotos de corrida que só aceleram quando estão perdendo: com menos vida que o oponente, todos entram de graça.
+1: {The Crowd Goes Wild!} busca um piloto. {Better Luck Next Time!} busca outro e ainda tira a vida que você quer perder.
+2: Com menos vida, desça {Captain Carrie}, {Gold Pride - Leon} e {Roller Baller} da mão. {Captain Carrie} busca uma Armadilha.
+3: Faça {Chariot Carrie} para buscar Magias, {Nytro Blaster} para destruir ou {Star Leon} para crescer.
+vez: {Roller Baller} faz uma Fusão no turno do oponente: {Pin Baller} equipa os monstros dele. {Gold Pride - Eradicator} derruba outro.
+fraco: Se o oponente evitar tirar a sua vida, os pilotos ficam presos na mão.
+campo: Pin Baller*; Star Leon*; Gold Pride - Eradicator; Roller Baller; [Start Your Engines!]
+
+== Gouki
+faz: Lutadores de ringue que, ao cair no Cemitério, buscam o próximo. O fim é sempre um ogro enorme.
+1: {Gouki Suprex=} na Invocação-Normal traz outro lutador da mão. {Gouki Headbatt} entra descartando um Gouki.
+2: Use os lutadores nos Links. Cada um que sai do campo busca uma carta Gouki do Deck.
+3: {Gouki Re-Match} traz dois do Cemitério e você sobe até {Gouki The Powerload Ogre} ou {Gouki The Giant Ogre}.
+vez: {Gouki The Solid Ogre} não cai enquanto aponta para um lutador, e {Gouki The Master Ogre} nega cartas devolvendo os lutadores para a mão.
+fraco: Precisa de vários passos seguidos. Uma negação no primeiro Link atrasa tudo.
+campo: Gouki The Powerload Ogre*; Gouki The Solid Ogre*; Gouki Suprex=; Gouki Cage Match
+
+== Gravekeeper's
+faz: Guardiões de tumbas egípcias trancam o Cemitério dos dois jogadores e vencem na paciência.
+1: {Gravekeeper's Commandant} se descarta e busca {Necrovalley}, que tranca o Cemitério e dá 500 de ataque.
+2: Baixe {Gravekeeper's Spy}. Quando vira, traz outro guardião do Deck.
+3: {Gravekeeper's Descendant} oferece um guardião para destruir uma carta do oponente por turno.
+vez: {Necrovalley} impede tirar cartas do Cemitério. {Gravekeeper's Guard} devolve um monstro para a mão quando é atacado.
+fraco: Sem {Necrovalley} os guardiões ficam pequenos. Uma remoção de campo já abre a tumba.
+campo: Gravekeeper's Visionary*; Gravekeeper's Chief*; Gravekeeper's Descendant; Necrovalley; [Gravekeeper's Spy]
+
+== Gunkan
+faz: Navios de guerra feitos de sushi: arroz mais cobertura dá um couraçado, e cada ingrediente dá um bônus.
+1: {Gunkan Suship Shari=} é o arroz. {Catch-of-the-Day} e {Gunkan Suship Shari Red} trazem o arroz e a cobertura.
+2: Com o arroz na mesa, {Gunkan Suship Ikura=} e {Gunkan Suship Shirauo=} entram de graça.
+3: Faça o Xyz da cobertura: o arroz compra 1 carta, e a cobertura busca, ataca direto ou protege.
+vez: {Shirauo-class Carrier} evita que os navios sejam destruídos, e {Uni-class Super-Dreadnought} segura as respostas dele aos seus ataques.
+fraco: Sem o {Gunkan Suship Shari=} não há navio. Segure a carta que procura o arroz.
+campo: Uni-class Super-Dreadnought*; Ikura-class Dreadnought*; Shirauo-class Carrier; Seaside Supper Spot; [Daily Special]
+
+== Gusto
+faz: Sábios do vento flutuam: cada um que cai chama o próximo do Deck.
+1: {Gusto Griffin}, descartado, traz qualquer Gusto do Deck. {Kamui, Hope of Gusto} chama um Regulador ao virar.
+2: {Pilica, Descendant of Gusto} traz um Regulador do Cemitério e já faz um Sincro.
+3: {Daigusto Sphreez} recupera uma carta e passa ao oponente o dano que você sofreria nas batalhas dos Gusto. Ataque monstros maiores de propósito.
+vez: {Gusto Gulldo}, {Gusto Egul} e {Gusto Falco} deixam um substituto quando caem.
+fraco: Banir em vez de destruir corta a corrente de substitutos.
+campo: Daigusto Sphreez*; Daigusto Eguls*; Pilica, Descendant of Gusto; [Blessings for Gusto]
+
+== Heroic
+faz: Guerreiros que lutam melhor em desvantagem e dobram o próprio ataque para vencer num golpe.
+1: {Heroic Challenger - Assault Halberd} entra de graça se só o oponente tiver monstro. {Reinforcement of the Army} busca o parceiro.
+2: {Heroic Challenger - Morning Star} entra com dois guerreiros na mesa e busca uma carta Heroic. {Heroic Envoy} busca um monstro.
+3: Dois de nível 4 fazem {Heroic Champion - Excalibur}, que dobra o ataque para 4000 até o fim do próximo turno do oponente.
+vez: {Heroic Champion - Kusanagi} nega Armadilhas, e {Heroic Challenger - Swordshield} evita o dano de uma batalha.
+fraco: Vence na força. Contra monstros que não podem ser atacados, falta plano B.
+campo: Heroic Champion - Excalibur*; Heroic Champion - Kusanagi*; Heroic Challenger - Morning Star; [Heroic Retribution Sword]
+
+== Ice Barrier
+faz: Monges e dragões do gelo travam o oponente com regras e fecham com Trishula, que bane mão, campo e Cemitério.
+1: {Medallion of the Ice Barrier} busca um monge. {Revealer of the Ice Barrier} descarta uma carta e chama um Regulador do Deck.
+2: {General Wayne} entra de graça e {Mirror Mage of the Ice Barrier} cria até três fichas para ajustar os Níveis.
+3: Faça {Trishula, Dragon of the Ice Barrier} ou {Trishula, Zero Dragon}, que bane até três cartas do oponente.
+vez: {Lancea, Ancestral Dragon} chama um monstro do gelo quando o oponente invoca. {General Raiho} cobra uma carta por efeito de monstro.
+fraco: Usa muitas peças para chegar aos dragões. Interromper {Revealer of the Ice Barrier} quebra o ritmo.
+campo: Lancea, Ancestral Dragon*; Trishula, Zero Dragon*; General Raiho; Freezing Chains; [Terror of Trishula]
+
+== Icejade
+faz: Um reino submerso de jade congela quem invoca monstros enquanto o campo gelado estiver de pé.
+1: {Icejade Aegirine=} busca uma Magia ou Armadilha Icejade. {Icejade Cradle} busca um monstro.
+2: {Icejade Cenote Enion Cradle} recupera uma peça e enfraquece os monstros do oponente.
+3: {Icejade Kosmochlor} entra com qualquer campo em jogo. Feche com {Icejade Gymir Aegirine}.
+vez: {Icejade Gymir Aegirine} protege a sua mesa e bane uma carta do oponente. {Icejade Curse} impede os recém-chegados de ativar efeitos.
+fraco: O plano vive na Magia de Campo. Sem ela, os Icejade perdem quase todas as travas.
+campo: Icejade Gymir Aegirine*; Icejade Kosmochlor*; Icejade Aegirine=; Icejade Cenote Enion Cradle; Icejade Curse
+
+== Igknight
+faz: Cavaleiros com armas de fogo se explodem na Zona de Pêndulo para buscar reforços e voltam todos de uma vez.
+1: Ponha dois Igknight nas escalas. Qualquer um pode destruir os dois e buscar um guerreiro de fogo.
+2: Coloque outros dois nas escalas. Os que explodiram foram para o Deck Adicional com a face para cima.
+3: Faça a Invocação-Pêndulo e traga os cavaleiros de volta de uma vez. {Ignition Phoenix} dá 300 de ataque a cada um.
+vez: {Igknights Unite} destrói uma carta sua e chama um cavaleiro do Deck. {Igknight Burst} fica para o seu turno, quando devolve até três cartas do oponente para a mão.
+fraco: Quase todos são monstros sem efeito na mesa. É força bruta contra decks com respostas.
+campo: Igknight Champion*; Igknight Lancer*; Ignis Phoenix, the Dracoslayer; Ignition Phoenix; Igknight Gallant@p
+
+== Infernity
+faz: Demônios que só acordam quando a sua mão está vazia, e aí jogam com o Deck e o Cemitério inteiros.
+1: Esvazie a mão: {Infernity Sage} descarta tudo e manda outro Infernity do Deck ao Cemitério.
+2: {Infernity Necromancer} traz um do Cemitério, e {Infernity Archfiend} busca qualquer carta Infernity ao entrar.
+3: {Infernity Launcher} invoca dois do Cemitério. Repita até ter o Sincro e as Armadilhas baixadas.
+vez: {Infernity Barrier} nega qualquer ativação, {Infernity Break} destrói uma carta e {Infernity Suppression} nega um monstro.
+fraco: Uma carta presa na mão desliga tudo. Fazer você comprar carta ou banir o Cemitério atrapalha muito.
+campo: Infernity Doom Archfiend*; Infernity Doom Dragon*; Infernity Archfiend; [Infernity Barrier]; [Infernity Break]
+
+== Infernoid
+faz: Demônios de fogo saem da mão e do Cemitério banindo uns aos outros, sem usar Invocação-Normal.
+1: {Reasoning} e {Monster Gate} viram cartas do Deck até achar um monstro invocável e enchem o Cemitério de Infernoid.
+2: Bana um, dois ou três Infernoid para invocar os maiores. {Infernoid Onuncu} destrói os outros monstros e {Infernoid Devyaty} destrói Magias e Armadilhas.
+3: {Void Imagination} funde usando monstros do próprio Deck para fazer {Infernoid Tierra}.
+vez: Cada Infernoid oferece um monstro para banir uma carta do Cemitério do oponente. {Infernoid Flood} nega uma invocação.
+fraco: Só há espaço para poucos Níveis na mesa ao mesmo tempo, e quem bane o seu Cemitério acaba com o deck.
+campo: Infernoid Tierra*; Infernoid Flood*; Infernoid Onuncu; Void Imagination; [Void Feast]

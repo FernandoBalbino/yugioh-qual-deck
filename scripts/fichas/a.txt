@@ -1,0 +1,89 @@
+== Witchcrafter
+faz: Bruxas que trocam Magias da mão por monstros do Deck, até no turno do oponente, e recuperam as Magias no fim do turno.
+1: Ative {Creation} ou {Walpurgis} para buscar uma bruxa. As Magias voltam do Cemitério para a mão, então você quase nunca fica sem recurso.
+2: Uma bruxa pequena, como {Schmietta}, sai de campo e traz outra direto do Deck. Deixe {Marka} no Cemitério: ela volta quando o oponente tira uma bruxa sua.
+3: Faça as Fusões {Vice-Madame} e {Pupils} e baixe {Distortion}. A partir daí, cada Magia ativada por qualquer jogador vira um problema para o oponente.
+vez: {Vice-Madame} destrói uma carta quando alguém ativa uma Magia, {Pupils} usa o efeito de uma Magia sua na hora e {Distortion} nega e destrói uma ativação.
+fraco: Precisa de Magias na mão ou no Cemitério. Se o oponente banir o Cemitério ou travar as Magias, o deck perde o motor.
+campo: Walpurgis; Pupils; Vice-Madame*; [Distortion]; [Celebration]
+
+== Sky Striker
+faz: Uma piloto sozinha em campo, trocando de armadura Link a cada momento, apoiada por Magias que resolvem quase tudo.
+1: Não coloque nada nas suas Zonas de Monstros Principais: com elas vazias, {Engage} busca o que faltar e, com 3 Magias no Cemitério, ainda compra 1 carta.
+2: {Raye} vira uma armadura Link. {Kagari} devolve uma Magia para a mão, {Shizuku} busca outra no fim do turno e {Hayate} ataca direto.
+3: Termine com {= Zero} e Magias Rápidas baixadas. Cada turno longo ajuda você, porque o Cemitério cheio de Magias deixa todas mais fortes.
+vez: {Widow Anchor} nega um monstro e pode até tomar o controle dele. {= Zero} sai de campo, traz {Raye} e {Roze} e destrói uma carta.
+fraco: Ganha devagar. Cartas que travam Magias ou enchem a sua Zona de Monstros Principal atrapalham muito.
+campo: = Zero*; [Widow Anchor]; [Lemnisgate]; [Linkage]
+
+== Maliss
+faz: Tira as próprias cartas do jogo de propósito: cada Maliss banida paga alguns pontos de vida e volta ao campo mais forte.
+1: {Underground} e {Dormouse} banem uma Maliss do Deck. Banida, ela paga 300 LP e volta para o campo sozinha.
+2: {White Rabbit} baixa uma Armadilha direto do Deck, e as Armadilhas Maliss podem ser ativadas no turno em que foram baixadas.
+3: Junte tudo em {Red Ransom} e depois em {Hearts Crypter}. Se o oponente banir os Links, eles também voltam.
+vez: {Hearts Crypter} bane 1 carta do campo no turno do oponente, e apontando para um monstro essa ação não pode ser negada. {MTP-07} bane outra.
+fraco: Gasta pontos de vida o tempo todo e depende dos banidos. Quem impede você de banir desliga o deck.
+campo: Underground; Hearts Crypter*; March Hare@m1; Red Ransom@m3; [MTP-07]; [TB-11]
+
+== Magistus Fairy Tail
+faz: Magos de 1850 de ATK saídos de contos de fadas, que devolvem monstros do oponente para a mão e negam efeitos.
+1: {Fairy Tail - Luna} busca outro Mago com 1850 de ATK. {Crowley} e {Rilliona} trazem as cartas Magistus.
+2: Com um 1850 em campo, {Matchgiru} entra de graça e busca uma Magia Fairy Tail. Dois monstros de Nível 4 viram Xyz ou material de Fusão.
+3: Feche com {Weaver}, {Zoroa} e {Fairy Tail Ball}. Os seus Fairy Tail passam a atacar direto.
+vez: {Fairy Tail Ball} nega um monstro quando o oponente faz Invocação-Especial, {Zoroa} nega outro efeito e {Fairy Tail - Luna} devolve um monstro para a mão.
+fraco: Os monstros têm ATK médio e as negações são de uma vez por turno. Um oponente que insiste consegue passar.
+campo: Fairy Tail Ball; Luna; Weaver of Fairy Tails*; Zoroa*; [Lacrima of Light]
+
+== Power Patron
+faz: Reúne três famílias diferentes no campo para invocar deuses gigantes, que apagam a mesa inteira do oponente.
+1: {Medius the Pure} é a peça inicial: ao entrar, busca ou invoca outro Power Patron do Deck.
+2: Use as Ars Magna da mão e {Terminus} para encher campo e Cemitério com tipos de monstro diferentes.
+3: Invoque {Mediclius} apontando para 3 monstros. Ele nega todos os monstros do oponente e corta o ATK deles pela metade.
+vez: Com três setas ocupadas, {Mediclius} sai do jogo e leva junto todas as cartas do oponente. {Diactorus} nega e destrói uma ativação se houver 3 tipos no seu campo.
+fraco: O combo é longo e precisa de {Medius the Pure}. Parar essa carta costuma parar o turno.
+campo: Citrinitas; Mediclius*; Diactorus@m1; Medius the Pure@m2; Junora@m3; [Recapture]
+
+== Clown Crew
+faz: Um circo que chama monstros de todos os tipos do Deck só para oferecê-los como Tributo ao palhaço principal.
+1: {Malabarisme}, {Rehearsal} e {Cappello} trazem palhaços do Deck e do Deck Adicional sem cumprir as condições deles.
+2: Ofereça esses monstros como Tributo para {Biancaviso}. Cada palhaço oferecido ativa um efeito próprio quando sai.
+3: {Biancaviso} compra cartas ou nega as cartas viradas para cima do oponente, uma para cada monstro oferecido.
+vez: {Biancaviso} permite uma Invocação-Tributo no turno do oponente. Os palhaços oferecidos devolvem Fusões, Sincros, Xyz ou Links para o Deck Adicional.
+fraco: Sem {Biancaviso} os palhaços fazem pouco sozinhos, e os que vêm do Deck não ativam efeitos naquele turno.
+campo: Matinee; Biancaviso*; Diabolo@m1; Meteor@m3; [Soiree]; [Finale]
+
+== Tearlaments
+faz: Joga cartas do próprio Deck no Cemitério, e as sereias que caem lá fazem Fusão na hora, em qualquer turno.
+1: {Reinoheart} manda uma sereia do Deck para o Cemitério. {Perlereino} busca a peça que falta e dá 500 de ATK.
+2: {Merrli}, {Scheiren} e {Havnis} jogam 3 cartas do topo no Cemitério. A sereia que cair faz Fusão devolvendo os materiais para o Deck.
+3: Monte {Kaleido-Heart} e {Mixousia}, com {Sulliek} baixada para o turno do oponente.
+vez: {Mixousia} faz outra Fusão no turno do oponente, {Sulliek} nega um monstro e {Kaleido-Heart} embaralha uma carta dele no Deck.
+fraco: Quem bane o Cemitério para tudo. As 3 cartas do topo são sorte: às vezes cai a carta certa, às vezes não.
+campo: Perlereino; Kaleido-Heart*; Mixousia; Reinoheart; Scream; [Sulliek]
+
+== Resonators
+faz: Demônios pequenos que afinam dragões cada vez maiores, até chegar ao Red Dragon Archfiend e às evoluções dele.
+1: {Soul Resonator} busca outro demônio pequeno. {Crimson Resonator} e {Bone Archfiend} entram de graça.
+2: Faça {Red Rising}, que traz um Resonator de volta, e suba para {Crimson Blade} ou {The Crimson King}.
+3: {Crimson Gaia} busca suporte todo turno. Termine com {Abyss} e {The Crimson King} em campo.
+vez: {Abyss} nega uma carta por turno. Quando o oponente ativa um monstro, {The Crimson King} vira {Red Dragon Archfiend=} com o ATK dobrado. {Chains} trava os monstros dele.
+fraco: Quase tudo sai do mesmo lugar: se o primeiro Sincro for negado, sobra pouco. E você só pode usar dragões Sincro das Trevas.
+campo: Crimson Gaia; The Crimson King*; Hot Red Dragon Archfiend Abyss*; Burning Soul*; [Chains]
+
+== Blue-Eyes
+faz: O clássico Dragão Branco de Olhos Azuis, agora com ajudantes que o invocam rápido e dragões Sincro que negam efeitos.
+1: {Sage with Eyes} e {Wishes} buscam {Maiden of White}. {Spirit with Eyes} chega com 1 monstro e traz o {Mausoleum}.
+2: {Maiden of White} coloca {True Light} em campo, e {True Light} invoca {Blue-Eyes White Dragon=} da mão ou do Cemitério todo turno.
+3: Junte o dragão com um Regulador e faça {Blue-Eyes Spirit Dragon}. Com dois Reguladores, vá para {Ultimate Spirit}.
+vez: {Ultimate Spirit} nega uma ativação no campo e ganha 1000 de ATK. {Blue-Eyes Spirit Dragon} nega um efeito no Cemitério e proíbe invocar 2 monstros de uma vez.
+fraco: Se {True Light} sair do campo, os seus monstros são destruídos junto. Banir o dragão do Cemitério também atrasa bastante.
+campo: Mausoleum; Blue-Eyes White Dragon=; Ultimate Spirit*; Blue-Eyes Spirit Dragon*; True Light; [Majesty]
+
+== Radiant Typhoon
+faz: Espíritos do vento que entram de graça quando alguém ativa uma Magia Rápida e varrem as cartas do oponente.
+1: Se o oponente não tem Magias nem Armadilhas, {Eldam}, {Swen} e {Meghala} entram direto da mão, e as buscas começam.
+2: Ative Magias Rápidas. {Krosea} e {Fonix} entram da mão a cada uma delas, e {Mystical Space Typhoon} ainda recarrega as suas.
+3: Faça {Marine Eidolon}, que busca outra {Mystical Space Typhoon} e coloca {Mandate} em campo.
+vez: Cada Magia Rápida ativada deixa {Fonix} embaralhar até 2 cartas do oponente no Deck. {Vibrant Vortex} nega um monstro se houver {Mystical Space Typhoon} no Cemitério.
+fraco: Depende de ter Magias Rápidas para gastar no turno do oponente. Sem elas, os monstros ficam parados.
+campo: Marine Eidolon; Fonix*; Vibrant Vortex*; Krosea; Mandate; [Ascendance]; [Mystical Space Typhoon]

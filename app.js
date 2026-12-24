@@ -1,9 +1,15 @@
-// Qual Deck? — perguntas em 7 passos, revelação 3D, resultado e página do deck com lista de exemplo
+// Qual Deck? — quiz simples em 7 passos ou detalhado (quiz.js), revelação 3D, resultado e página do deck com lista de exemplo
 import { PROXIES, printableRows, buildDeckPdf } from './print.js';
+import * as det from './quiz.js';
+import { FAZ, HD, loadGuide, fazHTML, comoHTML, bindRefs, hdArt, openCard, mountField, closeField, tint } from './ficha.js';
 const DECKS = window.DECKS || [];
 const UI = window.UI_CARDS || {};
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const cardUrl = (id, w = 420) => `https://s3.duellinksmeta.com/cards/${id}_w${w}.webp`;
+// cartas das opções e da abertura em português; sem a imagem pronta, a versão em inglês
+const UI_PT = window.UI_PT || {};
+const ptUrl = id => UI_PT[id] && `${HD}c/${UI_PT[id][0]}.webp`;
+const cardImg = (id, attrs = '') => `<img src="${ptUrl(id) || cardUrl(id)}" data-en="${cardUrl(id)}" alt="${esc(UI_PT[id]?.[1])}" ${attrs}decoding="async">`;
 const artUrl = id => `art/${id}.webp`; // recortes gerados uma vez (pasta art/), sem depender de proxy
 const slug = n => n.toLowerCase().replace(/☆/g, '-').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const $ = s => document.querySelector(s);
@@ -101,19 +107,22 @@ const NSTEPS = STEPS.length;
 // preço: soma da lista de exemplo no TCGplayer (US$), convertida com a cotação gravada em data.js
 const FX = window.FX || { brl: 5.5, date: '' };
 const BUDGETS = [50, 100, 150, 200, 300, 400, 500, 600, 800, 1000, 1500, 2000, 3000, Infinity];
-let budgetI = 4, noGeneric = false; // R$ 300 de partida
+let budgetI = 4, noGeneric = true; // R$ 300 de partida
 const money = v => 'R$ ' + Math.round(v).toLocaleString('pt-BR');
 const priceOf = d => d.nl ? null : (noGeneric ? d.uo : d.usd) * FX.brl;
 const budgetOn = () => sel.budget.has('fisico') && BUDGETS[budgetI] !== Infinity;
 const fits = d => !budgetOn() || (priceOf(d) != null && priceOf(d) <= BUDGETS[budgetI]);
-const priceTxt = d => d.nl ? 'Sem lista TCG' : `≈ ${money(priceOf(d))}${noGeneric ? ' sem genéricas' : ''}`;
+// o preço em destaque é o do arquétipo; o da lista inteira, com hand traps e outras genéricas, vai menor ao lado
+const priceTxt = d => d.nl ? 'Sem lista TCG' : `≈ ${money(d.uo * FX.brl)} <small>sem genéricas · ${money(d.usd * FX.brl)} completo</small>`;
 // tipos de monstro: imagem e contagem vêm de cards.js (gerado junto com os dados)
 STEPS.find(s => s.id === 'race').opts = Object.keys(RACE_PT).filter(r => RACE_CARDS[r]).map(r => [r, RACE_PT[r], '', RACE_CARDS[r]]);
 const LABEL = Object.fromEntries(STEPS.flatMap(s => s.opts.map(o => [o[0], o[1]])));
 const DIF = ['', 'Fácil', 'Médio', 'Difícil'];
 
 const sel = Object.fromEntries(STEPS.map(s => [s.id, new Set()]));
-let showBanned = false, limit = 12, lastRank = [], explain = {};
+const TOP = 5;
+let mode = det.done() ? 'det' : 'simples'; // de qual quiz sai o resultado
+let showBanned = false, extra = 0, lastRank = [], explain = {};
 
 /* ---------- pontuação ---------- */
 function stepScore(d, s) {
@@ -124,6 +133,7 @@ function stepScore(d, s) {
   return s.mode === 'all' ? v.reduce((a, b) => a + b, 0) / v.length : Math.max(...v);
 }
 function rank() {
+  if (mode === 'det') return det.rank().filter(x => (showBanned || x.d.t !== 'S') && fits(x.d));
   const active = STEPS.filter(s => s.id !== 'budget' && sel[s.id].size); // orçamento é filtro, não entra na %
   const pool = DECKS.filter(d => (showBanned || d.t !== 'S') && fits(d));
   if (!active.length) return pool.map(d => ({ d, pct: null })).sort((a, b) => TIER_RANK[a.d.t] - TIER_RANK[b.d.t] || b.d.lists - a.d.lists);
@@ -171,13 +181,13 @@ function renderIntro() {
   return heroIds;
 }
 function fallbackFan(el, ids) {
-  el.innerHTML = ids.map((id, i) => `<img src="${cardUrl(id)}" alt="" style="--i:${i - (ids.length - 1) / 2}">`).join('');
+  el.innerHTML = ids.map((id, i) => cardImg(id, `style="--i:${i - (ids.length - 1) / 2}" `)).join('');
 }
 async function startHero(ids) {
   if (heroStage || !webgl) return;
   const m = await load3d();
   if (!m || heroStage || $('#intro').hidden) return;
-  heroStage = m.hero($('#heroStage canvas'), ids);
+  heroStage = m.hero($('#heroStage canvas'), ids, ptUrl);
   heroStage.ready.then(ok => ok && $('#heroStage').classList.add('live'));
 }
 function stopHero() { heroStage?.dispose(); heroStage = null; $('#heroStage').classList.remove('live'); }
@@ -187,7 +197,7 @@ function optionHTML(s, [k, label, hint, race]) {
   const on = sel[s.id].has(k);
   const attrs = `type="button" class="opt" data-s="${s.id}" data-k="${esc(k)}" aria-pressed="${on}"`;
   if (s.kind === 'cards') {
-    return `<button ${attrs}><span class="opt-card"><img src="${cardUrl(UI[k][0])}" alt="${esc(UI[k][1])}" loading="lazy" decoding="async"><i class="foil" aria-hidden="true"></i></span><span class="opt-label">${esc(label)}</span></button>`;
+    return `<button ${attrs}><span class="opt-card">${cardImg(UI[k][0], 'loading="lazy" ')}<i class="foil" aria-hidden="true"></i></span><span class="opt-label">${esc(label)}</span></button>`;
   }
   if (s.kind === 'tiles') {
     return `<button ${attrs} aria-label="${esc(label)}, ${race[2]} decks"><span class="opt-tile"><img src="${artUrl(race[0])}" alt="" loading="lazy" decoding="async"><i class="count" aria-hidden="true">${race[2]}</i><i class="foil" aria-hidden="true"></i></span><span class="opt-label">${esc(label)}</span></button>`;
@@ -215,7 +225,7 @@ function budgetHTML() {
     <label class="b-head" for="budgetRange"><span>Até quanto?</span><output id="budgetOut"></output></label>
     <input type="range" id="budgetRange" min="0" max="${BUDGETS.length - 1}" step="1" value="${budgetI}">
     <span class="b-scale" aria-hidden="true"><i>Deck barato</i><i>Sem limite</i></span>
-    <label class="b-check"><input type="checkbox" id="budgetGeneric"><span><b>Sem contar as cartas genéricas</b><small>Hand traps e cartas que servem em qualquer deck. São as mais caras e dá para trocar por opções baratas.</small></span></label>
+    <label class="b-check"><input type="checkbox" id="budgetGeneric"${noGeneric ? ' checked' : ''}><span><b>Sem contar as cartas genéricas</b><small>Hand traps e cartas que servem em qualquer deck. São as mais caras e dá para trocar por opções baratas.</small></span></label>
     <p class="b-live" id="budgetLive" aria-live="polite"></p>
     <p class="b-note">Soma do Main e do Extra Deck da lista de exemplo, cada carta na versão mais barata do TCGplayer, a ${FX.brl.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })} por dólar${FX.date ? ` (cotação de ${new Intl.DateTimeFormat('pt-BR', { timeZone: 'UTC' }).format(new Date(FX.date))})` : ''}. Em lojas brasileiras, como a Liga, o preço muda.</p>
   </div>`;
@@ -241,7 +251,7 @@ function paintExplain(id) {
   const el = document.querySelector(`.explain[data-for="${id}"]`);
   if (!el) return;
   const s = STEPS.find(x => x.id === id), o = s.opts.find(x => x[0] === explain[id]);
-  el.innerHTML = o ? `<b>${esc(o[1])}</b>${esc(o[2])}<span>Na imagem: ${esc(UI[o[0]][1])}</span>` : `Toque numa opção para ver o que ela significa.`;
+  el.innerHTML = o ? `<b>${esc(o[1])}</b>${esc(o[2])}<span>Na imagem: ${esc(UI_PT[UI[o[0]][0]]?.[1] || UI[o[0]][1])}</span>` : `Toque numa opção para ver o que ela significa.`;
   el.classList.toggle('idle', !o);
 }
 let current = 1;
@@ -258,7 +268,8 @@ function showStep(n) {
   p.style.setProperty('--p', n / NSTEPS);
   p.setAttribute('aria-valuenow', n);
   p.querySelector('span').textContent = `${n} de ${NSTEPS}`;
-  $('#qBack').href = n === 1 ? '#/' : `#/passo/${n - 1}`;
+  $('#qBack').href = n === 1 ? '#/modo' : `#/passo/${n - 1}`;
+  if (mode === 'det') { p.style.setProperty('--p', 1); p.querySelector('span').textContent = 'Último passo'; $('#qBack').href = '#/detalhado/' + det.size(); }
   updateNext();
   scrollTo(0, 0);
 }
@@ -310,75 +321,124 @@ $('#revealSkip').addEventListener('click', () => { closeReveal(); location.repla
 /* ---------- resultado ---------- */
 function renderResults() {
   lastRank = rank();
-  const any = STEPS.some(s => sel[s.id].size);
+  const any = mode === 'det' || STEPS.some(s => sel[s.id].size);
   $('#resTitle').textContent = any ? 'Esses combinam com você' : 'Os mais fortes liberados';
   const chipLabel = k => k !== 'fisico' ? LABEL[k] : budgetOn() ? `Até ${money(BUDGETS[budgetI])}${noGeneric ? ' sem genéricas' : ''}` : 'Físico, sem limite';
   const chips = STEPS.flatMap((s, i) => [...sel[s.id]].map(k => `<a href="#/passo/${i + 1}">${esc(chipLabel(k))}</a>`));
-  $('#picked').innerHTML = chips.length ? chips.join('') : '<a href="#/passo/1">Responder as perguntas</a>';
-  const [best, ...rest] = lastRank;
-  $('#best').innerHTML = best ? `
-    <a class="best-card" href="#/deck/${slug(best.d.n)}">
-      <span class="best-art">${art(best.d)}<i class="foil" aria-hidden="true"></i></span>
-      <span class="best-info">
-        <span class="best-top">${tierBadge(best.d)}${best.pct != null ? `<span class="match"><b>${best.pct}%</b> de afinidade</span>` : ''}</span>
-        <span class="best-name">${esc(best.d.n)}</span>
-        <ul class="tags">${tags(best.d, 6)}</ul>
-        <span class="best-desc">${esc(describe(best.d))}</span>
-        <span class="price">${priceTxt(best.d)}</span>
-        <span class="best-go">Ver deck e lista</span>
-      </span>
-    </a>` : budgetOn() ? `<p class="empty">Nenhum deck cabe em ${money(BUDGETS[budgetI])}. <a href="#/passo/${NSTEPS}">Aumente o valor</a> ou não conte as cartas genéricas.</p>`
+  if (mode === 'det') chips.unshift(`<span class="seal s${det.size()}">${det.seal()}</span>`, `<a href="#/tamanho">Quiz detalhado, ${det.size()} perguntas</a>`, ...(det.canRefine() ? [`<button type="button" id="refine">Refinar com mais ${det.canRefine()} perguntas</button>`] : []));
+  $('#picked').innerHTML = chips.length ? chips.join('') : '<a href="#/modo">Responder as perguntas</a>';
+  const top = lastRank.slice(0, TOP), rest = lastRank.slice(TOP);
+  // decks próximos: até 8 pontos abaixo do 5º lugar, no mínimo 4 e no máximo 12; "Mostrar mais" abre o resto
+  const last = top.at(-1)?.pct, close = last == null ? 12 : Math.max(4, Math.min(12, rest.filter(r => r.pct >= last - 8).length));
+  const limit = close + extra;
+  closeField();
+  $('#best').innerHTML = top.length ? top.map(topHTML).join('') : budgetOn() ? `<p class="empty">Nenhum deck cabe em ${money(BUDGETS[budgetI])}. <a href="#/passo/${NSTEPS}">Aumente o valor</a> ou não conte as cartas genéricas.</p>`
     : '<p class="empty">Nenhum deck bate com tudo isso. Volte e tire uma ou duas opções.</p>';
+  top.forEach(({ d }, i) => fillTop($('#best').children[i], d, i));
   $('#moreTitle').hidden = !rest.length;
   $('#deckList').innerHTML = rest.slice(0, limit).map(({ d, pct }, i) => `
     <li style="--d:${Math.min(i, 10) * 40}ms"><a class="row" href="#/deck/${slug(d.n)}">
       ${art(d, 'row-art')}
-      <span class="row-main"><b>${esc(d.n)}</b><ul class="tags">${tags(d, 3)}</ul><span class="price">${priceTxt(d)}</span></span>
+      <span class="row-main"><b>${esc(d.n)}</b><span class="row-faz">${esc(FAZ[d.n]?.[0] || describe(d))}</span><span class="price">${priceTxt(d)}</span></span>
       <span class="row-side">${pct != null ? `<b>${pct}%</b>` : ''}${tierBadge(d)}</span>
     </a></li>`).join('');
   $('#more').hidden = rest.length <= limit;
 }
-$('#showBanned').addEventListener('change', e => { showBanned = e.target.checked; limit = 12; renderResults(); });
-$('#more').addEventListener('click', () => { limit += 12; renderResults(); });
+$('#picked').addEventListener('click', e => { if (e.target.id === 'refine') location.hash = det.refine(); });
+$('#showBanned').addEventListener('change', e => { showBanned = e.target.checked; extra = 0; renderResults(); });
+$('#more').addEventListener('click', () => { extra += 12; renderResults(); });
+
+// top 5: cartão com o fundo na cor da arte, o que o deck faz, como joga e o campo final em 3D
+function topHTML({ d, pct }, i) {
+  const mine = Object.values(sel).flatMap(x => [...x]).filter(k => d.lv[k] && LABEL[k]).map(k => LABEL[k].toLowerCase());
+  const why = mode === 'det' ? det.why(d) : mine.length ? `Combina porque você escolheu ${mine.length > 1 ? mine.slice(0, -1).join(', ') + ' e ' + mine.at(-1) : mine[0]}.` : '';
+  return `<article class="top${i ? '' : ' first'}" style="--d:${i * 70}ms">
+    <a class="top-art" href="#/deck/${slug(d.n)}" tabindex="-1" aria-hidden="true"><img src="${FAZ[d.n]?.[1] ? hdArt(FAZ[d.n][1]) : artUrl(d.cover)}" alt="" decoding="async">${i ? '' : '<i class="foil"></i>'}</a>
+    <div class="top-info">
+      <div class="best-top"><span class="top-n">${i + 1}º</span>${tierBadge(d)}${pct != null ? `<span class="match"><b>${pct}%</b> de afinidade</span>` : ''}</div>
+      <h2><a href="#/deck/${slug(d.n)}">${esc(d.n)}</a></h2>
+      <div class="top-faz"><p class="faz">${esc(FAZ[d.n]?.[0] || describe(d))}</p></div>
+      ${why ? `<p class="top-why">${esc(why)}</p>` : ''}
+    </div>
+    <div class="top-more"></div>
+    <div class="top-foot"><span class="price">${priceTxt(d)} · ${DIF[d.dif].toLowerCase()}</span><a class="best-go" href="#/deck/${slug(d.n)}">Ver deck e lista</a></div>
+  </article>`;
+}
+async function fillTop(el, d, i) {
+  tint(el, artUrl(d.cover));
+  const img = el.querySelector('.top-art img');
+  img.onerror = () => { img.onerror = null; img.src = artUrl(d.cover); };
+  if (!FAZ[d.n]) return;
+  const g = await loadGuide(slug(d.n));
+  if (!g || !el.isConnected) return;
+  el.querySelector('.top-faz').innerHTML = fazHTML(g);
+  el.querySelector('.top-more').innerHTML = `<details${i ? '' : ' open'}><summary>Como joga</summary>${comoHTML(g)}</details>
+    <button type="button" class="f-open">Ver o campo final em 3D</button><div class="field" hidden></div>`;
+  bindRefs(el, g);
+  const btn = el.querySelector('.f-open'), box = el.querySelector('.field');
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.top .field').forEach(b => { b.hidden = true; });
+    document.querySelectorAll('.top .f-open').forEach(b => { b.hidden = false; });
+    btn.hidden = true; box.hidden = false;
+    mountField(box, g, webgl && load3d);
+    box.scrollIntoView({ block: 'nearest', behavior: REDUCED ? 'auto' : 'smooth' });
+  });
+}
 
 /* ---------- página do deck ---------- */
-let fanStage = null, backTo = '#/', shownList = null;
+let fanStage = null, backTo = '#/', shownList = null, ptName = new Map(); // nome em inglês da lista -> em português
+const pt = n => ptName.get(n) || n;
 async function renderDetail(s) {
   const d = BY_SLUG[s];
   if (!d) { location.replace('#/'); return; }
   const r = lastRank.find(x => x.d === d) || rank().find(x => x.d === d);
   $('#dBar').textContent = d.n;
   $('#dBack').href = backTo;
+  const g = FAZ[d.n] ? await loadGuide(s) : null;
+  if (location.hash !== '#/deck/' + s) return; // saiu enquanto a ficha carregava
+  closeField();
+  $('#fanStage').hidden = !!g; // com ficha, o campo final entra no lugar do leque
+  $('#dBody').classList.toggle('has-field', !!g);
   $('#dBody').innerHTML = `
     <h1 id="dName">${esc(d.n)}</h1>
     <div class="d-meta">${tierBadge(d)}${r?.pct != null ? `<span class="match"><b>${r.pct}%</b> de afinidade</span>` : ''}</div>
-    <ul class="tags big">${tags(d)}</ul>
-    <p class="d-desc">${esc(describe(d))}</p>
+    ${g ? `${fazHTML(g)}
+    <h2 class="field-title">Campo final</h2>
+    <div class="field" id="dField"></div>
+    <h2>Como joga</h2>
+    ${comoHTML(g)}` : `<p class="d-desc">${esc(describe(d))}</p>`}
+    <h2>Mecânicas do deck</h2>
+    <p class="src">Toque para ver o que cada uma significa.</p>
+    <div class="gloss">${glossHTML(d)}</div><p class="gloss-out" aria-live="polite" hidden></p>
     <dl class="facts">
       <div><dt>Dificuldade</dt><dd>${stars(d.dif)} ${DIF[d.dif]}</dd></div>
       <div><dt>Monstros</dt><dd>${esc(d.r.map(r => RACE_PT[r] || r).join(', ') || '—')}</dd></div>
       <div><dt>Atributo</dt><dd>${esc(ATTR[d.a] || '—')}</dd></div>
-      <div><dt>Preço da lista</dt><dd>${d.nl ? 'Sem lista TCG' : `≈ ${money(d.usd * FX.brl)}`}</dd></div>
+      <div><dt>Preço sem genéricas</dt><dd>${d.nl ? 'Sem lista TCG' : `≈ ${money(d.uo * FX.brl)}`}</dd></div>
     </dl>
     ${d.k.length ? `<h2>Cartas-chave</h2><p class="keys">${d.k.map(esc).join(' · ')}</p>` : ''}
     <div id="dList"><p class="loading">Carregando lista de exemplo…</p></div>`;
+  if (g) { tint($('#dField'), artUrl(d.cover)); bindRefs($('#dBody'), g); mountField($('#dField'), g, webgl && load3d); }
   const list = await fetch(`lists/${s}.json`).then(r => r.ok ? r.json() : null).catch(() => null);
   if (!document.getElementById('dList') || $('#dName')?.textContent !== d.n) return;
   shownList = list;
+  const rows = [list?.main, list?.extra, list?.side, list?.pool].flat().filter(Boolean);
+  ptName = new Map(rows.map(r => [r[1], r[4] || r[1]]));
+  const keysLine = $('#detail .keys'); if (keysLine) keysLine.textContent = d.k.map(pt).join(' · ');
   const keyIds = keyCards(d, list);
-  fallbackFan($('#fanStage .fallback-fan'), keyIds);
-  if (webgl) load3d().then(m => { if (m && !$('#detail').hidden && $('#dName')?.textContent === d.n) { fanStage?.dispose(); fanStage = m.fan($('#fanStage canvas'), keyIds); fanStage.ready.then(ok => ok && $('#fanStage').classList.add('live')); } });
+  if (!g) fallbackFan($('#fanStage .fallback-fan'), keyIds);
+  if (webgl && !g) load3d().then(m => { if (m && !$('#detail').hidden && $('#dName')?.textContent === d.n) { fanStage?.dispose(); fanStage = m.fan($('#fanStage canvas'), keyIds); fanStage.ready.then(ok => ok && $('#fanStage').classList.add('live')); } });
   $('#dList').innerHTML = !list ? '<p class="loading">Não achamos uma lista de exemplo deste deck.</p>'
     : list.nolist ? whyHTML(d, list) + '<h2>Lista de exemplo</h2><p class="warn">Este deck ainda não tem lista de torneio TCG ou OCG nos sites. Ele só aparece nos torneios do Master Duel, então não dá para mostrar uma lista nem calcular o preço.</p>'
     : whyHTML(d, list) + priceHTML(list.price) + listHTML(list);
 }
 function priceHTML(p) {
   if (!p) return '';
-  const top = p.top.map(([n, usd, amt, g]) => `<li><span>${esc(n)}${amt > 1 ? ` ×${amt}` : ''}${g ? ' <i>genérica</i>' : ''}</span><b>${money(usd * amt * FX.brl)}</b></li>`).join('');
+  const top = p.top.map(([n, usd, amt, g]) => `<li><span>${esc(pt(n))}${amt > 1 ? ` ×${amt}` : ''}${g ? ' <i>genérica</i>' : ''}</span><b>${money(usd * amt * FX.brl)}</b></li>`).join('');
   return `<h2>Quanto custa</h2>
     <div class="cost">
-      <p class="cost-big"><b>≈ ${money(p.usd * FX.brl)}</b><span>a lista inteira</span></p>
-      <p class="cost-big"><b>≈ ${money(p.own * FX.brl)}</b><span>sem as cartas genéricas</span></p>
+      <p class="cost-big"><b>≈ ${money(p.own * FX.brl)}</b><span>só as cartas do deck, sem as genéricas</span></p>
+      <p class="cost-big small"><b>≈ ${money(p.usd * FX.brl)}</b><span>a lista inteira, com hand traps e outras genéricas</span></p>
     </div>
     ${top ? `<h3>O que mais pesa</h3><ul class="cost-top">${top}</ul>` : ''}
     ${p.np ? `<p class="warn">${p.np} carta${p.np > 1 ? 's' : ''} desta lista ${p.np > 1 ? 'não saíram' : 'não saiu'} no TCG ou ${p.np > 1 ? 'estão' : 'está'} sem preço, então não ${p.np > 1 ? 'entram' : 'entra'} na conta.</p>` : ''}
@@ -391,27 +451,26 @@ function whyHTML(d, l) {
   if (!keys.length) return '';
   return `<h2>Por que essas tags</h2>
     <p class="src">${l.nolist ? `Calculadas com ${l.analysed > 1 ? `as ${l.analysed} listas` : 'a lista'} de torneio mais recentes do Master Duel.`
-      : `Calculadas com ${l.analysed > 1 ? `as ${l.analysed} listas de torneio TCG/OCG mais recentes` : 'a lista de torneio TCG/OCG mais recente'} do deck. As cartas citadas estão na lista de exemplo abaixo.`}</p>
-    <ul class="why">${keys.map(k => `<li class="${picked.has(k) ? 'hit' : ''}"><b>${esc(LABEL[k])}</b><span>${k === 'Main' ? 'Extra Deck só com cartas genéricas ou quase vazio' : l.why[k].map(esc).join(' · ')}</span></li>`).join('')}</ul>`;
+      : `Calculadas com ${l.analysed > 1 ? `as ${l.analysed} listas ${l.cas ? '' : 'de torneio '}TCG/OCG mais recentes` : `a lista ${l.cas ? '' : 'de torneio '}TCG/OCG mais recente`} do deck. As cartas citadas estão na lista de exemplo abaixo.`}</p>
+    <ul class="why">${keys.map(k => `<li class="${picked.has(k) ? 'hit' : ''}"><b>${esc(LABEL[k])}</b><span>${k === 'Main' ? 'Extra Deck só com cartas genéricas ou quase vazio' : l.why[k].map(n => esc(pt(n))).join(' · ')}</span></li>`).join('')}</ul>`;
 }
 function keyCards(d, list) {
   if (!list?.main) return [d.cover];
   const all = [...list.main, ...list.extra];
-  const ids = d.k.map(n => all.find(c => c[1] === n)?.[0]).filter(Boolean);
-  for (const c of list.main) if (ids.length < 5 && !ids.includes(c[0])) ids.push(c[0]);
-  return ids.slice(0, 5);
+  // só cartas do arquétipo: nada de completar o leque com hand trap ou genérica
+  return [...new Set([d.cover, ...d.k.map(n => all.find(c => c[1] === n)?.[0]).filter(Boolean)])].slice(0, 5);
 }
 function listHTML(l) {
   const count = a => a.reduce((n, c) => n + c[2], 0);
   const picked = Object.values(sel).flatMap(x => [...x]);
   const hit = new Set(picked.flatMap(k => l.why?.[k] || [])); // cartas que justificam o que a pessoa escolheu
-  const grid = a => `<div class="cards">${a.map(([id, name, n]) => `<button type="button" class="c${hit.has(name) ? ' hit' : ''}" data-id="${id}" aria-label="${esc(name)}, ${n} cópia${n > 1 ? 's' : ''}"><img src="${cardUrl(id, 200)}" alt="" loading="lazy" decoding="async">${n > 1 ? `<i>×${n}</i>` : ''}</button>`).join('')}</div>`;
+  const grid = a => `<div class="cards">${a.map(([id, name, n, p, nome, ours]) => `<button type="button" class="c${hit.has(name) ? ' hit' : ''}" data-id="${id}" data-p="${p || ''}" ${ours ? 'data-ours ' : ''}aria-label="${esc(nome || name)}, ${n} cópia${n > 1 ? 's' : ''}"><img src="${p ? `${HD}t/${p}.webp` : cardUrl(id, 200)}" data-en="${cardUrl(id, 200)}" alt="" loading="lazy" decoding="async">${n > 1 ? `<i>×${n}</i>` : ''}</button>`).join('')}</div>`;
   // a API guarda empates como média (3.5 = 3º-4º) e cortes como o tamanho do corte (8, 16, 32)
   const place = l.place === 1 ? 'Campeão' : l.place === 2 ? '2º lugar' : l.place ? `Top ${Math.ceil(l.place)}` : 'Top';
   const date = l.date ? new Intl.DateTimeFormat('pt-BR', { timeZone: 'UTC' }).format(new Date(l.date)) : '';
   return `
     <h2>Lista de exemplo</h2>
-    <p class="src">${esc(place)}${l.players ? ` entre ${l.players}` : ''} · ${esc(l.event)} · ${esc(date)} · ${esc(l.format)}${l.player ? ` · por ${esc(l.player)}` : ''}</p>
+    <p class="src">${esc((l.cas === 1 ? ['Lista casual do YGOPRODeck'] : [place + (l.players ? ` entre ${l.players}` : ''), l.event]).concat(date, l.format, l.player ? `por ${l.player}` : []).filter(Boolean).join(' · '))}</p>
     ${l.old ? '<p class="warn">Lista antiga: tem cartas que mudaram de status na banlist atual.</p>' : ''}
     ${printHTML(l)}
     <h3>Main Deck <span>${count(l.main)}</span></h3>${grid(l.main)}
@@ -426,7 +485,7 @@ function printHTML(l) {
   if (!n) return '';
   return `<div class="print-btns"><button type="button" class="cta print-btn" id="printDeck" data-print="hd">${PRINTER}Imprimir deck</button>
     <button type="button" class="cta outline print-btn" data-print="4k">${PRINTER}Imprimir em 4K</button></div>
-    <p class="src print-note">PDF A4 com o Main e o Extra Deck (${n} cartas), a 102,5% do tamanho oficial para sobrar margem no corte. Cartas em português quando existem; as outras, em inglês. <b>Imprimir deck</b> sai em Full HD. <b>Imprimir em 4K</b> gera todas as cartas a ~1.200 dpi: o PDF fica cerca de 2× maior e demora mais. Feito pelo <a href="${PROXIES}" target="_blank" rel="noopener">YGO Proxies</a>.</p>`;
+    <p class="src print-note">PDF A4 com o Main e o Extra Deck (${n} cartas), a 102,5% do tamanho oficial para sobrar margem no corte. Cartas em português: onde a Konami nunca traduziu, o texto é tradução nossa. <b>Imprimir deck</b> sai em Full HD. <b>Imprimir em 4K</b> gera todas as cartas a ~1.200 dpi: o PDF fica cerca de 2× maior e demora mais. Feito pelo <a href="${PROXIES}" target="_blank" rel="noopener">YGO Proxies</a>.</p>`;
 }
 const printing = $('#printing');
 let printJob = null, pdfUrl = null, printQuality = 'hd';
@@ -490,13 +549,22 @@ $('#pActions').addEventListener('click', e => {
 });
 printing.addEventListener('close', () => { printJob?.abort(); printJob = null; printButtons(true); });
 
-// carta ampliada
-const zoom = $('#zoom');
+// carta ampliada e glossário das mecânicas
+const GLOSS = Object.fromEntries(STEPS.flatMap(s => s.opts.map(o => [o[0], o])));
+function glossHTML(d) {
+  const picked = new Set(Object.values(sel).flatMap(x => [...x]));
+  return [...MECH, ...STYLE].filter(k => d.lv[k]).sort((a, b) => picked.has(b) - picked.has(a) || d.lv[b] - d.lv[a])
+    .map(k => `<button type="button" class="${picked.has(k) ? 'hit' : ''}" data-g="${k}" aria-expanded="false">${esc(LABEL[k])}</button>`).join('');
+}
 document.addEventListener('click', e => {
-  const c = e.target.closest('.cards .c');
-  if (c) { zoom.querySelector('img').src = cardUrl(c.dataset.id); zoom.querySelector('img').alt = c.getAttribute('aria-label'); zoom.showModal(); }
+  const c = e.target.closest('.cards .c'), g = e.target.closest('[data-g]');
+  if (c) openCard(c.dataset.id, { p: c.dataset.p, name: c.getAttribute('aria-label').replace(/, \d+ cópias?$/, ''), ours: 'ours' in c.dataset });
+  if (g) {
+    const out = $('.gloss-out'), open = g.getAttribute('aria-expanded') !== 'true';
+    document.querySelectorAll('[data-g]').forEach(b => b.setAttribute('aria-expanded', String(b === g && open)));
+    out.hidden = !open; out.innerHTML = `<b>${esc(GLOSS[g.dataset.g][1])}</b> ${esc(GLOSS[g.dataset.g][2])}`;
+  }
 });
-zoom.addEventListener('click', () => zoom.close());
 $('#share').addEventListener('click', async () => {
   const data = { title: document.title, text: `Olha esse deck: ${$('#dBar').textContent}`, url: location.href };
   if (navigator.share) { try { await navigator.share(data); } catch { /* cancelado */ } return; }
@@ -514,7 +582,37 @@ function renderTiers() {
 }
 
 /* ---------- rotas ---------- */
-const screens = ['intro', 'quiz', 'results', 'detail', 'tiers'];
+/* ---------- simples ou detalhado ---------- */
+const TAG = Object.fromEntries(STEPS.flatMap(s => s.opts.map(o => [o[0], [o[1], o[2]]])));
+det.init({ slug, load3d, webgl, tag: k => TAG[k] });
+function renderMode() {
+  const card = (href, p, title, text, foot) => `<a class="m-card" href="${href}"><span class="m-face"><img src="${hdArt(p)}" alt="" decoding="async"><i class="foil"></i><span class="m-text"><b>${title}</b><span>${text}</span><small>${foot}</small></span></span></a>`;
+  $('#modeCards').innerHTML = card('#/passo/1', 40640057, 'Simples', 'Marque o que você gosta em 7 passos e veja o resultado na hora.', 'cerca de 1 min')
+    + card('#/tamanho', 5405694, 'Detalhado', 'Escolha entre monstros, efeitos e mesas de verdade, em 3D. Cada resposta muda a próxima pergunta.', '12, 15 ou 20 perguntas');
+}
+function renderSize() {
+  $('#sizePiles').innerHTML = det.SIZE_INFO.map(([n, seal, time, text]) => `<button type="button" class="s-pile" data-size="${n}"><span class="pile" aria-hidden="true">${Array.from({ length: n }, (_, i) => `<i style="--i:${i}"></i>`).join('')}</span><span class="s-text"><b>${n} perguntas</b><span>${text}</span><small><span class="seal s${n}">${seal}</span> ${time}</small></span></button>`).join('');
+  const p = det.progress(), a = $('#sizeResume');
+  a.hidden = !p;
+  if (p) { a.href = '#/detalhado/' + p.at; a.textContent = `Continuar de onde parei (${p.at} de ${p.size})`; }
+}
+$('#sizePiles').addEventListener('click', e => {
+  const b = e.target.closest('.s-pile');
+  if (!b) return;
+  det.start(Number(b.dataset.size));
+  for (const s of STEPS) if (s.id !== 'budget') { sel[s.id].clear(); document.querySelectorAll(`.opt[data-s="${s.id}"]`).forEach(x => x.setAttribute('aria-pressed', 'false')); }
+  location.hash = '#/detalhado/1';
+});
+// a carta inclina com o ponteiro
+$('#modeCards').addEventListener('pointermove', e => {
+  const c = e.target.closest('.m-card');
+  if (!c || REDUCED || e.pointerType === 'touch') return;
+  const r = c.getBoundingClientRect();
+  c.style.setProperty('--ry', ((e.clientX - r.left) / r.width - 0.5) * 22 + 'deg'); c.style.setProperty('--rx', (0.5 - (e.clientY - r.top) / r.height) * 16 + 'deg');
+});
+$('#modeCards').addEventListener('pointerout', e => { const c = e.target.closest('.m-card'); if (c && !c.contains(e.relatedTarget)) { c.style.removeProperty('--ry'); c.style.removeProperty('--rx'); } });
+
+const screens = ['intro', 'quiz', 'mode', 'size', 'det', 'results', 'detail', 'tiers'];
 function show(id) {
   screens.forEach(s => {
     const el = document.getElementById(s), on = s === id;
@@ -527,8 +625,13 @@ function route() {
   const h = location.hash || '#/';
   const [, a, b] = h.match(/^#\/([^/]*)\/?(.*)$/) || [];
   if (a !== 'revelar') closeReveal();
+  if (a !== 'deck' && a !== 'resultado') closeField();
   if (a !== 'deck') { fanStage?.dispose(); fanStage = null; $('#fanStage').classList.remove('live'); }
-  if (a === 'passo') { stopHero(); show('quiz'); showStep(Math.min(NSTEPS, Math.max(1, Number(b) || 1))); }
+  if (a !== 'detalhado') det.close();
+  if (a === 'modo') { stopHero(); show('mode'); renderMode(); }
+  else if (a === 'tamanho') { stopHero(); show('size'); renderSize(); }
+  else if (a === 'detalhado') { stopHero(); show('det'); mode = 'det'; det.open(b); return; }
+  else if (a === 'passo') { if (Number(b) !== NSTEPS) mode = 'simples'; stopHero(); show('quiz'); showStep(Math.min(NSTEPS, Math.max(1, Number(b) || 1))); }
   else if (a === 'revelar') { stopHero(); show('results'); renderResults(); runReveal(); }
   else if (a === 'resultado') { stopHero(); show('results'); renderResults(); backTo = '#/resultado'; }
   else if (a === 'deck') { stopHero(); show('detail'); renderDetail(b); scrollTo(0, 0); }

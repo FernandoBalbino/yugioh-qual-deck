@@ -1,0 +1,179 @@
+== Myutant
+faz: Mutantes evoluem na hora: o tipo de carta que você bane decide em qual monstro gigante eles viram.
+1: {Myutant M-05} busca um monstro, e {Myutant ST-46} busca uma Magia ou Armadilha.
+2: Ofereça o mutante e bana uma carta. Monstro banido chama {Myutant Beast}, Magia chama {Myutant Mist} e Armadilha chama {Myutant Arsenal}.
+3: {Myutant Fusion} junta tudo em {Myutant Synthesis}, que destrói uma carta, ou em {Myutant Ultimus}.
+vez: Sempre banindo uma carta sua, {Myutant Beast} nega uma Magia, {Myutant Mist} compra duas cartas quando o oponente usa Armadilha e {Myutant Arsenal} bane um monstro quando ele ativa outro.
+fraco: Cada negação custa uma carta. Obrigue o deck a gastar cedo e ele fica sem recursos.
+campo: Myutant Ultimus*; Myutant Beast*; Myutant Arsenal; Myutant Evolution Lab; Myutant Clash
+
+== Nephthys
+faz: A fênix que renasce: você destrói as próprias cartas, e elas voltam no turno seguinte ainda melhores.
+1: {Disciple of Nephthys} destrói uma carta da sua mão e busca um monstro do tema.
+2: {Rebirth of Nephthys} traz {Devotee of Nephthys}, que chama outro do Deck, ou {Conductor of Nephthys}.
+3: Na Fase de Apoio seguinte, os destruídos voltam ou buscam cartas. {Cerulean Sacred Phoenix of Nephthys} quebra cartas suas e a mesma quantidade de monstros do oponente.
+vez: {Nephthys, the Sacred Flame} impede que os outros Nephthys sejam atacados, e a fênix volta sozinha se for destruída.
+fraco: O troco só vem no próximo turno. Banir as cartas em vez de destruir apaga o fogo.
+campo: Cerulean Sacred Phoenix of Nephthys*; Nephthys, the Sacred Flame*; Devotee of Nephthys; Awakening of Nephthys
+
+== Ninja
+faz: Ninjas se escondem virados para baixo e aparecem na hora certa com técnicas secretas.
+1: {Ninja Grandmaster Hanzo} busca uma técnica Ninjitsu. {Ninjitsu Art Notebook of Mystery} baixa um ninja e uma técnica do Deck.
+2: {Ninjitsu Art of Duplication} oferece um ninja e traz vários do Deck, até virados para baixo.
+3: Junte dois ninjas de Tipos diferentes para {Yaguramaru the Armor Ninja}, que bane uma carta, ou {Meizen the Battle Ninja}, que deixa todos atacarem direto.
+vez: {Mitsu the Insect Ninja} vira um ninja escondido e nega um efeito de monstro. {Meizen the Battle Ninja} chama outro do Deck quando o oponente age.
+fraco: Precisa de ninjas de Tipos diferentes e de tempo para se esconder. Quem revela ou destrói cartas baixadas quebra o truque.
+campo: Meizen the Battle Ninja*; Yaguramaru the Armor Ninja*; [Kagero the Cannon Ninja]; Mitsu the Insect Ninja; Tenchi Kaimei; [Ninjitsu Art of Duplication]
+
+== Nordic
+faz: Os deuses nórdicos descem com 4000 de ataque e, se caírem, voltam no fim do turno.
+1: {Gleipnir, the Fetters of Fenrir} busca um monstro nórdico, e {Nordic Smith Ivaldi} busca uma relíquia.
+2: {Gullveig of the Nordic Ascendant} bane até três cartas suas e chama o mesmo número de nórdicos do Deck.
+3: Some nível 10 e invoque {Odin, Father of the Aesir}, {Thor, Lord of the Aesir}, que nega os monstros do oponente, ou {Loki, Lord of the Aesir}.
+vez: {Nordic Relic Gungnir} bane um nórdico seu por um tempo e destrói uma carta. {Nordic Relic Svalinn} segura os efeitos do oponente.
+fraco: Os deuses voltam se forem destruídos, mas não se forem banidos ou devolvidos ao Deck.
+campo: Odin, Father of the Aesir*; Thor, Lord of the Aesir*; Gullveig of the Nordic Ascendant; [Nordic Relic Gungnir]; [Nordic Relic Svalinn]
+
+== Ojama
+faz: Os três irmãos mais irritantes do jogo ocupam espaço, bloqueiam zonas e viram um rei.
+1: Descarte {Ojamagic} para buscar {Ojama Green}, {Ojama Yellow} e {Ojama Black} de uma vez.
+2: Funda {Ojama Knight}, que tranca duas zonas do oponente, ou {Ojama King}, que tranca três.
+3: Com {Ojama Country}, ataque e defesa trocam de lugar: {Ojama King} passa a bater com 3000. {Ojama Emperor} ganha 3000 de ataque.
+vez: As zonas trancadas continuam trancadas no turno do oponente. {Ojama Duo} ainda enche a mesa dele de fichas.
+fraco: Os irmãos sozinhos têm 0 de ataque. Sem {Ojama Country} ou uma Fusão, só atrapalham.
+campo: Ojama King*; Ojama Emperor*; Ojama Knight; Ojama Country; [Ojama Duo]
+
+== Penguin
+faz: Pinguins escondidos viram e mandam as cartas do oponente de volta para a mão, uma por uma.
+1: {Royal Penguins Garden} busca um pinguim. {The Great Emperor Penguin} se oferece e chama dois do Deck.
+2: Baixe {Penguin Soldier}: quando você baixa um monstro, {Penguin Squire} entra da mão.
+3: {Penguin Brave} traz outro pinguim do Deck, já escondido, e bate com 2400.
+vez: Quando o oponente ativa um monstro, {Penguin Brave} vira um pinguim: {Penguin Soldier} devolve até dois monstros e {Penguin Ninja} até duas Magias ou Armadilhas.
+fraco: As cartas voltam para a mão, não somem. Quem consegue jogar tudo de novo se recupera.
+campo: Penguin Brave*; [Penguin Soldier]; [Penguin Ninja]; Nightmare Penguin; Royal Penguins Garden
+
+== Performage
+faz: Artistas de circo não sofrem dano de efeito, devolvem a dor ao oponente e atacam três vezes.
+1: {Performage Fire Dancer} busca outro artista. {Performage Hat Tricker} entra de graça com dois monstros na mesa.
+2: {Performage Trick Clown} volta sempre que cai no Cemitério. Dois de nível 4 fazem {Performage Trapeze Magician}.
+3: {Rank-Up-Magic Magical Force} evolui para {Performage Trapeze High Magician}, que ataca até três vezes por turno.
+vez: {Performage Trapeze High Magician} não cai enquanto tiver matéria e joga no oponente o dano de efeito que você levaria. {Bubble Barrier} protege todos uma vez.
+fraco: Vence na batalha. Se o trapezista ficar sem matéria ou for banido, falta outro número.
+campo: Performage Trapeze High Magician*; Performage Trapeze Magician*; Performage Trick Clown; Bubble Barrier; [Trick Box]
+
+== Prank-Kids
+faz: Crianças travessas se fundem sem parar, e cada uma usada na brincadeira chama a próxima do Deck.
+1: {Prank-Kids Place} busca um deles. Usado como material, cada um faz algo e invoca outro da mão ou do Deck.
+2: Faça {Prank-Kids Dodo-Doodle-Doo}, que busca uma Magia ou Armadilha do tema.
+3: {Prank-Kids Pandemonium} funde {Prank-Kids Battle Butler}, que se oferece para destruir todos os monstros do oponente.
+vez: {Prank-Kids Rip-Roarin-Roaster} destrói todas as Magias e Armadilhas do oponente. {Prank-Kids Weather Washer} se troca por dois amigos do Cemitério.
+fraco: Quem proíbe Tributos ou bane o Cemitério acaba com a brincadeira.
+campo: Prank-Kids Battle Butler*; Prank-Kids Rip-Roarin-Roaster*; Prank-Kids Weather Washer; Prank-Kids Place; Prank-Kids Plan
+
+== Qli
+faz: Naves alienígenas só fazem Invocação-Tributo e colocam na mesa uma torre que quase nada afeta.
+1: Ponha {Qliphort Scout} na escala e pague 800 de vida por turno para buscar qualquer carta Qli.
+2: Os Qli descem sem Tributo, com nível 4. {Saqlifice} vale por dois Tributos e {Laser Qlip} dá mais uma Invocação-Normal.
+3: Ofereça um Qli para {Qliphort Disk}, que chama dois do Deck, e use os três para {Apoqliphort Towers}.
+vez: {Apoqliphort Towers} ignora Magias, Armadilhas e monstros de Nível menor. {Re-qliate} desliga monstros recém-invocados.
+fraco: Com um Qli na escala, você só pode invocar outros Qli. Sem {Qliphort Scout} o deck fica sem buscas.
+campo: Apoqliphort Towers*; Qliphort Disk*; Qliphort Scout@p; Qliphort Monolith@p; Laser Qlip; Re-qliate
+
+== Red-Eyes
+faz: O dragão negro de olhos vermelhos se funde com o Mago Negro ou vira metal para dominar a mesa.
+1: {Red-Eyes Insight} manda um dragão do Deck ao Cemitério e busca {Red-Eyes Fusion}.
+2: {Red-Eyes Fusion} usa materiais do próprio Deck, mas é a única invocação do turno. O melhor alvo é {Red-Eyes Dark Dragoon}.
+3: {Red-Eyes Dark Dragoon} destrói um monstro e causa dano igual ao ataque original dele. {Red-Eyes Darkness Metal Dragon} traz outros dragões de volta.
+vez: {Red-Eyes Dark Dragoon} não é alvo nem é destruído por efeitos, e descarta uma carta para negar outra.
+fraco: Aposta tudo em uma Fusão. Se {Red-Eyes Fusion} for negada, o turno acaba ali.
+campo: Red-Eyes Dark Dragoon*; Red-Eyes Black Fullmetal Dragon*; Red-Eyes Darkness Metal Dragon; [Return of the Red-Eyes]; [Red-Eyes Burn]
+
+== Reptilianne
+faz: Mulheres serpente zeram o ataque dos monstros do oponente e depois os destroem, usam ou roubam.
+1: {Reptilianne Ramifications} descarta uma carta e busca duas coisas de uma vez.
+2: {Reptilianne Echidna} zera o ataque de um monstro e busca um réptil para cada monstro com 0 de ataque do outro lado.
+3: {Reptilianne Coatl} entra de graça. Com monstros zerados, ofereça dois, até do oponente, para {Reptilianne Vaskii}, que destrói um por turno.
+vez: {Reptilianne Melusine} zera um monstro quando o oponente ativa um efeito e, feita só com répteis, não é destruída. {Reptilianne Nyami} ajuda da mão.
+fraco: Precisa de monstros do outro lado para zerar. Contra uma mesa vazia, faltam peças.
+campo: Reptilianne Melusine*; Reptilianne Vaskii*; Reptilianne Echidna; Reptilianne Recoil; Serpent Suppression
+
+== Ritual Beast
+faz: Domadores e feras se unem em um monstro e se separam de novo, várias vezes no mesmo turno.
+1: Junte um domador e uma fera banindo os dois: nasce {Ritual Beast Ulti-Cannahawk}, que busca uma carta.
+2: Desfaça a união para trazer de volta outra dupla banida e una de novo. {Ritual Beast Tamer Elder} dá mais uma Invocação-Normal.
+3: Vá alternando até ter as buscas de que precisa e feche com {Ritual Beast Ulti-Gaiapelio}.
+vez: As fusões se separam em resposta a qualquer coisa, então o alvo some. {Ritual Beast Steeds} destrói um monstro para cada fera sua.
+fraco: Tudo gira em torno de banir. Cartas que impedem banir travam o deck inteiro.
+campo: Ritual Beast Ulti-Gaiapelio*; Ritual Beast Ulti-Kimunfalcos*; Ritual Beast Ulti-Cannahawk; Ritual Beast Inheritance; [Ritual Beast Steeds]
+
+== Roid
+faz: Carrinhos com rosto se fundem em veículos gigantes que voltam peça por peça do Cemitério.
+1: {Mixeroid} oferece uma máquina e chama outro carrinho do Deck. {Megaroid City} quebra uma carta sua e busca qualquer roid.
+2: {Expressroid} devolve dois carrinhos do Cemitério para a mão.
+3: {Vehicroid Connection Zone} funde {Super Vehicroid Jumbo Drill}. Com mais um roid, suba para {Super Vehicroid - Mobile Base}, que chama outro do Deck ou do Deck Adicional.
+vez: {Emergeroid Call} nega qualquer ativação enquanto houver uma Fusão de roid na mesa.
+fraco: Os carrinhos sozinhos são fracos e as Fusões pedem peças certas. Negar {Mixeroid} trava a garagem.
+campo: Super Vehicroid - Mobile Base*; Super Vehicroid Jumbo Drill*; Expressroid; Megaroid City; [Emergeroid Call]
+
+== Scareclaw
+faz: Feras de garras lutam em posição de defesa e obrigam todo mundo a ficar em defesa também.
+1: Faça {Scareclaw Light-Heart} com qualquer garra para buscar {Primitive Planet Reichphobia}, que busca outro monstro.
+2: As garras entram de graça ao lado de outra. {Scareclaw Reichheart} busca uma Magia ou Armadilha.
+3: Junte três em {Scareclaw Tri-Heart}: todos os monstros vão para defesa, e ele ignora os efeitos de quem estiver assim.
+vez: Com três monstros em defesa, {Primitive Planet Reichphobia} destrói uma carta por turno no seu turno. No do oponente, {Scareclaw Twinsaw} destrói duas.
+fraco: Monstros Link não têm defesa, então escapam do {Scareclaw Tri-Heart}. Tirar o campo também dói.
+campo: Scareclaw Tri-Heart*; (Scareclaw Reichheart); (Scareclaw Astra); Primitive Planet Reichphobia; [Scareclaw Twinsaw]
+
+== Shinobird
+faz: Espíritos pássaros voltam para a mão todo turno e trazem pavões que varrem a mesa do oponente.
+1: {Shinobird Crane} compra uma carta quando outro Espírito entra. {Pre-Preparation of Rites} busca o Ritual e o pavão.
+2: {Shinobird's Calling} usa os Espíritos como Tributo. {Shinobaron Peacock} devolve até três monstros para a mão.
+3: {Shinobaroness Peacock} embaralha até três Magias e Armadilhas do oponente e chama um Espírito do Deck.
+vez: No fim do turno os pavões voltam para a mão e deixam duas fichas. {Shinobird Salvation} destrói uma carta quando um Espírito volta.
+fraco: A mesa esvazia no fim do turno. O oponente tem caminho para atacar se você não deixar defesa.
+campo: Shinobaroness Peacock*; Shinobaron Peacock*; Shinobird Crane; Stars Align Above the Shrine; Shinobird Power Spot; Shinobird Salvation
+
+== Shiranui
+faz: Samurais zumbis usam o Cemitério para fazer Sincros e ficam mais fortes quando são banidos.
+1: {Shiranui Solitaire} oferece um zumbi e chama um Regulador do Deck. {Shiranui Squire} traz {Shiranui Spectralsword=}.
+2: {Shiranui Spectralsword=} no Cemitério se bane com outro zumbi e vira um Sincro, sem gastar nada da mesa.
+3: {Shiranui Squiresaga} destrói cartas, {Shiranui Shogunsaga} cresce e {Shiranui Sunsaga} destrói uma carta por Sincro devolvido.
+vez: {Shiranui Sunsaga} protege os zumbis banindo um Shiranui do Cemitério. {Shiranui Style Swallow's Slash} destrói duas cartas.
+fraco: Precisa do Cemitério e de banir. Cartas que impedem uma das duas coisas desarmam os samurais.
+campo: Shiranui Sunsaga*; Shiranui Shogunsaga*; Shiranui Skillsaga Supremacy; Shiranui Style Synthesis; [Shiranui Style Swallow's Slash]
+
+== Starry Knight
+faz: Cavaleiros estelares chamam um grande dragão de luz e o devolvem para a mão para usá-lo de novo.
+1: {Starry Knight Rayel} busca uma Magia ou Armadilha. {Starry Knight Balefire} busca um cavaleiro ou o dragão.
+2: {Starry Knight Astel} oferece um monstro de luz e invoca {Starry Night, Starry Dragon} da mão, até no turno do oponente.
+3: {Starry Knight Ciel} devolve o dragão para a mão e entra no lugar. {Starry Knight Sky} compra uma carta quando isso acontece.
+vez: {Starry Knight Blast} devolve o dragão e nega uma carta. {Starry Knight Orbitael} se troca por uma Armadilha do Deck.
+fraco: Precisa do dragão na mão. Com a mão vazia, os cavaleiros ficam sem chefe.
+campo: Starry Night, Starry Dragon*; Starring Knight*; Starry Knight Rayel; Starry Knight Sky; [Starry Knight Blast]
+
+== Steelswarm
+faz: Uma praga alienígena odeia Invocação-Especial e domina a mesa só com Invocação-Tributo.
+1: {Steelswarm Cell} entra de graça com a mesa vazia e {Steelswarm Scout} volta do Cemitério. Eles servem de Tributo.
+2: {Steelswarm Genome} vale por dois Tributos, e {Steelswarm Caller}, oferecido, chama outro do Deck.
+3: Com dois Tributos, {Steelswarm Caucastag} destrói todos os outros monstros ou todas as Magias e Armadilhas.
+vez: {Steelswarm Roach} nega a Invocação-Especial de monstros de nível 5 ou mais. {Infestation Wave} devolve um Steelswarm para a mão e destrói uma carta.
+fraco: Só tem uma Invocação-Normal por turno. Monstros Xyz e Link não têm Nível e escapam da {Steelswarm Roach}.
+campo: Steelswarm Caucastag*; Steelswarm Roach*; Steelswarm Origin; [Infestation Wave]
+
+== Sylvan
+faz: Plantas reviram o topo do Deck, e cada planta que cai no Cemitério faz alguma coisa.
+1: {Sylvan Marshalleaf} e {Sylvan Peaskeeper} viram cartas do topo do Deck e mandam as plantas ao Cemitério.
+2: {Mount Sylvania} escolhe o que fica no topo, para você acertar em cheio. {Sylvan Charity} compra três e arruma as próximas.
+3: {Sylvan Sagequoia} entra de graça quando um Sylvan cai. Dois de nível 7 fazem {Orea, the Sylvan High Arbiter}, que devolve cartas para a mão.
+vez: {Sylvan Komushroomo}, ao virar, remexe até cinco cartas. {Sylvan Blessing} traz um Sylvan de volta.
+fraco: Joga com o topo do Deck. Sem arrumar as cartas antes, vira sorte.
+campo: Orea, the Sylvan High Arbiter*; Alsei, the Sylvan High Protector*; Sylvan Sagequoia; Mount Sylvania; [Sylvan Blessing]
+
+== T.G.
+faz: Tecnologia do futuro: robôs fazem Sincros dentro do turno do oponente e se repõem quando caem.
+1: {T.G. Limiter Removal} troca uma carta por dois T.G. diferentes. {T.G. All Clear} dá mais uma Invocação-Normal.
+2: {T.G. Rocket Salamander} oferece um T.G. e chama outro do Deck. {T.G. Screw Serpent} traz um do Cemitério.
+3: Suba de Sincro em Sincro. {T.G. Hyper Librarian} compra uma carta a cada Sincro feito, até chegar a {T.G. Halberd Cannon=}.
+vez: {T.G. Halberd Cannon=} nega uma invocação por turno, {T.G. Glaive Blaster} bane monstros do Deck Adicional e {T.G. Close} nega qualquer carta.
+fraco: Precisa de muitos Sincros seguidos. Uma interrupção no meio deixa a torre pela metade.
+campo: T.G. Halberd Cannon=*; T.G. Glaive Blaster*; T.G. Hyper Librarian; T.G. All Clear; [T.G. Close]

@@ -1,0 +1,170 @@
+== Dark Time Wizard
+faz: Guerreiros da era do Joey que trazem uns aos outros do Deck e apostam tudo numa moeda capaz de destruir a mesa inteira.
+1: Revele uma carta do deck para colocar {Alligator's Dragon Knight} em campo. Ele busca duas Magias ou Armadilhas diferentes.
+2: {Swiftwind Panther Warrior} oferece outro monstro como Tributo e traz o próximo direto do Deck, em qualquer Fase Principal.
+3: Ative {Dark Time Wizard} e acerte a moeda: todos os monstros do oponente são destruídos e ele perde vida. Se errar, você perde os seus.
+vez: {Fisherman of Legend} entra da mão e destrói um monstro quando o oponente ativa um efeito ou ataca. {Swiftwind Panther Warrior} continua trazendo ajuda.
+fraco: A moeda é sorte de verdade. Sem {Alligator's Dragon Knight} no começo, a mão costuma ficar lenta.
+campo: Alligator's Dragon Knight; Swiftwind Panther Warrior; Red-Eyes Black Dragon Exceed*; [Dark Time Wizard]; [Foolish Graverobber]
+
+== Invoked
+faz: Aleister busca a Invocação e faz Fusão com monstros do campo e dos dois Cemitérios, escolhendo a criatura certa para cada problema.
+1: {Magical Meltdown} e {Aiwass, Divine Spirit of the Law} buscam um Aleister. {Aleister the Reminiscent} entra da mão e busca a Magia de Fusão.
+2: {Invocation=} funde usando até cartas do Cemitério do oponente. O Atributo do material decide qual criatura chega.
+3: Junte Fusões de Atributos diferentes em {Hyperinvoked Aeon}. Com 3 ou mais materiais, ele ainda bane até 3 cartas do Deck Adicional do oponente.
+vez: {Mechaba} nega qualquer ativação se você descartar uma carta do mesmo tipo. {Virakam} nega a resposta do oponente às suas Fusões.
+fraco: Tudo começa em Aleister. Se a busca dele ou a {Invocation=} for negada, o turno quase acaba ali.
+campo: Magical Meltdown; Virakam; Mechaba*; Hyperinvoked Aeon*; [Invocation - "Sword"]
+
+== Lunalight
+faz: Dançarinas que gostam de ir para o Cemitério e somam forças numa Fusão enorme que ataca duas vezes e ignora efeitos.
+1: {Gold Leo} busca qualquer Lunalight e recupera as que caem no Cemitério. {Masquerade} manda outra direto do Deck.
+2: {Kaleido Chick} assume o nome de uma dançarina do Deck Adicional e serve como o material mais difícil da Fusão.
+3: Com {Polymerization=}, invoque {Liger Dancer}: 3800 de ATK, dois ataques por turno e imune a cartas que não sejam Lunalight.
+vez: {Liger Dancer} manda uma Lunalight do Deck Adicional para o Cemitério e destrói todos os monstros que o oponente invocou por Invocação-Especial.
+fraco: Precisa de muitos materiais. Banir o Cemitério ou negar {Gold Leo} no início deixa o deck sem peças.
+campo: Masquerade; Perfume Dancer; Liger Dancer*; [Serenade Dance]
+
+== Orcust
+faz: Máquinas sombrias que jogam a partir do Cemitério: cada peça enviada para lá volta como outro monstro no campo.
+1: {Girsu, the Orcust Mekk-Knight=} manda uma peça do Deck para o Cemitério. Banir {Harp Horror} de lá invoca outra Orcust do Deck.
+2: {Galatea-I} busca o campo {Babel}, que permite usar os efeitos do Cemitério e dos Links também no turno do oponente.
+3: {Galatea, the Orcust Automaton=} baixa {Crescendo} do Deck, e {Dingirsu} entra por cima de um Link Orcust.
+vez: {Crescendo} nega qualquer ativação e bane a carta. {Dingirsu} tira uma carta do oponente ao chegar, e com {Babel} isso acontece no turno dele.
+fraco: Depende do Cemitério. Se ele for banido ou travado, quase nada funciona.
+campo: Babel; Galatea, the Orcust Automaton; Dingirsu*; [Crescendo]
+
+== Phantom Knights
+faz: Cavaleiros fantasmas que se banem do Cemitério para buscar peças e sobem de classe até um dragão que nega monstros.
+1: {Doomed Soleret} entra com o campo vazio e baixa uma Armadilha do Deck. {Torn Scales} manda outro cavaleiro para o Cemitério.
+2: Banindo os cavaleiros do Cemitério você busca o resto: {Silent Boots} pega Magia ou Armadilha e {Ancient Cloak} pega qualquer carta do tema.
+3: {Rusty Bardiche} baixa mais uma Armadilha, e {Rank-Up-Magic Requiem} transforma {Dark Rebellion Xyz Dragon=} em {Dark Requiem Xyz Dragon}.
+vez: {Dark Requiem Xyz Dragon} nega um efeito de monstro, destrói a carta e revive um Xyz seu. {Fog Blade} trava outro monstro.
+fraco: O combo passa quase todo pelo Cemitério, e o Deck fica limitado a monstros de TREVAS em várias etapas.
+campo: Rusty Bardiche; Dark Requiem Xyz Dragon*; [Fog Blade]; [Umbrage Veil]
+
+== Ashtra
+faz: Monstros grandes que entram devolvendo uma carta virada para baixo, sincronizam no turno do oponente e baixam tudo de novo.
+1: Baixe uma carta e devolva-a para a mão: {Mikumari the Banisher Ashtra}, {Yoa} e {Akasuna} entram de graça assim.
+2: {Mikumari the Banisher Ashtra} busca outro monstro, {Yoa} baixa uma Armadilha e {Ashtrashen} busca uma carta para cada baixada que você entregar.
+3: As Armadilhas viram Reguladores: ative uma e faça {Ashtraja Susanoo} ou {Ashtraya Mikumari-no-Mikoto} na mesma hora, em qualquer turno.
+vez: {Akasuna} vira para baixo todos os monstros do oponente. {Ashtra's Domain} nega uma Magia ou Armadilha se ele não tiver cartas baixadas.
+fraco: Precisa de cartas viradas para baixo. Cartas que destroem as suas baixadas no começo quebram o ritmo.
+campo: Ashtrashen; Akasuna; Ashtraya Mikumari-no-Mikoto*; [Ashtra's Domain]; [Ashtra's Howl]; [Ashtra's Web]
+
+== Sun God
+faz: O Dragão Alado de Rá sai do Cemitério como fênix, e uma versão sombria dele fica imune a tudo e derruba monstros todo turno.
+1: {Helpoemer} entra descartando uma carta e busca qualquer peça do tema. {Makyura} baixa uma Magia ou Armadilha que já pode ser usada.
+2: {Leading Down into Darkness} manda Rá do Deck para o Cemitério, e {The Immortal Sun God} o invoca de lá e o troca pela fênix.
+3: Funda Rá com três monstros do tema em {Sun God of Darkness}. Ele não é afetado pelos efeitos de outras cartas.
+vez: {Sun God of Darkness} descarta cartas do tema e manda para o Cemitério os monstros do oponente nas zonas que você escolher.
+fraco: Mistura peças caras de invocar. Se {Helpoemer} for negado, Rá pode ficar preso na mão.
+campo: Leading Down into Darkness; Helpoemer@m1; Sun God of Darkness*; [Egyptian God Slime]; [The Immortal Sun God]
+
+== R.B.
+faz: Robôs de luta que se encaixam ao lado de um Link, pagam vida para disparar e se autodestroem para resolver problemas.
+1: {Stage Landing} e {Funk Dock} trazem os primeiros robôs. Com o campo vazio ou só com R.B., vários entram da mão de graça.
+2: {VALCan Booster} busca uma Magia e se move de zona, preparando o lugar certo para as setas do próximo Link.
+3: Invoque {The Brute Blues} apontando para um R.B.: ele soma o ATK do robô, ataca duas vezes e não pode ser destruído.
+vez: Os robôs ligados ao Link gastam vida e se destroem: {Ga10 Cutter} nega uma Magia ou Armadilha e {Lambda Blade} toma um monstro. {Next Phase} nega outro.
+fraco: Cada tiro custa pontos de vida, e tudo depende das setas. Se {The Brute Blues} sair de campo, os robôs perdem a função.
+campo: Funk Dock; Ga10 Cutter@m0; Lambda Blade@m2; The Brute Blues*; Shepherd's Crook@m3; [Next Phase]
+
+== Destiny HERO
+faz: Heróis sombrios que fazem Fusão usando o próprio Deck e terminam com uma fênix que destrói cartas e volta sozinha.
+1: {Doom Overlord} manda um herói do Deck para o Cemitério e busca {Dark City at Midnight}, que busca mais uma peça.
+2: {Malicious} se bane do Cemitério para trazer outra cópia do Deck, e {Dreadnought Servant} busca {Polymerization=} destruindo uma carta sua.
+3: {Fusion Destiny} funde direto do Deck em {Destroyer Phoenix Enforcer}. {Dreadnought Master} busca 2 cartas e soma o ATK dos outros heróis.
+vez: {Destroyer Phoenix Enforcer} destrói uma carta sua e outra do campo, e depois traz um herói de volta. {Mask Change} coloca {Dark Law} em campo.
+fraco: Depois de {Fusion Destiny} você só invoca heróis de TREVAS, e o monstro feito por ela é destruído no fim do turno seguinte.
+campo: Dark City at Midnight; Dreadnought Master; Destroyer Phoenix Enforcer*; [Mask Change]
+
+== DoomZ
+faz: Máquinas que explodem umas às outras de propósito: cada carta destruída busca outra, até virar um robô gigante que nega monstros.
+1: {DoomZ Change} e {DoomZ Raiders} destroem cartas suas. Quando {Amalthe} ou {Elara} são destruídas, buscam um monstro ou baixam uma Magia.
+2: {Power Patron DoomZ} transforma um monstro seu em Xyz da mesma Classe e ainda se equipa nele.
+3: Com três cartas de Equipamento num monstro, suba direto para {Jupiter}, que ganha 3000 de ATK se tiver um Xyz como material.
+vez: {Drastrius} nega um efeito de monstro e pode equipar um monstro do oponente nele mesmo. {DoomZ Destruction} impede o oponente de buscar cartas do Deck.
+fraco: Quase tudo é Xyz, então o Deck Adicional não ajuda em outras saídas. Banir em vez de destruir corta as buscas.
+campo: DoomZ Raiders; Jupiter*; Drastrius*; [DoomZ Destruction]
+
+== Mermail Atlantean
+faz: Soldados do mar que ativam um efeito extra toda vez que são descartados como custo de outra carta de ÁGUA.
+1: {Neptabyss} manda {Atlantean Dragoons} do Deck para o Cemitério como custo e busca uma carta. {Atlantean Dragoons} busca mais uma.
+2: {Abyssteus} e {Poseidra, the Storming Atlantean=} entram descartando outro monstro de ÁGUA, e o descartado também faz efeito.
+3: Junte monstros de Nível 7 em {Abyssgaios} e suba para {Poseidra Abyss}, ou use três de ÁGUA em {Levia-Dragoon}.
+vez: {Abyssgaios} nega todos os monstros do oponente com menos ATK que ele. {Monster Arms} nega um efeito mandando um Umi para o Cemitério.
+fraco: Precisa de monstros de ÁGUA na mão para descartar. Banir o Cemitério apaga os efeitos dos soldados.
+campo: Atlantis, City of the Sea Dragon; Abyssgaios*; Levia-Dragoon*; Monster Arms
+
+== Rokket
+faz: Dragões em forma de munição que se destroem para trazer os próximos do Deck e carregam Links enormes da família Borrel.
+1: {Rokket Tracer} destrói uma carta sua e invoca outro Rokket do Deck. {Quick Launch} faz o mesmo sem precisar de nada em campo.
+2: {Striker Dragon} busca {Boot Sector Launch}, que coloca até 2 Rokket da mão em campo. {Absorouter Dragon} busca outro ao cair.
+3: Suba os Links até {Borrelend Dragon}: 3500 de ATK, não pode ser destruído e ataca todos os monstros do oponente.
+vez: {Borrelend Dragon} nega um monstro, revive um Rokket e o oponente não pode responder. {Rokket Tracer} troca de lugar com outro no turno dele.
+fraco: O deck fica preso a monstros de TREVAS. Se os Rokket forem banidos, {Borrelend Dragon} perde a negação.
+campo: Boot Sector Launch; Borrelend Dragon*; Rokket Tracer; Breachborrel Dragon@m3; [Quick Launch]
+
+== Crystron Trains
+faz: Cristais que se destroem para encher o campo abrem caminho para trens de Classe 10, os canhões com mais ATK do jogo.
+1: {Crystron Inclusion} busca uma peça. {Sulfador} destrói uma carta sua para entrar e manda até 2 Crystron para o Cemitério.
+2: {Night Train} busca o campo {Revolving Switchyard} e volta do Cemitério junto com outra máquina de TERRA.
+3: Com dois monstros de Nível 10, faça {Gustav Max}, que tira 2000 pontos de vida, e troque por {Gustav Rocket}, de 5000 de ATK.
+vez: {Gustav Rocket} nega um efeito de monstro, destrói a carta e tira mais 1000 de vida. {Tristaros} faz uma Sincro no turno do oponente.
+fraco: Mistura duas famílias, então a mão pode vir desencontrada. Sem material, {Gustav Rocket} se destrói sozinho.
+campo: Revolving Switchyard; Crystron Inclusion; Gustav Rocket*; Eleskeletus
+
+== Magnet Warrior
+faz: Guerreiros de ímã que se atraem do Deck e se fundem em gigantes, com respostas rápidas usando monstros de TERRA.
+1: {Beta The Electromagnet} busca outro guerreiro. {Magnet Bonding} busca a peça grande ou faz Fusão devolvendo cartas do Cemitério ao Deck.
+2: {Linear Magnum} entra mandando dois guerreiros do Deck para o Cemitério, e {Sigma Plus} recupera um deles.
+3: Funda em {Plasma Magnum}, que busca outra Magia do tema, e depois em {Flux Ochsenfeld}, que revive uma Rocha.
+vez: {Flux Ochsenfeld} devolve um monstro seu e uma carta do oponente para a mão. {Koa'ki Meiru Guardian} se oferece para negar um monstro.
+fraco: Só funciona com monstros de TERRA e Rocha, e {Koa'ki Meiru Guardian} some no fim do turno se você não revelar uma Rocha.
+campo: Plasma Magnum; Flux Ochsenfeld*; Koa'ki Meiru Guardian; Beta The Electromagnet; [Magnet Bonding]
+
+== Cyber Dragon
+faz: Dragões mecânicos que entram de graça contra campo cheio, dobram o ATK numa Fusão ou viram um Xyz que nega de tudo.
+1: Se só o oponente tem monstros, {Cyber Dragon=} entra da mão. {Cyber Dragon Core} busca uma Magia e {Cyber Emergency} busca outro dragão.
+2: {Cyberdark Realm} busca as peças sombrias, e {Cyberdark Chimera} permite fundir com monstros do Cemitério.
+3: Para atacar, use {Power Bond}, que dobra o ATK da Fusão. Para segurar o jogo, faça {Cyber Dragon Nova} e suba para {Cyber Dragon Infinity}.
+vez: {Cyber Dragon Infinity} nega e destrói qualquer ativação uma vez por turno, e no seu turno ainda absorve um monstro do oponente.
+fraco: Começar jogando é mais difícil, porque {Cyber Dragon=} quer um monstro do outro lado. {Power Bond} cobra a vida ganha em ATK.
+campo: Cyberdark Realm; Cyber Dragon Infinity*; Artifact Dagda
+
+== Pendulum Magician
+faz: Magos que ficam nas pontas do campo como escalas e trazem vários monstros de uma vez, todo turno.
+1: {Skullcrobat Joker} e {Monkeyboard} buscam peças. {Horoscope Sorcerer} entra descartando um mago e busca um Pêndulo de 2500 de ATK.
+2: Coloque dois Pêndulos nas escalas e faça a Invocação-Pêndulo. Os que forem destruídos vão para o Deck Adicional e podem voltar.
+3: {Beyond the Pendulum} busca mais um Pêndulo e {Exceed the Pendulum} recupera outro. {Astrograph Sorcerer} vira uma Fusão Dragão.
+vez: {Astrograph Sorcerer} faz {Odd-Eyes Vortex Dragon} no turno do oponente. Ele nega uma ativação embaralhando um Pêndulo do Deck Adicional.
+fraco: Precisa de duas escalas. Destruir uma Magia de Pêndulo no meio do turno deixa a mão presa.
+campo: Horoscope Sorcerer@p; Monkeyboard@p; Exceed the Pendulum; Astrograph Sorcerer@m1; Odd-Eyes Vortex Dragon*@m3
+
+== Regenesis
+faz: Monstros de 2500 de ATK e DEF que chamam uns aos outros da mão e se sacrificam para tirar cartas do oponente.
+1: {Regenesis Archfiend} entra mostrando outro monstro de 2500 e busca uma carta do tema. {Regenesis Code} invoca um direto do Deck.
+2: Com um monstro de 2500 em campo, {Regenesis Sage}, {Regenesis Warrior} e {Regenesis Dragon} entram da mão de graça.
+3: {Regenesis Lord} entra banindo um deles, baixa {Regenesis Birth} do Deck e chega a 5000 de ATK na Fase de Batalha.
+vez: {Regenesis Sage} nega uma ativação, {Regenesis Warrior} devolve um monstro para a mão e {Regenesis Dragon} bane uma Magia ou Armadilha.
+fraco: Quase não usa o Deck Adicional, e {Regenesis Code} o proíbe de vez. Sem um primeiro monstro de 2500, a mão trava.
+campo: Regenesis Sage; Regenesis Lord*; Regenesis Warrior; Regenesis Dragon; [Regenesis Birth]
+
+== Runick
+faz: Controle quase sem monstros: cada Magia resolve um problema e ainda bane cartas do topo do Deck do oponente até ele acabar.
+1: Ative uma Runick para invocar {Hugin} do Deck Adicional. Descartando uma carta, ele busca o campo {Runick Fountain}.
+2: Com {Runick Fountain} você ativa as Magias da mão no turno do oponente, devolve 3 ao Deck e compra a mesma quantidade.
+3: Escolha a Magia certa: {Runick Destruction} quebra Magia ou Armadilha, {Runick Flashing Fire} quebra monstro e {Runick Tip} busca outra.
+vez: {Runick Freezing Curses} nega um monstro e bane 3 cartas do Deck do oponente. {Munin} nega cartas que miram as suas.
+fraco: Cada Magia pula a sua próxima Fase de Batalha, então a vitória demora. Sem {Runick Fountain}, as cartas acabam rápido.
+campo: Runick Fountain; Hugin*@e0; [Rivalry of Warlords]; [Runick Freezing Curses]
+
+== Umi
+faz: Monstros marinhos que contam como a cidade de Umi e a afundam de propósito para limpar o campo e a mão do oponente.
+1: {Warchief} se descarta para buscar uma Magia do tema. {Advent of Atlantis} coloca {Atlantis, City of the Sea Dragon=} em campo direto do Deck.
+2: {Siren Vortex} manda uma peça para o Cemitério e {Warchief} volta de lá sozinho enquanto houver um Umi seu em campo.
+3: {Levia-Dragon of Atlantis} entra de graça e troca até 3 Umi por cartas do tema. Junte tudo em {Levia-Dragoon} e {Neo-Daedalus Rage}.
+vez: {Neo-Daedalus Rage} manda um Umi para o Cemitério e leva junto todas as cartas que não sejam Umi. {Levia-Dragoon} troca a mão inteira do oponente.
+fraco: Sem um Umi em campo, a maioria dos efeitos não liga. Destruir o campo no começo do turno atrasa tudo.
+campo: Atlantis, City of the Sea Dragon; Advent of Atlantis; Neo-Daedalus Rage*; Levia-Dragoon*; Monster Arms; Warchief

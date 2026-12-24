@@ -1,0 +1,674 @@
+== Eldlich
+faz: O rei dourado zumbi volta do Cemitério todo turno, protegido por Armadilhas que também viram monstros.
+1: {Cursed Eldland} paga 800 de vida e busca {Eldlich the Golden Lord} ou uma carta da terra dourada.
+2: {Eldlich the Golden Lord} se descarta com uma Magia ou Armadilha para tirar uma carta do campo e depois volta do Cemitério.
+3: Baixe as Armadilhas e passe. Cada uma, banida do Cemitério, baixa outra direto do Deck.
+vez: {Conquistador of the Golden Land} vira monstro e destrói uma carta, {Golden Land Forever} nega uma ativação e {Mad Golden Lord} toma um monstro.
+fraco: É lento e vive de Armadilhas. Destruir as cartas baixadas antes do turno dele deixa o rei sozinho.
+campo: Cursed Eldland; Mad Golden Lord*; Eldlich the Golden Lord*; [Conquistador of the Golden Land]; [Golden Land Forever]
+
+== Tri-Brigade
+faz: Uma brigada de feras bane as companheiras do Cemitério para invocar Links direto do Deck Adicional.
+1: {Fraktall} vai para o Cemitério e leva outra fera do Deck. {Tri-Brigade Kitt} e {Nervall} buscam mais quando caem.
+2: Bana feras do Cemitério com {Fraktall} ou {Kerass}: três banidas trazem um Link-3 na hora.
+3: Encha a mesa com {Rugal} e {Shuraig} e deixe {Tri-Brigade Revolt} baixada para o turno do oponente.
+vez: {Shuraig} bane uma carta a cada fera sua que chega. {Rugal} e {Tri-Brigade Revolt} chamam feras no turno do oponente para disparar isso.
+fraco: Sem Cemitério não há brigada. Efeitos que banem as cartas de lá travam tudo.
+campo: Shuraig*; Rugal*; Nervall; [Tri-Brigade Revolt]
+
+== Dinos
+faz: Dinossauros se destroem de propósito, fundem em gigantes e podem encerrar tudo com um meteoro.
+1: {Fossil Dig} busca {Souleating Oviraptor}, que busca outro dinossauro ou manda um para o Cemitério.
+2: {GMX Researcher Selande} e {GMX Partner Selandea} fazem as fusões do laboratório GMX, usando dinossauros como material.
+3: {Stratiae} bane materiais para fundir mais um gigante. {Jurrac Meteor} destrói o campo inteiro se precisar recomeçar.
+vez: {Jurrac Astero} bane dois dinossauros do Cemitério para negar uma invocação. {Evolzar Dolkka} nega um monstro.
+fraco: Mistura vários grupos de dinossauros. Sem {Fossil Dig} ou {Souleating Oviraptor}, a mão demora a andar.
+campo: Jurrac Astero*; Evolzar Dolkka*; GMX - ALLOS*
+
+== Adamancipator
+faz: Mineradores olham as cinco cartas do topo do Deck e invocam as pedras que encontram, até virarem dragões de cristal.
+1: {Researcher}, {Analyzer} e {Seeker} revelam cinco cartas do topo e invocam uma pedra que apareça.
+2: {Half Slice of Nickeline} e {Crystal - Tiamite} buscam peças quando chegam pelo Deck.
+3: Junte Regulador e pedra até fechar com {Risen - Dragite} e {Risen - Tiamite}.
+vez: {Risen - Dragite} nega Magias e Armadilhas com um monstro de ÁGUA no Cemitério. {Risen - Tiamite} devolve cartas quando um monstro é ativado.
+fraco: Depende da sorte das cinco cartas do topo. Um minerador negado no começo pode acabar com o turno.
+campo: Risen - Dragite*; Risen - Tiamite*; Adamancipator Luminous; [Mannadium Reframing]
+
+== Subterror
+faz: Monstros subterrâneos se escondem virados para baixo e negam o oponente sem sair do buraco.
+1: {The Hidden City} busca {Subterror Guru} e abre um monstro virado para baixo por turno.
+2: Virado para cima, {Subterror Guru} busca {Subterror Fiendess} ou {Subterror Final Battle}.
+3: {Subterror Guru} volta para baixo levando junto um monstro do oponente. Repita a busca todo turno.
+vez: {Subterror Fiendess} se descarta para negar uma ativação. {Subterror Guru} vira um monstro para baixo e {Solemn Strike} nega outro.
+fraco: É lento e tem poucos monstros. Tirar {Subterror Guru} do campo corta as buscas.
+campo: The Hidden City; Subterror Guru*; Red-Eyes Dark Dragoon*; [Subterror Final Battle]; [Solemn Strike]
+
+== @Ignister
+faz: Inteligências artificiais, uma de cada Atributo, se chamam em rede e viram Links de 2300 de ATK.
+1: {Achichi} busca outra IA e {Pikari} busca uma Magia do tema. {Dark Infant} busca {Ignister A.I.Land}.
+2: {Ignister A.I.Land} invoca uma IA de cada Atributo da mão, sem gastar a Invocação-Normal.
+3: Junte três nomes diferentes em {Dark Templar} e feche com {Allied Code Talker}, que revive os de 2300 de ATK.
+vez: {Allied Code Talker} oferece um Link para negar uma ativação. {Darkfluid} gasta marcadores para negar um monstro.
+fraco: O combo é longo e só com Cyberse. Uma negação em {Ignister A.I.Land} reduz muito a mesa final.
+campo: Ignister A.I.Land; Allied Code Talker*; Darkfluid*; Dark Templar
+
+== Lyrilusc Tri-Brigade
+faz: Passarinhos de Nível 1 lotam o campo e viram Xyz que atacam direto, com a brigada de feras de reforço.
+1: {Turquoise Warbler} entra com o campo vazio e traz outro pássaro. {Cobalt Sparrow} busca mais um.
+2: {Recital Starling} usa vários pássaros como material e busca outro a cada turno.
+3: {Assembled Nightingale} ataca direto uma vez para cada material. Se preferir controlar, faça {Ensemblue Robin} e {Shuraig}.
+vez: {Ensemblue Robin} devolve para a mão um monstro que o oponente acabou de invocar. {Shuraig} bane uma carta quando chega outra fera.
+fraco: Os pássaros quase não têm ATK. Sem os Xyz, eles não se defendem.
+campo: Shuraig*; Ensemblue Robin*; Recital Starling; Cobalt Sparrow
+
+== Mathmech
+faz: Matemáticos digitais resolvem a conta com um cartão só: {Circular} coloca o deck inteiro para funcionar.
+1: {Circular} manda uma peça do Deck para o Cemitério e entra. Quando outra chega, ele busca uma Magia ou Armadilha.
+2: {Diameter} e {Mathmech Equation} revivem colegas. Junte dois de Nível 4 em {Alembertian} para buscar mais.
+3: {Laplacian} usa os materiais para tirar cartas da mão e do campo do oponente. {Accesscode} fecha a conta atacando.
+vez: {Superfactorial} revive até três e faz uma Sincro ou Xyz no turno do oponente. {Allied Code Talker} nega uma ativação.
+fraco: Quase tudo passa por {Circular}. Se ele for negado, o deck perde a melhor abertura.
+campo: Laplacian*; Allied Code Talker*; Circular; [Superfactorial]
+
+== Plunder Patroll
+faz: Monstros piratas copiam o Atributo do oponente para lançar o navio certo no turno dele.
+1: {Blackeyes} recupera um pirata do Cemitério e entra. {Goldenhair} se invoca trocando outra carta do tema.
+2: {Blackbeard} vira equipamento de um navio e compra uma carta. {Shipyarrrd} busca o que faltar.
+3: Enquanto isso, as Magias Runick banem o Deck do oponente e trazem {Hugin} para proteger a mesa.
+vez: {Whitebeard} e {Redbeard} chamam um navio no turno do oponente: {Lys} nega monstros, {Moerk} bane um e {Brann} bane Magias e Armadilhas.
+fraco: Os navios dependem do Atributo dos monstros do oponente. Contra decks sem monstros, eles ficam no porto.
+campo: Runick Fountain; Lys*; Blackbeard@e0; Whitebeard; Moerk*
+
+== Dragonmaid
+faz: Empregadas viram dragões na batalha e voltam a ser empregadas depois, rendendo cartas a cada troca.
+1: {Kitchen Dragonmaid} busca outra empregada e manda uma para o Cemitério. {Chamber Dragonmaid} busca uma Magia ou Armadilha.
+2: {Dragonmaid Changeover} funde uma empregada com um dragão. {Hospitality} revive outra e manda mais uma do Deck.
+3: Na batalha, as empregadas voltam para a mão e chamam os dragões grandes. {House Dragonmaid} traz outra a cada Fase de Apoio.
+vez: {Dragonmaid Sheou} nega e destrói uma ativação. {Dragonmaid Tidying} devolve um dragão seu e uma carta do oponente.
+fraco: Uma só negação de {Dragonmaid Sheou} por ciclo. Sem Fusão em campo, os dragões perdem a proteção.
+campo: Dragonmaid Sheou*; House Dragonmaid*; Chamber Dragonmaid; [Dragonmaid Tidying]
+
+== Raidraptor
+faz: Falcões de guerra sobem de Classe um atrás do outro até um chefe que ignora todos os efeitos.
+1: {Fuzzy Lanius}, {Strangle Lanius} e {Bloom Vulture} entram de graça. {Noir Lanius} busca outra ave.
+2: {Wise Strix} traz mais uma ave do Deck. {Force Strix} busca a próxima peça a cada turno.
+3: Use as Magias de subir Classe para trocar um Xyz pelo próximo, até {Ultimate Falcon} ou {Rising Rebellion}.
+vez: {Raidraptor's Force} sobe a Classe durante o turno do oponente. {Glorious Bright} nega uma carta.
+fraco: Em muitos turnos só pode invocar Raidraptor. O combo é longo e para se a primeira ave for negada.
+campo: Raidraptor - Nest; Ultimate Falcon*; Arsenal Falcon*; Wise Strix; [Glorious Bright]
+
+== Megalith
+faz: Estátuas ancestrais fazem Rituais sem Magia de Ritual, umas usando as outras como tributo, em qualquer turno.
+1: {Megalith Anastasis} troca uma carta por duas estátuas do Deck. {Megalith Unformed} faz um Ritual direto do Deck.
+2: {Megalith Ophiel} busca outra estátua e {Megalith Hagith} busca uma Magia ou Armadilha. Cada uma puxa o próximo Ritual.
+3: Vá trocando estátuas pequenas por maiores até {Megalith Phaleg} ou {Notrah Plura}.
+vez: {Megalith Phul} e {Aratron} fazem Rituais no turno do oponente. {Megalith Bethor} destrói cartas dele conforme o seu Cemitério.
+fraco: Gasta muitas cartas da mão como tributo. Se um Ritual for negado, sobra pouco.
+campo: Megalith Anastasis; Notrah Plura*; Megalith Phaleg*; Megalith Phul
+
+== Superheavy Samurai
+faz: Samurais robôs lutam em posição de defesa e montam tudo sem usar nenhuma Magia ou Armadilha.
+1: {Motorbike} se descarta para buscar outro samurai. {Prodigy Wakaushi} na Escala coloca {Big Benkei} ao lado e entra em campo.
+2: {Big Benkei} busca uma peça de armadura, e {Soulpeacemaker} se sacrifica para trazer um samurai do Deck.
+3: {Scarecrow} revive mais um. Junte Níveis para Sincros e Xyz genéricos fortes.
+vez: O deck se defende com os chefes genéricos: {Baronne} nega uma ativação e {Accel Synchro Stardust} troca de Sincro no turno do oponente.
+fraco: Com qualquer Magia ou Armadilha no seu Cemitério, os samurais perdem quase todos os efeitos.
+campo: Prodigy Wakaushi@p; Big Benkei@p; Baronne*; Accel Synchro Stardust*; Scarecrow
+
+== Danger Dark World
+faz: Monstros lendários e demônios adoram ser descartados: jogar a mão fora aqui é ganhar cartas.
+1: Mostre um Danger da mão: o oponente escolhe uma carta para você descartar. Se errar, o monstro entra e você compra.
+2: Se {Snoww} for descartado, ele busca uma carta Dark World. {Broww} compra outra.
+3: Repita com {Nessie}, {Chupacabra} e {Mothman} até encher o campo e escolha o Link ou o Xyz da vez.
+vez: Interrompe pouco: o plano é encher a mesa e vencer rápido, usando os chefes genéricos do Deck Adicional.
+fraco: Depende de sorte e perde cartas da mão sem parar. Quem proíbe descarte ou Cemitério trava o deck.
+campo: Bigfoot*; Nessie*; Chupacabra; Mothman; Tsuchinoko
+
+== Generaider
+faz: Chefões de um jogo de aventura trocam de lugar no turno do oponente, cada um com um golpe diferente.
+1: {Generaider Boss Stage} chama um chefe do Deck quando o oponente busca uma carta.
+2: {Loptr} oferece um chefe para trazer outro de Nível 9. {Mardel} busca uma peça e {Vala} entra descartando outra.
+3: {World Legacy Monstrosity} traz mais chefes. Dois de Nível 9 viram {Jormungandr} ou {Laevatein}.
+vez: {Utgarda} oferece dois chefes para banir uma carta. {Harr} pune quem busca do Deck, e {Laevatein} vira outro Xyz.
+fraco: Os chefes são de Nível 9 e difíceis de invocar sem {Generaider Boss Stage} ou {Loptr}.
+campo: Generaider Boss Stage; Jormungandr*; Laevatein*; Loptr; Utgarda
+
+== Gladiator Beast Tri-Brigade
+faz: Gladiadores trocam de lugar com colegas do Deck a cada batalha, e as feras da brigada reforçam a arena.
+1: {Gladiator Proving Ground} e {Flavian} buscam gladiadores. {Gistel} se mostra com outro da mão para entrarem juntos.
+2: {Test Panther} busca uma carta do tema e troca um gladiador por outro do Deck, ativando o efeito de chegada.
+3: Devolva gladiadores ao Deck para fazer {Tamer Editor}, que traz {Domitianus} do Deck Adicional.
+vez: {Domitianus} nega um monstro por turno e escolhe quem o oponente ataca. {Heraklinos} descarta para negar Magias e Armadilhas.
+fraco: Muitas trocas só acontecem depois da batalha. Quem não deixa você atacar atrasa o deck.
+campo: Flavian; Domitianus*; Heraklinos*; Gistel; [Gladiator Beast Charge]
+
+== ABC
+faz: Três máquinas se encaixam em um dragão robô que bane cartas e se separa quando está em perigo.
+1: {Union Hangar} busca uma máquina e encaixa outra do Deck nela. {Union Activation} busca mais uma.
+2: Com {A-Assault Core}, {B-Buster Drake} e {C-Crush Wyvern} no campo ou no Cemitério, monte {Dragon Buster}.
+3: {X-Cross Cannon}, {Y-Yare Head} e {Z-Zillion Tank} montam o segundo robô, {XYZ-Hyper Dragon Cannon}.
+vez: {Dragon Buster} descarta para banir uma carta ou se desmonta em três máquinas. {XYZ-Hyper Dragon Cannon} descarta para destruir outra.
+fraco: Precisa de cartas na mão para usar os robôs. Banir as peças do Cemitério impede a montagem.
+campo: Union Hangar; Dragon Buster*; XYZ-Hyper Dragon Cannon*; Union Controller
+
+== Solfachord
+faz: Fadas musicais usam Escalas pares e ímpares para fazer Invocações-Pêndulo que ninguém consegue impedir.
+1: {Solfachord Elegance} coloca as Escalas direto do Deck. {Solfachord Happiness} troca uma carta por duas fadas.
+2: {DoSolfachord Cutia} e {Solfachord Primoa} buscam outras fadas ao chegar. Com {Gracia} na Escala, o oponente não responde ao Pêndulo.
+3: Invoque várias fadas de uma vez e faça {Coolia}, que fica mais forte com Pêndulos no Deck Adicional.
+vez: {Coolia} traz uma fada das Escalas para negar uma ativação. {Solfegia} na Escala nega um monstro.
+fraco: Sem as duas Escalas, as fadas são fracas. Destruir uma delas atrasa um turno inteiro.
+campo: Gracia@p; Solfegia@p; Coolia*; DoSolfachord Cutia*; Solfachord Primoa
+
+== Mayakashi
+faz: Espíritos japoneses de gelo formam uma escada: quando um Sincro cai, o de Nível menor volta no lugar.
+1: {Hajun} traz outro espírito do Deck, e {Yuki-Musume} entra de graça e manda um zumbi para o Cemitério.
+2: {Dakki} volta sozinha sempre que um espírito sai do Deck Adicional: é o Regulador que nunca acaba.
+3: Suba a escada de Sincros até {Gashadokuro} e feche com {Absolute Zero}, que cuida do Cemitério.
+vez: {Icicle Mayakashi} nega um monstro e revive uma Sincro. {Absolute Zero} zera o ATK e nega outro quando algo volta do Cemitério.
+fraco: Quase só pode invocar Mayakashi do Deck Adicional. Banir o Cemitério quebra a escada.
+campo: Absolute Zero*; Gashadokuro*; Dakki; [Ghost Meets Girl]
+
+== Naturia
+faz: Bichinhos da floresta parecem fofos, mas negam Magias, Armadilhas e monstros até o oponente não conseguir jogar.
+1: As fadas Vernusylph se descartam com outra carta para comprar, buscar ou reviver monstros de TERRA.
+2: {Naturia Camellia} manda uma peça para o Cemitério e deixa pagar tributos com o topo do Deck.
+3: Junte um Regulador de TERRA e feche com {Naturia Beast} e {Naturia Barkion}.
+vez: {Naturia Beast} nega toda Magia mandando duas cartas do Deck embora. {Naturia Barkion} nega Armadilhas e {Naturia Sunflower} nega monstros.
+fraco: Os bichinhos têm pouco ATK. Um monstro grande que ignore efeitos passa por cima de todos.
+campo: Naturia Beast*; Naturia Barkion*; Naturia Camellia; Naturia Horneedle; Naturia Sacred Tree
+
+== Trickstar
+faz: Idols da música causam pequenos danos o tempo todo e trocam a mão inteira do oponente.
+1: {Trickstar Light Stage} busca uma idol. {Trickstar Candina} busca outra carta ao ser invocada.
+2: {Trickstar Corobane} e {Trickstar Hoody} entram de graça. Junte em {Noble Angel}, que revive mais uma.
+3: {Trickstar Fusion} traz {Trickstar Band Drumatis}. Cada Magia ou Armadilha do oponente custa vida para ele.
+vez: {Trickstar Reincarnation} bane a mão do oponente e faz ele comprar outra. {Noble Angel} tira uma carta do campo quando há dano de efeito.
+fraco: As idols são fracas em batalha e dependem do dano. Quem cura ou bloqueia dano de efeito anula o plano.
+campo: Trickstar Light Stage; Noble Angel*; Trickstar Band Drumatis*; Trickstar Candina; [Trickstar Reincarnation]
+
+== Rose Dragon
+faz: Rosas e espinhos fazem Sincros em sequência, e a rosa negra pode varrer o campo inteiro.
+1: {Black Rose Garden} busca um dragão-rosa, e {Roxrose Dragon} busca uma peça da rosa negra.
+2: {White Rose Dragon} revive outro. {Red Rose Dragon}, quando vira material, traz mais um do Deck.
+3: Faça {Rage Rose Witch} para encher o Cemitério e termine em {Bramble Rose Dragon}, que castiga cada efeito.
+vez: {Bramble Rose Dragon} causa 600 de dano por monstro ativado e pode virar {Black Rose Dragon=}, que destrói o campo.
+fraco: Depende muito dos Reguladores. Se {Roxrose Dragon} for negada, a mão fica sem continuidade.
+campo: Black Rose Garden; Bramble Rose Dragon*; Rage Rose Witch*; Periallis; [Basal Rose Shoot]
+
+== Six Samurai
+faz: Seis samurais lendários se chamam em fila, e o general nega Magias, Armadilhas e monstros.
+1: {Shien's Smoke Signal} busca um samurai, e {Legendary Six Samurai - Kageki} traz outro da mão.
+2: {Legendary Six Samurai - Kizan} e {Grandmaster} entram de graça. Cada chegada põe marcadores em {Shien's Dojo} e {Gateway of the Six}.
+3: Com um Regulador, faça {Lord Six Samurai - Shi En} e {Legendary Six Samurai - Shi En}.
+vez: {Legendary Six Samurai - Shi En} nega Magias e Armadilhas, e {Lord Six Samurai - Shi En} nega monstros. {Great Shogun Shien} deixa só uma Magia ou Armadilha por turno.
+fraco: Um samurai sozinho não faz nada: os efeitos pedem um colega de nome diferente em campo.
+campo: Shien's Dojo; Legendary Six Samurai - Shi En*; Lord Six Samurai - Shi En*; Great Shogun Shien; Legendary Six Samurai - Kizan
+
+== Dark Magician
+faz: O mago mais famoso do jogo se funde com dragões e aprendizes para virar chefes que o oponente não consegue tocar.
+1: {Magician's Rod} busca uma Magia ou Armadilha do mago. {Dark Magical Curtain} traz ele direto do Deck.
+2: {Magicians' Souls} troca Magias e Armadilhas por cartas novas e também traz o mago ao campo.
+3: {The Gaze of Timaeus} funde usando o mago do campo ou do Cemitério. O melhor alvo é {Red-Eyes Dark Dragoon}.
+vez: {Red-Eyes Dark Dragoon} descarta uma carta para negar e destruir. {The Dark Magicians} compra cartas quando alguém ativa Magia ou Armadilha.
+fraco: As Fusões precisam do mago em campo ou no Cemitério. Banir ele cedo atrapalha tudo.
+campo: Red-Eyes Dark Dragoon*; The Dark Magicians*; Magician's Rod; [The Gaze of Timaeus]
+
+== Evil Eye
+faz: Um olho maldito equipa os servos: eles ficam mais fortes a cada efeito e quase impossíveis de tirar do campo.
+1: {Serziel} ou {Pareidolia} busca uma peça. {Evil Eyes Unleashed} enche o Cemitério e busca o olho.
+2: Equipe {Evil Eye of Selene}: o monstro não é destruído por batalha nem por efeitos do oponente.
+3: {Basilius} entra de graça. Junte os servos em {Gorgon, Empress} e {Zerrziel}, que usam o olho melhor ainda.
+vez: Com o olho equipado, {Zerrziel} destrói uma carta e {Gorgon, Empress} nega um monstro. {Evil Eye Retribution} nega Magias e Armadilhas.
+fraco: O olho custa vida a cada uso. Se o equipamento sair do campo, os servos perdem os poderes.
+campo: Pareidolia; Zerrziel*; Gorgon, Empress*; Evil Eye of Selene; [Evil Eye Retribution]
+
+== Traptrix
+faz: Meninas-planta carnívoras baixam buracos-armadilha direto do Deck para engolir quem o oponente invocar.
+1: {Traptrix Myrmeleo} busca uma Armadilha de buraco e {Traptrix Mantis} busca outra planta ou inseto.
+2: Com uma delas, faça {Traptrix Sera}: cada efeito das colegas baixa mais uma Armadilha do Deck.
+3: Dois de Nível 4 fazem {Traptrix Rafflesia} ou {Traptrix Pinguicula}. Baixe tudo e passe o turno.
+vez: {Traptrix Rafflesia} usa uma Armadilha de buraco direto do Deck. {Floodgate Trap Hole} fecha um monstro e {Gravedigger's Trap Hole} nega efeitos da mão.
+fraco: Ganha devagar. Quem limpa as Armadilhas baixadas ou não invoca monstros foge dos buracos.
+campo: Traptrip Garden; Rafflesia*; Traptrix Sera; Traptrix Mantis*; [Floodgate Trap Hole]; [Traptrix Holeutea]
+
+== Performapal
+faz: Uma trupe de circo usa o Pêndulo para voltar inteira ao palco a cada turno.
+1: {Monkeyboard} na Escala busca um artista e {Skullcrobat Joker} busca outro ao ser invocado.
+2: Monte as Escalas com {Horoscope Sorcerer} e {Monkeyboard} e invoque a trupe toda de uma vez.
+3: {Heavymetalfoes Electrumite} destrói uma Escala para buscar outra peça, e {Astrograph Sorcerer} entra em seguida.
+vez: {Odd-Eyes Vortex} embaralha um monstro do Deck Adicional para negar uma ativação.
+fraco: Depende das duas Escalas. Sem elas, os artistas ficam presos na mão.
+campo: Horoscope Sorcerer@p; Monkeyboard@p; Odd-Eyes Vortex*; Four Heavenly Dragons*; Skullcrobat Joker
+
+== Ogdoadic
+faz: Serpentes antigas enchem o Cemitério em uma única carta e voltam dele em bando.
+1: {Snake Rain} descarta uma carta e manda quatro répteis do Deck para o Cemitério.
+2: {Keurse} volta oferecendo um monstro e revive outro réptil. {Nauya} busca uma Magia ou Armadilha do tema.
+3: {Aron} volta oferecendo dois monstros. Junte o resto em {Selene Snapper}, que destrói Magias e Armadilhas.
+vez: {Aron} faz o oponente perder uma carta da mão sempre que ele busca algo do Deck.
+fraco: Todo o plano mora no Cemitério. Uma carta que o bane inteiro acaba com o deck.
+campo: Aron*; Selene Snapper*; Reptilianne Echidna@m1; Nauya
+
+== Fairy Tail
+faz: Princesas de contos de fada transformam os monstros do oponente em príncipes e os usam nas próprias Fusões.
+1: {Fairy Tail - Luna} busca outra princesa, e {Fairy Tail - Matchgiru} entra de graça e busca uma Magia do tema.
+2: {Fairy Tail Ball} nega um monstro do oponente e muda o nome dele para o do príncipe.
+3: {Tails of the Fairy Tails} funde usando o príncipe do outro lado. {Weaver of Fairy Tails} traz mais uma do Deck.
+vez: {Teller of Fairy Tails} bane uma carta do tema para negar e destruir. {Fairy Tail - Luna} devolve um monstro para a mão.
+fraco: As princesas têm 1850 de ATK e poucas defesas. Sem {Fairy Tail Ball}, falta o príncipe para as Fusões.
+campo: Fairy Tail Ball; Teller of Fairy Tails*; Weaver of Fairy Tails*; Wiccat; Fairy Tail - Luna
+
+== Onomat
+faz: Heróis de quatro famílias com nomes de barulho se chamam em corrente e viram Xyz.
+1: {Onomatopaira} troca uma carta por dois heróis de famílias diferentes. {Onomatopickup} busca outra Magia dessas.
+2: {Gogogo Goblindbergh} traz um colega do Deck e {Onomatokage} entra de graça.
+3: Dois de Nível 4 fazem {Gagagaga Magician} e {Gagagaga Girl}. Os dois juntos viram {Utopic Draco}.
+vez: {Utopic Draco} nega um monstro por turno e rouba ele. {Utopic Future Zexal} toma outro quando algo é ativado.
+fraco: Quase sempre só pode invocar Xyz. Se o primeiro herói for negado, a corrente para.
+campo: Onomatopickup; Utopic Draco*; Utopic Future Zexal*; [Unbreakable Xyz Barrier]
+
+== Jurrac
+faz: Dinossauros de fogo se destroem para invocar outros e derrubam um meteoro no campo inteiro.
+1: {Jurrac Stego} destrói uma carta sua, manda um dinossauro para o Cemitério e invoca outros do Deck.
+2: {Jurrac Volcano} destrói um dinossauro para trazer mais um. {Jurrac Aeolo} se troca por um colega do Cemitério.
+3: Junte um Regulador com os outros e faça {Jurrac Astero}, que baixa uma Armadilha do Deck.
+vez: {Jurrac Astero} bane dois dinossauros do Cemitério para negar uma invocação. {Jurrac Impact} destrói tudo.
+fraco: O meteoro também destrói o seu campo. Sem dinossauros no Cemitério, {Jurrac Astero} não nega.
+campo: Jurrac Volcano; Jurrac Astero*; Evolzar Dolkka*; [Jurrac Impact]
+
+== Snake-Eye Fire King
+faz: Serpentes de fogo trazem peças do Deck, e as feras do rei de fogo renascem quando são destruídas.
+1: {Snake-Eye Ash} busca {Snake-Eyes Poplar}, e {Ponix} busca {Fire King Sanctuary}, que abre a ilha.
+2: {Fire King Island} destrói um monstro para buscar outro, e {Sacred Fire King Garunix} volta do Cemitério.
+3: {Flamberge Dragon} revive dois monstros de FOGO. Junte em {Promethean Princess} ou em {Garunix Eternity}.
+vez: {High Avatar Kirin} entra destruindo um monstro seu e depois destrói uma carta. {Promethean Princess} volta e destrói um monstro.
+fraco: Quase só invoca monstros de FOGO. Banir em vez de destruir quebra o renascimento.
+campo: Fire King Island; Fire King Sanctuary; Promethean Princess*; Garunix Eternity*; Sacred Fire King Garunix; [Fire King Sky Burn]
+
+== Dark World
+faz: Demônios que querem ser descartados: cada carta jogada fora destrói, busca ou invoca algo.
+1: {Genta} se descarta para buscar {The Gates of Dark World}, que descarta outro demônio e compra uma carta.
+2: {Snoww} descartado busca qualquer peça. {Grapha, Dragon Lord} descartado destrói uma carta do oponente.
+3: {Grapha, Dragon Lord} volta do Cemitério devolvendo um demônio para a mão. Funda em {Grapha, Dragon Overlord}.
+vez: {Grapha, Dragon Overlord} troca o efeito de um monstro do oponente por "descarte uma carta". {Dark World Accession} funde no turno dele.
+fraco: Precisa do descarte por efeito: pagar custo com um demônio não ativa nada. Banir o Cemitério tira a volta.
+campo: The Gates of Dark World; Grapha, Dragon Overlord*; Grapha, Dragon Lord*; Reign-Beaux; [Dark World Accession]
+
+== Shark
+faz: Tubarões se chamam da mão e do Deck e viram Xyz de ÁGUA que sobem de Classe na hora.
+1: {Surfacing Big Jaws} busca um tubarão. {Abyss Shark} entra de graça e busca mais um peixe.
+2: Dois de Nível 4 fazem {Bahamut Shark}, que coloca {Toadally Awesome} em campo.
+3: Com outra dupla, faça um tubarão Xyz e suba para {LeVeiss} trocando uma Magia da mão.
+vez: {Toadally Awesome} nega e destrói uma ativação. {LeVeiss} nega um monstro e {Stealth Kragen Spawn} destrói um de ÁGUA.
+fraco: Quase só invoca Xyz e monstros de ÁGUA. Tirar os materiais deixa os tubarões sem ação.
+campo: LeVeiss*; Toadally Awesome*; Bahamut Shark; [Virtue Stream]
+
+== Umbral Horror
+faz: Horrores das sombras valem por dois materiais e fazem Xyz numerados que evoluem para versões do caos.
+1: {Gorgonic Umbral Horror} entra com o campo vazio e busca outro horror. {V Umbral Horror} busca mais um.
+2: {Seventh Untopia} busca um horror por turno e limita as invocações do Deck Adicional.
+3: Faça {Number 104: Masquerade V}, que busca uma carta dos Barian, e suba para {Horror Masquerade Victory}.
+vez: {Horror Masquerade Victory} destrói uma carta por turno. {Barian's Seal} nega uma ativação enquanto houver um Número do caos.
+fraco: Só pode invocar Números do Deck Adicional. Se {Number 104: Masquerade V} for tirado antes de subir, o plano para.
+campo: Seventh Untopia; Horror Masquerade Victory*; Barian Hope*; Number 106; [Barian's Seal]
+
+== Gladiator Beasts
+faz: Gladiadores lutam, voltam para o Deck e chamam o próximo da fila, cada um com um efeito diferente.
+1: {Gladiator Proving Ground} e {Flavian} buscam gladiadores. {Rescue Cat} traz dois pequenos do Deck.
+2: {Test Panther} troca um gladiador por outro do Deck sem precisar lutar, e o efeito de chegada acontece.
+3: Devolva gladiadores ao Deck para fazer {Tamer Editor}, {Gyzarus} ou {Domitianus}.
+vez: {Domitianus} nega um monstro por turno. {Heraklinos} descarta para negar Magias e Armadilhas, e {Gladiator Beast Charge} destrói cartas.
+fraco: Muitas trocas só acontecem depois da batalha. Se você não puder atacar, o deck fica lento.
+campo: Flavian; Domitianus*; Heraklinos*; Dareios; [Gladiator Beast Charge]
+
+== Buster Blader
+faz: O caçador de dragões transforma todos os monstros do oponente em dragões e depois proíbe que eles ajam.
+1: {Prologue of the Destruction Swordsman} manda peças para o Cemitério e traz {Buster Dragon} de graça.
+2: {Buster Whelp} busca uma peça e traz o caçador. {Buster Dragon} revive ele do Cemitério.
+3: Funda em {Dragon Destroyer Swordsman}: com os dois em campo, os monstros do oponente viram dragões e ficam travados.
+vez: A trava já está na mesa: dragões do oponente ficam em defesa e não usam efeitos. {Destruction Sword Memories} funde na hora.
+fraco: A trava precisa das duas cartas juntas. Tirar {Buster Dragon} ou a Fusão liberta o oponente.
+campo: Buster Dragon*; Dragon Destroyer Swordsman*; [Destruction Sword Memories]
+
+== Yubel
+faz: Um demônio com 0 de ATK que devolve todo o dano: atacar é ruim, destruir é pior.
+1: {Samsara D Lotus} se troca por um Yubel do Deck. {Nightmare Throne} e {Nightmare Pain} buscam as outras peças.
+2: Destrua {Spirit of Yubel} de propósito para trazer {Yubel=} direto do Deck.
+3: {Phantom of Yubel} sai embaralhando um Yubel e outro demônio. Com {Nightmare Pain}, o oponente é obrigado a atacar.
+vez: {Phantom of Yubel} e {Samsara D Lotus} se oferecem para trocar o efeito de um monstro por "destrua um Yubel", o que só ajuda você.
+fraco: Devolver para a mão, banir ou transformar em material tira Yubel sem ativar nada.
+campo: Nightmare Throne; Nightmare Pain; Phantom of Yubel*; Spirit of Yubel*; Yubel=
+
+== Invoked Thunder Dragon
+faz: Dragões de trovão se descartam para achar peças e viram Fusões que proíbem o oponente de buscar cartas.
+1: {Thunder Dragondark} e {Thunder Dragonroar} se descartam ou são banidos para buscar e invocar outros.
+2: Depois de um efeito de Trovão na mão, um único monstro vira {Thunder Dragon Colossus}.
+3: {Magical Meltdown} busca o mago, e {Invocation} funde usando os Cemitérios. {Shaddoll Fusion} usa monstros do Deck.
+vez: {Invoked Mechaba} descarta uma carta do mesmo tipo para negar e banir. {Thunder Dragon Colossus} impede buscas e {Winda} limita invocações.
+fraco: São três temas em um só, e a mão pode vir misturada. Banir o Cemitério tira a proteção dos dragões.
+campo: Magical Meltdown; Thunder Dragon Colossus*; Invoked Mechaba*; Winda
+
+== Plants
+faz: Uma única semente cresce em árvore, cipó e flor, enchendo o campo de Links de planta.
+1: {Unexpected Dai} traz {Sunseed Genius Loci} do Deck. Sozinha ela vira {Sunavalon Dryas}, que busca uma Magia.
+2: {Sunvine Sowing} traz outra semente e {Aromaseraphy Jasmine} troca uma planta por outra do Deck.
+3: {Ragnaraika the Evil Seed} e {Samurai Beetle} entram de graça. Junte em {Mantis Monk} e {Benghalancer}.
+vez: {Benghalancer} devolve um monstro para a mão pagando vida igual ao ATK dele. {Hyperyton} gasta um material para negar e {Ragnaraika Hunting Dance} destrói cartas.
+fraco: Quase sempre só pode invocar Plantas. Parar {Sunseed Genius Loci} ou {Sunavalon Dryas} corta o combo.
+campo: Benghalancer*; Hyperyton*; Mantis Monk; Sunavalon Melias; [Ragnaraika Hunting Dance]
+
+== Cyberse Combo
+faz: Programas de computador se conectam em Links cada vez maiores até um dragão que acerta por 5000 ou mais.
+1: {Cynet Mining} troca uma carta por um programa pequeno. {Mathmech Circular} entra mandando outro para o Cemitério.
+2: {Backup @Ignister} entra de graça e busca mais um. {Micro Coder} e {Firewall Defenser} reforçam os Links.
+3: Suba os Links até {Allied Code Talker}, que traz do Cemitério todos os colegas de 2300 de ATK.
+vez: {Allied Code Talker} oferece um Link apontado por ele para negar e banir. {Mathmech Superfactorial} faz uma invocação surpresa.
+fraco: O combo é longo e passa por muitos monstros pequenos. Uma negação cedo encerra o turno.
+campo: Allied Code Talker*; Transcode Talker*; Decode Talker Heatsoul; Firewall Defenser; [Mathmech Superfactorial]
+
+== Swordsoul
+faz: Espadachins criam uma ficha Reguladora e viram Sincros enormes com só uma ou duas cartas.
+1: {Swordsoul of Mo Ye} mostra uma carta e cria uma ficha. Os dois juntos já formam um Sincro de Nível 8.
+2: {Longyuan} descarta outra carta e chega com a ficha dele. {Swordsoul of Taia} bane do Cemitério e faz o mesmo.
+3: {Chixiao} busca qualquer peça do Deck. Com a outra dupla, faça {Chengying} ou {Baxia}.
+vez: {Chixiao} bane uma carta para negar um monstro. {Swordsoul Blackout} destrói duas cartas e {Chengying} bane quando algo é banido.
+fraco: Precisa de outra carta do tema na mão ou no Cemitério. Com a ficha em campo, só faz Sincros.
+campo: Chixiao*; Chengying*; [Swordsoul Blackout]
+
+== P.U.N.K.
+faz: Artistas do teatro japonês pagam vida para buscar o elenco inteiro e subir ao palco como dragões.
+1: {Ze Amin} paga vida e busca outro artista. {Wa Gon} busca uma Magia e {Madame Spider} busca uma Armadilha.
+2: {Foxy Tune} e {Ogre Dance} entram oferecendo um colega e depois saem de cena para trazer mais gente.
+3: {Sharakusai} funde ou faz um Sincro. Termine em {Amazing Dragon}, que devolve cartas para a mão.
+vez: {Sharakusai} faz um Sincro no turno do oponente e {Amazing Dragon} limpa o campo na chegada. {Dangerous Gabu} nega um monstro.
+fraco: Paga 600 de vida várias vezes por turno. Contra decks rápidos, essa vida faz falta.
+campo: Extreme Session; Rising Carp*; Rising Scale*; Sharakusai; [Dangerous Gabu]
+
+== Floowandereeze
+faz: Pássaros viajantes só fazem Invocações Normais, uma puxando a outra, até a rainha gelada chegar.
+1: {Robina} busca outro pássaro e faz mais uma Invocação Normal. {Eglen} busca um pássaro grande.
+2: Cada pássaro que chega devolve outro banido para a mão. {Magnificent Map} começa a viagem com uma carta.
+3: Com dois pássaros em campo, faça a Invocação-Tributo de {Empen} e depois a de {Raiza}.
+vez: {Empen} impede efeitos de monstros invocados por Especial em Ataque. {Dreaming Town} faz invocações no turno do oponente e vira os monstros dele.
+fraco: Tudo depende da primeira Invocação Normal. Se {Robina} for negada, o turno acaba ali.
+campo: Magnificent Map; Empen*; Raiza*; [Dreaming Town]; [Harpie's Feather Storm]
+
+== Adventure Phantom Knights
+faz: Cavaleiros fantasmas trabalham do Cemitério, ajudados por uma aventureira e o seu grifo.
+1: {Rite of Aramesir} cria a aventureira e traz {Fateful Adventure}, que busca o grifo.
+2: {Silent Boots} e {Ragged Gloves} entram e fazem {Break Sword}. No Cemitério, eles buscam mais peças.
+3: {Rusty Bardiche} baixa uma Armadilha do Deck e destrói uma carta quando um Xyz de TREVAS chega onde ele aponta.
+vez: {Wandering Gryphon Rider} volta ao Deck para negar e destruir. {Fog Blade} nega um monstro enquanto ficar em campo.
+fraco: Precisa do Cemitério cheio. No turno da aventureira, os efeitos de monstros invocados por Especial ficam limitados.
+campo: Fateful Adventure; Rusty Bardiche*; Wandering Gryphon Rider*; Break Sword; [Fog Blade]
+
+== Tri-Brigade Spright
+faz: Feras rebeldes e faíscas de Nível 2 se juntam para fazer Links sem gastar o que está em campo.
+1: {Fraktall} manda uma fera para o Cemitério. {Nimble Beaver} traz {Nimble Angler} direto do Deck.
+2: Com um Nível 2 em campo, {Spright Blue} e {Spright Jet} entram de graça e buscam outras peças.
+3: {Gigantic Spright} traz mais um do Deck. {Kerass} e {Tri-Brigade Nervall} banem feras do Cemitério para invocar Links.
+vez: {Spright Red} e {Spright Carrot} oferecem um monstro para negar. {Shuraig} bane uma carta quando chega.
+fraco: Depois de {Gigantic Spright}, só entram monstros de Nível, Classe ou Link 2. Banir o Cemitério para as feras.
+campo: Shuraig*; Gigantic Spright*; Spright Red; Spright Carrot; [Spright Double Cross]
+
+== Centur-Ion
+faz: Cavaleiros robôs esperam como Armadilhas Contínuas e montam Sincros no turno do oponente.
+1: {Stand Up Centur-Ion!} coloca um cavaleiro do Deck na zona de Armadilhas. {Centur-Ion Primera=} busca outra carta.
+2: {Trudea} se guarda junto com mais um cavaleiro. Os dois podem voltar ao campo em qualquer Fase Principal.
+3: Junte um Regulador e faça {Legatia}, que compra uma carta e destrói o monstro mais forte do oponente.
+vez: {Stand Up Centur-Ion!} faz um Sincro quando alguém invoca. {Crimson Dragon} vira {Cosmic Blazar Dragon}, que nega quase tudo.
+fraco: Destruir as cartas da zona de Armadilhas desmonta a formação antes de ela acordar.
+campo: Stand Up Centur-Ion!; Legatia*; Auxila*; Trudea@s1; Centur-Ion Primera=@s3
+
+== Vaylantz
+faz: Um exército japonês e um alemão marcham de zona em zona, e cada passo ativa um efeito.
+1: {Solo Activation} coloca um soldado na Escala. De lá, cada um desce para a coluna logo à frente.
+2: {Shinonome} busca uma Magia e, quando muda de zona, busca outro soldado.
+3: {Konig Wissen} e {Shinra Bansho} ocupam os dois campos. Ofereça soldados para chamar {Arktos XII}.
+vez: {Arktos XII} troca monstros de lugar e destrói uma carta quando algo se move, mesmo no turno do oponente.
+fraco: Depende de posição: zonas ocupadas ou bloqueadas param a marcha. É um deck difícil de aprender.
+campo: Konig Wissen; Shinonome@p; Mad Marquess@p; Arktos XII*; Grand Duke*; Saion
+
+== Goblin Biker
+faz: Uma gangue de goblins motoqueiros arranca materiais dos Xyz, até dos seus, para invadir o campo.
+1: {Dugg Charger} busca uma Magia ou Armadilha da gangue. {Goblin Bikers Gone Wild} traz outro goblin do Deck.
+2: {Mean Merciless} chama um goblin da mão, e {Clatter Sploder} revive outro.
+3: Dois de Nível 3 fazem {Big Gabonga}, que busca mais um. Tire materiais para trazer {Boom Mach} de volta.
+vez: {Big Gabonga} engole um monstro quando alguém solta um material. {Troika Griare} muda a posição de um monstro e nega um ataque.
+fraco: Sem um Xyz com materiais em campo, os goblins não conseguem entrar de graça.
+campo: Grand Bash; Big Gabonga*; Troika Griare*; Dugg Charger; Clatter Sploder
+
+== 60 Card Pile
+faz: Um Deck de 60 cartas que joga metade no Cemitério de uma vez e usa tudo o que cair lá.
+1: {That Grass Looks Greener} manda cartas do Deck até ficar igual ao do oponente: podem ser vinte ou mais.
+2: {Skull Archfiend of Chaos} e {Fairy Tail - Snow} voltam do Cemitério usando as cartas que caíram.
+3: As cartas Maliss voltam quando são banidas: junte em {White Binder} e {Hearts Crypter}.
+vez: {Allied Code Talker} oferece um Link para negar e banir. {Mind Shuffle} troca um monstro grande por outro na hora e {Maliss C GWC-06} traz de volta um banido.
+fraco: São muitas peças soltas em 60 cartas. Uma carta que bane o Cemitério apaga o plano todo.
+campo: Maliss in Underground; Hearts Crypter*; Allied Code Talker*; Skull Archfiend of Chaos; [Maliss C GWC-06]
+
+== Shining Sarcophagus
+faz: Os amigos de Yugi se reúnem em volta de um baú dourado que busca uma carta por turno.
+1: {Gadget Trio} busca {Shining Sarcophagus=}, e o baú busca outra peça todo turno.
+2: {Future Silence} busca um monstro. Na batalha, com o baú em campo, os dois jogadores compram até seis cartas.
+3: Com o baú em campo, {Gandora-G} entra de graça e bane o campo inteiro pagando metade da vida.
+vez: {Moremarshmallon} entra no turno do oponente e vira o único alvo de ataque. O baú tira monstros que voltam do Cemitério.
+fraco: Tudo gira em torno do baú. Sem {Shining Sarcophagus=} em campo, as cartas quase não funcionam.
+campo: Shining Sarcophagus=; Gandora-G*; Dark Magician the Magician of Black Magic*; Moremarshmallon; Gadget Trio
+
+== Supreme King Melodious
+faz: Cantoras invadem o palco pela Escala e abrem caminho para os dragões do rei supremo.
+1: {Couplet} na Escala busca {Ostinato}, que funde duas cantoras direto do Deck.
+2: {Bacha} traz mais uma do Deck. {Refrain} busca outra cantora ao ser invocada.
+3: {Supreme King Gate Magician} busca uma peça do rei. {Darkwurm} abre a Escala, e o Pêndulo enche o campo.
+vez: {Odd-Eyes Vortex} e {Borreload Savage} negam uma ativação. {Apollousa} nega monstros perdendo ATK.
+fraco: São dois temas juntos: metade das cartas não ajuda a outra. Sem Escalas, a mão trava.
+campo: Darkwurm@p; Gate Zero@p; Odd-Eyes Rebellion*; Borreload Savage*; Gate Magician
+
+== Snake-Eye Fiendsmith
+faz: Serpentes de fogo, demônios ferreiros e bruxas do pecado enchem a mesa juntos a partir de uma única carta.
+1: {Diabellstar} entra descartando uma carta e baixa uma Magia do Espólio. {Snake-Eye Ash} busca {Snake-Eyes Poplar}.
+2: {Fiendsmith Engraver} se descarta para buscar {Fiendsmith's Tract}. {Fiendsmith's Requiem} traz {Lacrima the Crimson Tears}.
+3: {Hallowed Azamina} traz {Azamina Mu Rcielago} pagando com cartas do Espólio, e ele busca mais uma.
+vez: {Azamina Ilia Silvia} se oferece para negar um efeito. {Deception of the Sinful Spoils} continua buscando nos turnos seguintes.
+fraco: São três temas pequenos juntos. Se o Cemitério for banido, a parte dos ferreiros para.
+campo: Deception of the Sinful Spoils; Azamina Ilia Silvia*; Azamina Mu Rcielago; Fiendsmith's Lacrima*; Fiendsmith's Sequence
+
+== Mitsurugi
+faz: Oferecer as próprias espadas serpentes é o segredo: cada uma sacrificada busca uma carta e volta ao campo.
+1: {Habakiri} se mostra na mão para chamar um Mitsurugi do Deck. {Aramasa} busca um monstro e {Saji} busca uma Magia.
+2: {Mitsurugi Ritual} ou {Mitsurugi Mirror} faz o Ritual usando as espadas como oferenda, e elas voltam.
+3: {Mitsurugi Prayers} busca mais uma peça e traz outra do Cemitério. Termine com {Murakumo} e {Futsu no Mitama}.
+vez: {Murakumo} obriga o oponente a descartar ou perder o efeito. {Mitsurugi Great Purification} oferece um réptil grande para negar.
+fraco: Cartas que proíbem Tributos ou banem o Cemitério deixam as espadas sem volta.
+campo: Murakumo*; Futsu no Mitama*; Habakiri; [Mitsurugi Great Purification]
+
+== Primite
+faz: Um dragão de cristal chama do Deck qualquer Monstro Normal que você disser o nome, enquanto demônios de LUZ fazem Fusões.
+1: {Ether Beryl} baixa uma Magia do Deck e se oferece para mandar um Monstro Normal ao Cemitério.
+2: {Lordly Lode} busca outra peça e, dizendo um nome, invoca esse Monstro Normal da mão, do Deck ou do Cemitério.
+3: {Fiendsmith Engraver} busca {Fiendsmith's Tract}. Junte os demônios em {Fiendsmith's Desirae} ou {Chaos Angel}.
+vez: {Primite Drillbeam} nega e bane uma carta. {Fiendsmith's Desirae} nega cartas conforme os Links equipados nela.
+fraco: {Lordly Lode} faz quase todo o trabalho. Se ela for negada, sobra só a parte dos demônios.
+campo: Lordly Lode; Ether Beryl; Fiendsmith's Desirae*; Chaos Angel*; [Primite Drillbeam]
+
+== Heraldic Beast Ryzeal
+faz: Feras de brasão e cristais elétricos, todos de Nível 4, viram um Xyz atrás do outro.
+1: {Heraldic Beast Gryphon} entra mandando outra fera para o Cemitério. {Heraldic Beast Leo} busca outra quando cai.
+2: {Advanced Heraldry Art} revive duas feras e faz um Xyz na hora. {Ice Ryzeal} e {Ext Ryzeal} entram de graça.
+3: Dois de Nível 4 fazem {Duo Drive}, que busca mais duas cartas. Feche com {Detonator}.
+vez: {Detonator} destrói uma carta sempre que o oponente ativa algo. {Ryzeal Cross} nega um monstro.
+fraco: As feras prendem você a Xyz do próprio tema no turno. Sem materiais, {Detonator} para.
+campo: Ryzeal Cross; Detonator*; Heraldry Patriarch*; Duo Drive
+
+== Flame Swordsman
+faz: O espadachim de fogo clássico ganha armaduras e dragões como equipamento até virar um imperador.
+1: {Fighting Flame Swordsman} busca {Fighting Flame Sword}, que busca qualquer carta do espadachim.
+2: {Dark Flare Swordsman} entra mandando uma Fusão para o Cemitério e depois se troca por outro guerreiro do Deck.
+3: {Isolde} busca e invoca guerreiros usando equipamentos. Suba até {Infernoble Knight Emperor Charles}.
+vez: {Infernoble Knight Emperor Charles} destrói uma carta sempre que algo é equipado. {Salamandra with Chain} vira um monstro para baixo.
+fraco: Ataca muito, mas nega pouco. Depende de ter guerreiros de FOGO e equipamentos ao mesmo tempo.
+campo: Flame Swordsrealm; Infernoble Knight Emperor Charles*; Flame Swordsman=*; Fighting Flame Swordsman; [Salamandra with Chain]
+
+== Mitsurugi Orcust
+faz: Espadas serpentes que voltam ao serem oferecidas dividem o Cemitério com máquinas de música sombria.
+1: {Girsu, the Orcust Mekk-Knight=} manda uma máquina para o Cemitério. Banir {Harp Horror} de lá traz outra Orcust do Deck.
+2: {Habakiri} se mostra na mão para chamar um Mitsurugi. {Mitsurugi Ritual} oferece as espadas, que voltam buscando cartas.
+3: {Galatea, the Orcust Automaton=} baixa {Orcust Crescendo}, e {Dingirsu} entra por cima de um Link Orcust.
+vez: {Orcust Crescendo} nega e bane. {Murakumo} faz o oponente descartar ou perder o efeito, e {Dingirsu} tira uma carta ao chegar.
+fraco: Os dois temas moram no Cemitério: banir tudo de lá para o deck inteiro.
+campo: Orcustrated Babel; Murakumo*; Dingirsu*; Galatea, the Orcust Automaton=; [Orcust Crescendo]
+
+== Yummy Mimighoul
+faz: Doces fofinhos sobem e descem do Deck Adicional sem parar, com baús-armadilha escondidos no campo do oponente.
+1: {Marshmao} entra com o campo vazio e vira {Yummy★Snatchy}, que coloca {Yummyusment☆Mignon} em campo.
+2: {Cupsy☆Yummy} busca outro doce. Junte dois em {Cupsy★Yummy Way}, que busca mais dois.
+3: {Mimighoul Maker} manda um baú para o oponente. {Mimighoul Dungeon} trava quem tem um baú fechado.
+vez: Os Sincros doces voltam ao Deck Adicional e trazem dois do Cemitério, e aí {Yummy★Snatchy} faz outro Sincro. {Naturia Beast} nega Magias.
+fraco: Os doces têm pouco ATK e ganham devagar. Banir o Cemitério quebra o sobe e desce.
+campo: Yummyusment☆Mignon; Yummy★Snatchy; Cooky★Yummy Way*; Naturia Beast*; [Mimighoul Room]
+
+== Hecahands
+faz: Mãos gigantes roubam tudo: monstros do Deck, do Cemitério e até do Deck Adicional do oponente.
+1: {Hecahands Ibtel} volta para o Deck e chama outra mão direto dele. {Hecahands Yadel} faz o mesmo com uma Armadilha.
+2: {Hidden Hecahands} busca uma mão e pode baixar uma Armadilha. {Nightmare Apprentice} busca outra Ilusão.
+3: {Hecahands Gaigas} olha o topo do Deck do oponente e pega um monstro. Junte em {Hecahands Jauzah}.
+vez: {Ib'al-Hecahands} nega um monstro e fica com ele. {Yad'al-Hecahands} faz o mesmo com Magias, e {Hecahands Xeno} rouba do Deck Adicional.
+fraco: As mãos quase não destroem nada em batalha. Se o oponente não tiver bons monstros, sobra pouco para roubar.
+campo: Hecahands Xeno*; Hecahands Jauzah*; Hecahands Breus; [Ib'al-Hecahands]; [Yad'al-Hecahands]
+
+== Solfachord Yummy
+faz: Fadas musicais abrem as Escalas enquanto doces de LUZ fazem Sincros pequenos em qualquer turno.
+1: {Solfachord Happiness} troca uma carta por duas fadas. {DoSolfachord Cutia} e {Solfachord Primoa} buscam mais.
+2: {Marshmao} entra e vira {Yummy★Snatchy}, que coloca {Yummyusment☆Mignon} em campo.
+3: Junte doces em {Cupsy★Yummy Way} e fadas em {Coolia}, o Link que protege todo mundo.
+vez: {Coolia} traz uma fada da Escala para negar uma ativação. {Cooky★Yummy Way} vira dois monstros para baixo ao chegar.
+fraco: Todos os monstros são pequenos. Um chefe que ignore efeitos de alvo passa por cima deles.
+campo: Solfachord Primoa@p; Solfegia@p; Coolia*; Cooky★Yummy Way*; Yummyusment☆Mignon
+
+== Jurrac Fire King
+faz: As feras do rei de fogo renascem ao serem destruídas, e os dinossauros adoram destruir os colegas.
+1: {Ponix} busca {Fire King Sanctuary}, que coloca {Fire King Island} em campo direto do Deck.
+2: {Fire King Island} destrói um monstro para buscar outro. {Jurrac Megalo} e {Ulcanix} trazem os Reguladores.
+3: Faça {Jurrac Astero}, que baixa uma Armadilha, ou {Garunix Eternity} com dois de Nível 8.
+vez: {High Avatar Kirin} entra destruindo um monstro seu e depois uma carta do oponente. {Jurrac Astero} nega uma invocação.
+fraco: O deck precisa que suas cartas sejam destruídas. Banir ou devolver para a mão quebra o ciclo.
+campo: Fire King Island; Fire King Sanctuary; Garunix Eternity*; Jurrac Astero*; Sacred Fire King Garunix; [Fire King Sky Burn]
+
+== Dogmatika Mitsurugi
+faz: Espadas serpentes que voltam ao serem oferecidas, com a ajuda de uma santa que castiga o Deck Adicional.
+1: {Lamia} busca um réptil grande. {Habakiri} se mostra na mão para chamar um Mitsurugi do Deck.
+2: {Mitsurugi Ritual} e {Mitsurugi Prayers} oferecem as espadas, que buscam uma carta e voltam ao campo.
+3: {Dogmatika Ecclesia} entra de graça se houver um monstro do Deck Adicional em campo e busca mais uma peça.
+vez: {Murakumo} faz o oponente descartar ou perder o efeito. {The Fallen & The Virtuous} destrói uma carta mandando um monstro do Deck Adicional.
+fraco: Banir o Cemitério ou proibir Tributos para as espadas. A parte Dogmatika é pequena e pode não aparecer.
+campo: Murakumo*; Futsu no Mitama*; Dogmatika Ecclesia; [Mitsurugi Great Purification]; [The Fallen & The Virtuous]
+
+== Voiceless Voice Nouvelles
+faz: Chefs de cozinha preparam Rituais usando o monstro do oponente como ingrediente, com uma sacerdotisa ajudando.
+1: {Chef de Nouvelles} e {Poissonniere} buscam a receita e o prato. {Nouvelles Restaurant} busca mais uma receita.
+2: {Concours de Cuisine} coloca um cozinheiro de cada lado. O do oponente vira ingrediente.
+3: Cada prato oferece um monstro do oponente e chama um prato maior, até {Baelgrill} e {Angry Burger}.
+vez: {Baelgrill} oferece um monstro do oponente e chama o hambúrguer. {Skull Guardian} e {Chef's Special Recipe} negam ativações.
+fraco: Precisa juntar receita e prato na mão. Contra um campo vazio, falta ingrediente para crescer.
+campo: Nouvelles Restaurant; Baelgrill*; Angry Burger*; Lo, the Prayers; [Chef's Special Recipe]
+
+== Crystron K9
+faz: Cristais que se destroem para trazer Reguladores do Deck, com cães policiais vigiando a mão do oponente.
+1: {Crystron Smiger} e {Crystron Sulfefnir} destroem uma carta sua e trazem outra máquina do Deck.
+2: {Crystron Sulfador} manda duas peças para o Cemitério. {A Case for K9} busca um cão, e {K9-04} chama outro.
+3: Junte um Regulador em {Crystron Eleskeletus}, que enfraquece todos os monstros do oponente.
+vez: {Crystron Cluster} destrói até duas cartas embaralhando um cristal. {Crystron Tristaros} faz um Sincro no turno do oponente.
+fraco: Os cristais prendem você a Máquinas, o que atrapalha os cães no mesmo turno.
+campo: Crystron Inclusion; Crystron Eleskeletus*; Crystron Sulfador; K9-ØØ Lupis*; Crystron Cluster
+
+== Elfnote White Forest
+faz: Elfas músicas ocupam a zona do centro, e bruxas da floresta jogam Magias fora para subir uma escada de Sincros.
+1: {Elfnote Lucina} entra no centro e busca outra elfa. {Elzette of} entra descartando uma Magia e busca uma bruxa.
+2: {Elfnote Power Patron} aumenta um Nível e faz um Sincro na hora. {Silvy} busca uma carta da floresta.
+3: Junte Reguladores em {Rciela, Sinister Soul} e {Silvera} e termine em {Diabell, Queen}.
+vez: {Diabell, Queen} paga uma Magia para trazer outra Sincro. {Strelitzia} chama uma elfa e {Rhapsodia of Madness} nega uma carta.
+fraco: Quase só faz Sincros. Sem Magias e Armadilhas na mão, as bruxas não conseguem agir.
+campo: Witch of the White Forest; Strelitzia*@m2; Diabell, Queen*; Rciela, Sinister Soul; Rhapsodia of Madness
+
+== Radiant Typhoon Yummy
+faz: Magos do vento e doces de LUZ jogam pequenos, mas agem em todos os turnos com Magias Rápidas.
+1: {Eldam} busca outro mago e {Swen} busca uma Magia. {Radiant Typhoon Chant} e {Radiant Typhoon Vision} trazem {Mystical Space Typhoon}.
+2: {Marshmao} entra e vira {Yummy★Snatchy}, que coloca {Yummyusment☆Mignon} em campo.
+3: Faça {Varuroon}, que busca outro tufão e coloca {Radiant Typhoon Mandate} em campo.
+vez: {Mystical Space Typhoon} destrói uma carta e {Radiant Typhoon Mandate} nega outra. {Cooky★Yummy Way} vira dois monstros para baixo.
+fraco: Quem impede Magias desliga os magos. Os monstros são pequenos e o jogo é longo.
+campo: Varuroon*; Radiant Typhoon Mandate; Cooky★Yummy Way*; Yummyusment☆Mignon; [Mystical Space Typhoon]
+
+== Radiant Typhoon Memento
+faz: Bonecos de osso que você mesmo destrói chamam um gigante de 5000 de ATK, com tufões limpando o caminho.
+1: {Mementotlan Angwitch} busca qualquer peça. {Tatsunootoshigo} manda vários bonecos para o Cemitério.
+2: {Eldam} e {Swen} buscam {Mystical Space Typhoon}. {Mementotlan Bone Party} troca um boneco por outro do Deck.
+3: {Mementotlan Fusion} traz {Creation King}. Com cinco nomes diferentes, embaralhe todos e invoque {Combined Creation}.
+vez: {Creation King} destrói cartas suas e do oponente em número igual. {Combined Creation} traz um boneco quando o oponente ativa algo.
+fraco: Precisa do Cemitério cheio de nomes diferentes. Se ele for banido, o gigante não chega.
+campo: Mementomictlan=; Combined Creation*; Creation King*; Mementotlan Angwitch; [Mystical Space Typhoon]
+
+== Mitsurugi Sky Striker
+faz: Uma piloto troca de armadura em campo enquanto as espadas serpentes fazem Rituais no turno seguinte.
+1: Com a Zona de Monstros Principal vazia, {Engage} busca o que faltar. {Ace - Raye} vira uma armadura Link.
+2: {Kagari} recupera uma Magia e {Shizuku} busca outra no fim do turno.
+3: {Mitsurugi Prayers} e {Mitsurugi Ritual} trazem {Murakumo} quando for a hora de atacar.
+vez: {Widow Anchor} nega um monstro. {= Zero} sai de campo, traz as pilotos e destrói uma carta, e {Murakumo} trava outro efeito.
+fraco: Os temas querem coisas opostas: as Magias da piloto pedem a zona vazia, e as espadas a ocupam.
+campo: = Zero*; Murakumo*; [Widow Anchor]; [Linkage]
+
+== Yummy Orcust
+faz: Doces de LUZ fazem Sincros em qualquer turno, e máquinas de música sombria voltam do Cemitério.
+1: {Girsu, the Orcust Mekk-Knight=} manda uma máquina para o Cemitério. Banir {Harp Horror} de lá traz outra Orcust do Deck.
+2: {Marshmao} entra com o campo vazio e vira {Yummy★Snatchy}. {Cupsy☆Yummy} busca outro doce.
+3: {Galatea, the Orcust Automaton=} baixa {Orcust Crescendo}, e {Dingirsu} entra por cima de um Link Orcust.
+vez: {Orcust Crescendo} nega e bane. {Dingirsu} tira uma carta ao chegar e {Cooky★Yummy Way} vira dois monstros para baixo.
+fraco: Os efeitos Orcust prendem você a monstros de TREVAS no turno, o que atrapalha os doces.
+campo: Orcustrated Babel; Dingirsu*; Cooky★Yummy Way*; Galatea, the Orcust Automaton=; [Orcust Crescendo]
+
+== Radiant Typhoon Tenpai
+faz: Magos do vento limpam Magias e Armadilhas com tufões, e dragões de FOGO aproveitam a mesa aberta para vencer na batalha.
+1: {Eldam} e {Swen} entram de graça se o oponente não tiver Magias ou Armadilhas. Eles buscam outro mago e uma Magia Rápida.
+2: {Krosea} entra da mão quando uma Magia Rápida é ativada e busca {Mystical Space Typhoon}. {Sangen Summoning} busca um dragão.
+3: Entre na batalha com {Paidra}: {Chundra} chama outro dragão, e vocês fazem {Bident Dragion} e {Trident Dragion} ali mesmo.
+vez: {Mystical Space Typhoon} destrói uma carta, {Varuroon, the Vibrant Vortex} nega um monstro e {Radiant Typhoon Mandate} ajuda a segurar o turno.
+fraco: Depois das buscas dos magos você fica preso a monstros de VENTO, então os dois temas nem sempre jogam no mesmo turno.
+campo: Sangen Summoning; Transcendent Dragion*; Trident Dragion*; Marine Eidolon; Radiant Typhoon Mandate
+
+== Ryzeal Umbral Horror
+faz: Sombras de Nível 4 enchem a mesa sozinhas e viram Números Xyz, que ainda sobem mais uma Classe.
+1: {Gorgonic} entra com o campo vazio e busca outra sombra. {V Umbral Horror} e {Shining Umbral Horror} dão mais buscas e compras.
+2: {Thousand Umbral Horror} coloca {Barian's Seventh Untopia} em campo. {Ext Ryzeal} e {Sword Ryzeal} completam os pares.
+3: Faça {Masquerade V}, que busca uma carta Barian, e {Ryzeal Detonator} com os outros dois monstros.
+vez: {Ryzeal Detonator} destrói uma carta quando outra é ativada. {Barian's Seal} nega se você tiver um Número do Caos em campo.
+fraco: Tudo precisa virar Xyz de Classe 4. Quem gasta os seus materiais deixa os chefes sem efeito.
+campo: Barian's Seventh Untopia; Masquerade V*; Ryzeal Detonator*; [Barian's Seal]
+
+== Ashtra Labrynth
+faz: O castelo das armadilhas ganha um guerreiro gigante que vira para baixo todos os monstros do oponente.
+1: {Lilith, Lady of Lament} se oferece como Tributo e baixa uma Armadilha Normal do Deck. {Ariane} troca uma Armadilha por um Demônio do Deck.
+2: {Big Welcome} traz {Lovely Labrynth} ou {Lady Labrynth} direto do Deck. {Arias} baixa outra Armadilha da mão.
+3: Devolva uma carta virada para baixo e invoque {Akasuna}. {Ashtra's Domain} vira Regulador para fazer {Ashtraja Susanoo}.
+vez: {Lady Labrynth} baixa outra Armadilha a cada ativação, {Lovely Labrynth} destrói uma carta e {Ashtraja Susanoo} bane cartas da mesa.
+fraco: Joga devagar e depende das cartas baixadas. Quem destrói ou impede Armadilhas trava o deck.
+campo: Lady Labrynth*; Lovely Labrynth*; Akasuna; [Big Welcome]; [Ashtra's Domain]
+
+== Invoked Fairy Tail
+faz: Aleister faz Fusões com qualquer Cemitério, e magos de contos de fadas negam cartas ao lado dele.
+1: {Aleister the Reminiscent} bane uma Fusão Invoked do Deck Adicional para buscar a Magia certa. {Fairy Tail - Luna} busca outro mago.
+2: {Crowley} já funde quando chega. {Matchgiru} entra de graça com outro monstro de 1850 e busca uma Magia do conto.
+3: Termine com {Teller of Fairy Tails} e {Invoked Mechaba}, ou junte tudo em {Hyperinvoked Aeon} para banir cartas.
+vez: {Invoked Mechaba} nega e bane se você descartar uma carta do mesmo tipo. {Teller of Fairy Tails} nega banindo uma carta do conto.
+fraco: As negações gastam cartas da mão e do Cemitério. Uma briga longa deixa você sem combustível.
+campo: Fairy Tail Ball; Invoked Mechaba*; Teller of Fairy Tails*; Weaver of Fairy Tails; [Invocation - "Sword"]
+
+== Phantom Knight Pumpking
+faz: Um rei abóbora revive zumbis de Nível 6 com Chamado do Assombrado, e cavaleiros fantasmas completam a mesa.
+1: {Hubrow} entra sem Tributo, manda um zumbi grande para o Cemitério e busca outro. {Stare of the Snake Hair} busca a Armadilha.
+2: {King of Grave Ghosts} baixa {Call of the Haunted=}, que pode ser ativada no mesmo turno e o traz de volta com mais um zumbi.
+3: Dois zumbis de Nível 6 viram {Great Ghost King}. {Doomed Soleret} entra sozinho e baixa uma Armadilha dos cavaleiros.
+vez: {The Undying Legion} rouba um monstro como material, {Samuel} revive um zumbi e nega, e {Stare of the Snake Hair} trava um atacante.
+fraco: Tudo passa pelo Cemitério e por uma única Armadilha. Banir o Cemitério ou destruir {Call of the Haunted=} atrasa muito.
+campo: Great Ghost King*; The Undying Legion*; Hubrow; Call of the Haunted=; [Umbrage Veil]

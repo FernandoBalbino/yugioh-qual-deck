@@ -1,0 +1,278 @@
+== Chimera
+faz: Feras e ilusões se fundem no turno do oponente e, depois que saem de campo, voltam trazendo outras com elas.
+1: {Gazelle} e {Big-Winged Berfomet} se buscam e ainda pegam {Chimera Fusion} do Deck.
+2: Use {Chimera Fusion} em qualquer Fase Principal. Enquanto houver uma Quimera sua em campo ou no Cemitério, a Magia volta para a mão.
+3: {Berfomet the Mythical King} manda uma fera do Deck para o Cemitério, e a próxima Fusão usa o que voltou de lá.
+vez: {Mirror Swordknight} se troca por outra peça do Deck e, depois, nega um efeito de monstro. {Cornfield Coatl} nega e destrói cartas que miram as suas.
+fraco: As negações pedem uma Quimera em campo. Se ela for removida sem você poder responder, a mesa fica exposta.
+campo: Chimera the King; Berfomet the Mythical King*; Mirror Swordknight; [Chimera Fusion]
+
+== Odion
+faz: Armadilhas que viram monstros protegem um templo, e cada uma delas ajuda a destruir as cartas do oponente.
+1: {Treasures of the Kings} baixa uma Armadilha Apófis do Deck e, a cada turno, busca um monstro do tema.
+2: {The Man with the Mark} busca mais uma peça e deixa os monstros Apófis e ele mesmo sem poder ser destruídos.
+3: {Anubis the Last Judge} volta do Cemitério devolvendo duas cartas ao Deck, e dois Apófis viram {Divine Serpent Apophis}.
+vez: {Divine Serpent Apophis} destrói uma carta sempre que uma Armadilha é ativada. {Verdict of Anubis} nega uma Magia ou Armadilha e pode limpar os monstros.
+fraco: Depende de cartas baixadas. Se o oponente destruir Magias e Armadilhas antes de você usar, sobra pouco.
+campo: Treasures of the Kings; The Man with the Mark; Divine Serpent Apophis*; Anubis the Last Judge*; [Verdict of Anubis]; [Apophis the Swamp Deity]; [Apophis the Serpent]
+
+== D/D/D
+faz: Reis demoníacos assinam contratos que cobram pontos de vida e, em troca, fazem Fusão, Sincro, Xyz, Link e Pêndulo no mesmo turno.
+1: {Dark Contract with the Gate} busca um D/D. {Kepler} busca outro contrato e {Gryphon} entra de graça da mão.
+2: {Abyss King Gilgamesh} coloca dois Pêndulos do Deck direto nas escalas. Daí você faz a Invocação-Pêndulo e enche o campo.
+3: Junte os reis: {Wave High King Caesar} para negar invocações e {Deviser King Deus Machinex} por cima de qualquer D/D/D.
+vez: {Deviser King Deus Machinex} engole o monstro que ativar um efeito. {Wave High King Caesar} nega qualquer carta que faça Invocação-Especial.
+fraco: É um dos decks mais difíceis do jogo. Os contratos tiram 1000 de vida por turno se você não os destruir antes.
+campo: Zero Doom Queen Machinex@p; Kepler@p; Sky King Zeus Ragnarok; Wave High King Caesar*; Deviser King Deus Machinex*; Dark Contract with the Eternal Darkness
+
+== HEROs
+faz: Heróis que se buscam o tempo todo e trocam de máscara ou se fundem conforme o problema que aparece na mesa.
+1: {Elemental HERO Stratos} busca qualquer herói. {Miracle Ejector} busca uma Magia ligada aos Heróis Elementais.
+2: {Shadow Mist} busca {Mask Change} ao entrar e outro herói ao cair no Cemitério.
+3: {Elemental HERO Sunrise} busca {Miracle Fusion}, que funde com heróis do Cemitério. Ofereça três monstros para chamar {Destiny HERO - Plasma}.
+vez: {Destiny HERO - Plasma} desliga os efeitos de todos os monstros virados para cima do oponente. {Dark Law} bane o que iria para o Cemitério dele.
+fraco: Quase todas as peças só deixam invocar heróis. Se {Destiny HERO - Plasma} sair de campo, a mesa perde a trava.
+campo: Elemental HERO Sunrise; Destiny HERO - Plasma*; Dark Law*
+
+== Melffy
+faz: Bichinhos fofos que fogem para a mão quando o oponente invoca algo, trazem amigos do Deck e voltam no fim do turno.
+1: No fim do seu turno, {Melffy Catty}, {Melffy Puppy} e {Melffy Wally} entram da mão de graça.
+2: Quando o oponente invocar um monstro, eles voltam para a mão: {Melffy Catty} busca uma Besta e {Melffy Wally} invoca dois do Deck.
+3: Com dois de Nível 2, faça {Melffy of the Forest}, que busca outra peça, ou {Joyous Melffys}, que deixa todos atacarem direto.
+vez: {Melffy of the Forest} trava e nega um monstro cada vez que um amigo foge. {Merry Melffys} devolve um monstro para a mão ao entrar.
+fraco: Os monstros têm pouco ATK, e quase tudo depende do oponente invocar. Um ataque forte antes de você se armar decide o duelo.
+campo: Melffy of the Forest*; Joyous Melffys*; Melffy Catty; Melffy Puppy; Melffy Wally; Melffy Hide-and-Seek
+
+== Memento
+faz: Bonecos de osso que você mesmo destrói para encher o Cemitério e chamar um gigante de 5000 de ATK.
+1: {Mementotlan Angwitch} busca qualquer peça. {Tatsunootoshigo} entra de graça e, destruindo um dos seus, manda vários para o Cemitério.
+2: {Mementotlan Bone Party} troca um boneco por outro do Deck, e {Shleepy} faz Fusão com o que você tiver na mão ou no campo.
+3: Com cinco nomes diferentes na mão e no Cemitério, devolva todos ao Deck e invoque {Combined Creation}.
+vez: {Creation King} destrói cartas suas e do oponente em número igual. {Combined Creation} revive um boneco quando o oponente ativa algo.
+fraco: Precisa do Cemitério cheio de nomes diferentes. Cartas que banem o Cemitério param o gigante.
+campo: Mementomictlan=; Combined Creation*; Creation King*; Mementotlan Angwitch
+
+== Stun
+faz: Em vez de fazer combo, este deck limita quantos efeitos o oponente pode usar e vence com poucas cartas em campo.
+1: Baixe {Inspector Boarder} com o campo vazio. Só dá para ativar monstros conforme os tipos de carta que estiverem em campo.
+2: {Angelechy Problem} coloca {Angelechy Bastion} como Magia. Ele traz {Angelechy Shatranga} para o lado dele, que busca uma Armadilha.
+3: Compre cartas com {Pot of Desires} e {Traptantalizing Tune} e responda uma jogada de cada vez.
+vez: {Angelechy Shatranga} deixa o oponente tentar no máximo 5 efeitos de monstro por turno. {Angelechy Disturbance} nega cartas vizinhas.
+fraco: Não tem reação rápida. Se o oponente destruir {Inspector Boarder}, é difícil virar a mesa.
+campo: Angelechy Problem; Inspector Boarder*; Angelechy Bastion@s1; Angelechy Shatranga@s2; [Angelechy Disturbance]
+
+== Tellarknight
+faz: Cavaleiros-estrela fazem um Xyz por cima do outro até um dragão que devolve vários monstros para o Deck.
+1: {Tellarknight Cygnian} busca um cavaleiro, {Constellar Castor} chama outro do Deck e {Tellarknight Lyran} entra quando você invoca um deles.
+2: Junte monstros de Nível 4 em {Tellarknight Constellar Caduceus}, que recupera duas cartas e copia o efeito de um cavaleiro.
+3: Com {Constellar Tellarknights}, transforme um Xyz em outro de Classe diferente e termine em {Exstellarknight}.
+vez: {Exstellarknight} retira materiais e embaralha no Deck o mesmo número de monstros do oponente. {Constellar Diamond} nega monstros de TREVAS.
+fraco: Depende de duas ou três invocações seguidas. Negar {Tellarknight Cygnian} ou {Constellar Castor} costuma encurtar o turno.
+campo: Constellar Tellarknights; Exstellarknight*; Constellar Diamond*
+
+== Tenpai Dragon
+faz: Dragões de FOGO que fazem Sincro no meio da batalha para atacar várias vezes e vencer num único turno.
+1: {Sangen Summoning} busca um dragão e deixa os seus imunes a efeitos ativados do oponente na Fase Principal 1.
+2: {Paidra} busca uma Magia do tema. Entre na batalha: {Chundra} chama outro dragão do Deck assim que alguém luta.
+3: Ainda na batalha, faça {Sangenpai Bident Dragion}, que revive um dragão, e depois {Trident Dragion}, que destrói cartas suas para atacar mais vezes.
+vez: {Sangenpai Transcendent Dragion} impede o oponente de ativar cartas na Fase de Batalha e obriga todos os monstros dele a atacar.
+fraco: Foi feito para jogar em segundo. Se o oponente sobreviver ao primeiro ataque ou pular a batalha, faltam defesas.
+campo: Sangen Summoning; Paidra; Sangenpai Transcendent Dragion*; Trident Dragion*
+
+== Trirealm Rift
+faz: Bane o próprio Deck virado para baixo e tira de lá monstros cada vez maiores para trocar com a mão.
+1: {Trirealm Rift Hollows} entra com o campo vazio e recupera até dois monstros que você baniu virados para baixo.
+2: {Vilvortex} e {Delectation} banem mais cartas. {Delectation} ainda troca um monstro pequeno por um grande que esteja banido.
+3: Quanto mais cartas banidas, mais forte fica {Trirealm Rift Darkness}: com 10 não cai em batalha e com 20 destrói uma carta por turno.
+vez: {Trirealm Rift Havocs} nega um monstro do mesmo Atributo de um banido seu, e {Savage Storms} embaralha outro no Deck. {Gorging Gorge} protege a mesa.
+fraco: Seu Deck acaba rápido. Se o duelo se alongar sem {Trirealm Rift Darkness}, você pode ficar sem cartas para comprar.
+campo: Vilvortex; Delectation; Trirealm Rift Darkness*; Gorging Gorge*; Savage Storms; Trirealm Rift Havocs; [Verdict]
+
+== Azamina
+faz: Paga com cartas do Espólio do Pecado para trazer Fusões direto do Deck Adicional, sem precisar dos monstros.
+1: {Hallowed Azamina} e {Azamina Debtors} mostram uma Fusão, mandam uma carta do tema para cada 4 Níveis dela e a invocam.
+2: Comece por {Azamina Mu Rcielago}, que busca outra peça, e use {Deception of the Sinful Spoils} para trocar um monstro por mais uma busca.
+3: {Azamina Moa Regina} revive uma Ilusão. Com uma Fusão e uma Sincro, {Saint Azamina} abre caminho para {Azamina=}.
+vez: {Azamina Moa Regina} destrói até duas cartas quando outra carta do tema é ativada. {Azamina Ilia Silvia} se oferece para negar um efeito.
+fraco: Sem cartas do Espólio na mão, as Fusões não saem. Quase não há monstros no Deck Principal para defender você.
+campo: Deception of the Sinful Spoils; Azamina Ilia Silvia; Azamina Moa Regina*; Azamina Mu Rcielago; [Morrian]
+
+== Earth Machine
+faz: Trens e máquinas pesadas de TERRA colocam dois monstros de Nível 10 em campo e montam canhões de até 5000 de ATK.
+1: {Night Train} se descarta para buscar o campo {Revolving Switchyard} e depois volta do Cemitério junto com outra máquina.
+2: {Exceptional Schedule} busca {Urgent Schedule}, que invoca duas máquinas do Deck se o oponente tiver mais monstros.
+3: Com dois de Nível 10, faça {Gustav Max}, que tira 2000 pontos de vida, e troque por {Gustav Rocket} ou {Juggernaut Liebe}.
+vez: {Gustav Rocket} nega um efeito de monstro, destrói a carta e tira mais 1000 de vida. {Urgent Schedule} baixada responde a uma mesa cheia.
+fraco: Tem poucas formas de interromper além de {Gustav Rocket}, que gasta um material no fim de cada turno seu.
+campo: Revolving Switchyard; Gustav Rocket*; Flying Launcher*; [Urgent Schedule]
+
+== Gem-Knights
+faz: Cavaleiros de pedras preciosas usam o Cemitério e até o Deck como material para fazer várias Fusões no mesmo turno.
+1: {Gem-Knight Nepyrim} busca qualquer carta do tema e ainda permite invocar mais um monstro.
+2: {Gem-Knight Dispersion} funde usando até dois monstros do Deck, se {Gem-Knight Fusion} já estiver no Cemitério.
+3: {Gem-Knight Phantom Quartz} busca outra carta e faz mais uma Fusão devolvendo ao Deck o que já foi usado.
+vez: {Master Diamond Dispersion} sai de campo e coloca até três Gemas no lugar. {Gem-Knight Hollowcore} se bane do Cemitério para negar um efeito.
+fraco: Os combos são longos e dependem de buscar {Gem-Knight Fusion}. Banir o Cemitério tira o material das Fusões.
+campo: Gem-Knight Phantom Quartz; Master Diamond Dispersion*; Lady Rose Diamond*; Gem-Knight Seraphinite
+
+== Phantom Knights Orcust
+faz: Junta os cavaleiros fantasmas e as máquinas Orcust: os dois grupos jogam a partir do Cemitério e se alimentam.
+1: {Doomed Soleret} entra com o campo vazio e baixa uma Armadilha. {Girsu, the Orcust Mekk-Knight=} manda uma Orcust do Deck para o Cemitério.
+2: Bane {Harp Horror} para invocar outra Orcust e os cavaleiros do Cemitério para buscar Magias, Armadilhas e monstros.
+3: {Galatea, the Orcust Automaton=} baixa {Orcust Crescendo}, e {Rank-Up-Magic Requiem} leva ao {Dark Requiem Xyz Dragon}.
+vez: {Orcust Crescendo} nega e bane qualquer ativação, {Dark Requiem Xyz Dragon} nega um monstro e {Fog Blade} trava outro.
+fraco: Duas estratégias dividem o mesmo Cemitério. Se ele for banido, as duas param ao mesmo tempo.
+campo: Galatea, the Orcust Automaton; Dark Requiem Xyz Dragon*; [Orcust Crescendo]; [Fog Blade]
+
+== Pumpking Zombies
+faz: Mortos-vivos usam Chamado dos Condenados para voltar do Cemitério e montar Xyz que devolvem e roubam cartas do oponente.
+1: Mostre {Pumpking the King of Grave Ghosts} da mão para baixar {Call of the Haunted} do Deck, que já pode ser usada neste turno.
+2: Reviva {Pumpking the King of Grave Ghosts}: ele traz outro Zumbi de Nível 6. {Hubrow} manda mais um para o Cemitério.
+3: Com dois Zumbis de Nível 6, faça {Pumpking the Great Ghost King}, que busca uma peça e devolve até duas cartas para a mão.
+vez: {The Undying Legion} prende um monstro do oponente como material. {Samuel} revive um Zumbi e nega outro monstro.
+fraco: Depende de {Call of the Haunted} em campo. Destruir essa Armadilha derruba o monstro junto e abre a defesa.
+campo: Call of the Haunted; Pumpking the Great Ghost King*; The Undying Legion*; Samuel; [Vortex of Time]
+
+== White Forest Azamina
+faz: Bruxas pagam os efeitos com Magias e Armadilhas, que voltam sozinhas para o campo, e sobem numa escada de Sincros.
+1: {Elzette of} entra descartando uma Magia e busca outra peça. {Silvy} busca uma Magia ou Armadilha da floresta.
+2: Junte Reguladores em {Rciela, Sinister Soul}, que busca mais uma carta e protege as suas Sincros de efeitos.
+3: Termine em {Diabell, Queen}. {Elzette, Azamina} ainda permite fazer uma Fusão Azamina no caminho.
+vez: {Diabell, Queen} paga uma Magia ou Armadilha e traz uma Sincro Reguladora. {Silvera} vira para baixo todos os monstros do oponente.
+fraco: Cada efeito gasta uma Magia ou Armadilha. Sem elas na mão, a escada de Sincros para no meio.
+campo: Witch of the White Forest; Diabell, Queen*; Rciela, Sinister Soul; [Sinful Spoils of the White Forest]
+
+== Zenet
+faz: Monstros Normais do Deck viram oferenda para um Ritual de 5000 de ATK que ignora efeitos e vira a mesa para baixo.
+1: {Zenet Per Aarkh} busca um Zenet, e {Zenet-Nakhte Sphinx} pode se descartar para buscar qualquer outra carta do tema.
+2: {Return Journey} mostra Monstros Normais do Deck e invoca uma Fusão sem efeito, como {Skull Knight}, ou um Zenet.
+3: {Pere-Zenet Em Heru} faz o Ritual usando Monstros Normais do próprio Deck e ainda equipa um deles no Ritual.
+vez: {Zenet-Nakhte Sphinx} manda um Monstro Normal para o Cemitério e vira para baixo todos os monstros do oponente.
+fraco: Os Monstros Normais atrapalham quando vêm na mão. Sem uma carta equipada, o Ritual perde a proteção.
+campo: Pere-Zenet Em Heru; Zenet-Nakhte Sphinx*; Skull Knight
+
+== Banquet FTK
+faz: Bane o Deck Adicional do oponente por um instante e tira 300 pontos de vida por carta banida, para vencer sem atacar.
+1: {Lilith} oferece um monstro de TREVAS e coloca uma Armadilha do Deck no campo. {Trap Trick} e {Trap Holic} colocam outras.
+2: Ative {Banquet of Millions} para banir cartas do seu Deck Adicional e a mesma quantidade do oponente.
+3: Com as cartas banidas, ative {D.D. Dynamite}: são 300 de dano para cada uma. Duas ou três ativações acabam com o duelo.
+vez: Não há negações. {Paleozoic Marrella} manda Armadilhas para o Cemitério, e as Armadilhas baixadas esperam a hora certa.
+fraco: É uma aposta: se faltar uma peça ou o oponente negar {Banquet of Millions}, o deck não tem outro jeito de ganhar.
+campo: Lilith*; [Banquet of Millions]; [D.D. Dynamite]; [Trap Holic]
+
+== Dogmatika
+faz: Uma igreja contra o Deck Adicional: manda os seus monstros de lá para o Cemitério e castiga quem usa os dele.
+1: {Nadir Servant} manda um monstro do Deck Adicional para o Cemitério e busca um Dogmatika.
+2: O monstro enviado também trabalha: {Titaniklad} e {Devours the Dogma} buscam outra carta no fim do turno.
+3: {Dogmatika Ecclesia} entra de graça se houver um monstro do Deck Adicional em campo e busca mais uma peça.
+vez: {Fleurdelis, the Knighted} entra na hora e nega um monstro. {Dogmatika Punishment} destrói outro mandando um seu para o Cemitério.
+fraco: Você quase não pode usar o próprio Deck Adicional, e contra decks que também não usam o deles várias cartas perdem força.
+campo: Dogmatika Ecclesia; Fleurdelis, the Knighted*; [Dogmatika Punishment]; [Quadogmatika Beast]
+
+== Dragon Ruler
+faz: Dragões elementais entram banindo outros dragões, e cada um banido busca o próximo. O Cemitério vira uma segunda mão.
+1: {Spectral} descarta um dragão e busca dois Soberanos. Os pequenos, como {Burner}, chamam o grande direto do Deck.
+2: Bane dois dragões da mão ou do Cemitério para invocar {Blaster}, {Tempest}, {Tidal} ou {Redox}. Os banidos buscam outros.
+3: Dois de Nível 7 fazem {Chasma}, que copia o efeito de um Soberano do Deck, ou {Eclipse, Dragon Ruler}, que traz mais um.
+vez: {Chasma} manda um Soberano do Deck para o Cemitério e copia o efeito dele, como destruir uma carta usando {Blaster}.
+fraco: Os Soberanos voltam para a mão no fim do turno do oponente. Impedir você de banir cartas para o deck inteiro.
+campo: Chasma*; Eclipse, Dragon Ruler*; Blaster
+
+== Exosister
+faz: Irmãs caçadoras viram Xyz de graça toda vez que uma carta sai do Cemitério e banem o que encontram.
+1: {Exosister Martha} entra com o campo vazio e traz {Exosister Elis} do Deck. {Exosister Pax} busca qualquer outra irmã.
+2: Com duas de Nível 4, faça {Exosister Mikailis}, que bane uma carta do oponente e busca uma Armadilha.
+3: Dois Xyz formam {Exosisters Magnifica}, que ataca duas vezes e bane uma carta por turno.
+vez: {Exosisters Magnifica} bane uma carta e pode voltar a ser outra irmã. {Exosister Karmael} troca o efeito do oponente por outro bem mais fraco.
+fraco: Brilha contra decks que usam o Cemitério. Contra quem não usa, as irmãs reagem menos.
+campo: Exosister Betrayal; Exosisters Magnifica*; Exosister Karmael; [Exosister Returnia]
+
+== Fiendsmith Control
+faz: Demônios de LUZ equipam Links neles mesmos enquanto pistoleiros usam Magias e Armadilhas direto da mão em qualquer turno.
+1: {Fiendsmith Engraver} se descarta para buscar {Fiendsmith's Tract}, que busca outro Demônio de LUZ.
+2: {Fiendsmith's Requiem} traz {Lacrima the Crimson Tears}, que manda uma peça para o Cemitério, e {Fiendsmith's Sequence} faz Fusão com o que está lá.
+3: {Mastermind Caspar} coloca um pistoleiro em campo. Agora as cartas do Mosquete saem direto da mão.
+vez: {Fiendsmith's Desirae} nega cartas conforme os Links equipados. {Last Stand} nega uma Magia ou Armadilha e {Desperado} destrói uma carta.
+fraco: São muitas peças diferentes. Banir {Fiendsmith Engraver} do Cemitério corta metade do deck.
+campo: Mastermind Caspar; Fiendsmith's Desirae*; Magical Musketeer Starfire; [Last Stand]; [Desperado]
+
+== K9
+faz: Uma unidade policial de cães de Nível 5 que fica mais forte sempre que o oponente ativa monstros da mão ou do Cemitério.
+1: {A Case for K9} busca um cão. {K9-04} entra sem Tributo e chama outro K9 do Deck.
+2: Com dois de Nível 5, faça {K9-17 "Ripper"}, que busca mais uma carta e já fica pronto para negar.
+3: Use {K9-X Forced Release} ou {Release Restraint} para transformar um Xyz em {Werewolf} sem precisar de Nível 9.
+vez: {K9-17 "Ripper"} nega um monstro ativado na mão ou no Cemitério. {Werewolf} olha a mão do oponente e bane uma carta até o fim do turno.
+fraco: Contra quem não ativa monstros da mão ou do Cemitério, vários efeitos ficam parados.
+campo: A Case for K9; Werewolf*; K9-17 "Ripper"*; K9-66b Lantern; [K9-X Forced Release]
+
+== Kashtira
+faz: Invasores que banem cartas viradas para baixo, trancam zonas do campo e impedem o oponente de usar o Cemitério.
+1: {Kashtira Unicorn} ou {Kashtira Ogre} entra com o campo vazio e busca uma Magia ou Armadilha. {Wraitsoth} busca outro monstro.
+2: {Kashtiratheosis} traz mais um do Deck. Dois de Nível 7 formam {Shangri-Ira}, que chama outro Kashtira em toda Fase de Apoio.
+3: Depois que {Shangri-Ira} ativar um efeito, um único Kashtira vira {Arise-Heart}.
+vez: {Arise-Heart} bane tudo que iria para o Cemitério e tira uma carta do campo. {Shangri-Ira} tranca uma zona a cada carta banida virada para baixo.
+fraco: Os monstros grandes precisam do campo vazio para entrar. Se o primeiro for parado, a mão pode travar.
+campo: Wraitsoth; Kashtira Birth; Shangri-Ira*; Arise-Heart*; Kashtira Unicorn; [Kashtira Big Bang]
+
+== Kewl Tune
+faz: Uma banda só de Reguladores: todos os materiais e todas as Sincros são Reguladores, e a música continua no turno do oponente.
+1: {Kewl Tune Cue} chama outro Regulador do Deck. {Kewl Tune Mix} e {Kewl Tune Reco} se buscam.
+2: Um Regulador da mão também serve de material. {Track Maker} busca qualquer carta do tema ao chegar.
+3: {Kewl Tune Synchro} busca uma carta e já faz a próxima Sincro. Suba até {Loudness War} e {Kewl Tune B2B}.
+vez: {Loudness War} repete o efeito de uma peça do Cemitério quando o oponente ativa algo. {Kewl Tune Clip} faz uma Sincro no turno dele.
+fraco: Você só invoca Reguladores na maior parte do turno. Limpar o Cemitério tira a força de {Loudness War}.
+campo: JJ; Loudness War*; Kewl Tune B2B*; Kewl Tune Remix
+
+== Marincess
+faz: Sereias do mar sobem de Link em Link e vestem as anteriores como equipamento, ficando enormes e difíceis de atingir.
+1: {Marincess Blue Tang} manda uma sereia para o Cemitério, e {Marincess Azuri} invoca outra direto do Deck.
+2: {Marincess Sea Angel} busca uma Magia, e {Marincess Coral Anemone} revive um monstro pequeno para continuar os Links.
+3: Com {Marincess Battle Ocean} em campo, o Link grande recebe até três sereias do Cemitério como equipamento e ganha ATK por cada uma.
+vez: {Aqua Argonaut} solta uma sereia equipada e nega uma Magia ou Armadilha. {Marincess Wave} nega um monstro e pode ser usada da mão.
+fraco: Precisa de {Marincess Battle Ocean}. Sem o campo, os Links ficam com pouco ATK e sem proteção.
+campo: Marincess Battle Ocean; Marincess Reef Lagoon; Aqua Argonaut*; Aqua Leviathan*; [Marincess Wave]
+
+== Monarchs
+faz: Oferece monstros pequenos como Tributo para chamar reis que removem cartas ao chegar, quase sem usar o Deck Adicional.
+1: {Edea} traz {Tessera} ou {Eidos the Underworld Squire} do Deck, e eles permitem mais uma Invocação-Tributo.
+2: {Pantheism} compra cartas e busca Magias do tema. {Eidos the Underworld Monarch} busca um rei grande ao chegar.
+3: Ofereça um rei para chamar outro maior: {Erebus} embaralha uma carta do oponente no Deck, e {Zaborg the Mega Monarch} destrói um monstro.
+vez: Reage pouco. {The Prime Monarch} vira um monstro para se defender e {Erebus} recupera um rei do Cemitério para o próximo turno.
+fraco: Faz poucas jogadas no turno do oponente. Se o Tributo for negado, você perde o monstro oferecido e o rei.
+campo: The Prime Monarch; Erebus*; Eidos the Underworld Monarch; [Stormforth]
+
+== Railway
+faz: Trens de Nível 10 saem do Deck e do Cemitério aos pares para virar canhões que tiram milhares de pontos de vida.
+1: {Night Train} busca {Revolving Switchyard} e volta do Cemitério com outra máquina de TERRA.
+2: {Exceptional Schedule} busca {Urgent Schedule}, que traz duas máquinas de TERRA do Deck quando o oponente tem mais monstros. {Scrap Recycler} manda um trem ao Cemitério.
+3: Dois trens de Nível 10 viram {Gustav Max}, que tira 2000 de vida, e ele sobe para {Juggernaut Liebe} ou {Gustav Rocket}.
+vez: {Gustav Rocket} nega um efeito de monstro e tira 1000 de vida. {Super Dora} deixa um monstro seu imune a efeitos até o fim do turno.
+fraco: O plano é atacar com tudo. Se o oponente aguentar o primeiro turno forte, faltam cartas para repetir.
+campo: Revolving Switchyard; Gustav Rocket*; Juggernaut Liebe*; Super Dora; [Urgent Schedule]
+
+== Shaddoll
+faz: Marionetes sombrias ativam efeitos quando caem no Cemitério, então cada Fusão ainda rende mais cartas.
+1: {Lev Shaddoll Fusion} ou {Shaddoll Fusion} faz a primeira Fusão. Se o oponente usou o Deck Adicional, dá para fundir direto do seu Deck.
+2: As peças enviadas trabalham: {Squamata} manda outra, {Shaddoll Hedgehog} busca um monstro e {Shaddoll Beast} compra uma carta.
+3: Escolha a Fusão pelo Atributo: {El Shaddoll Construct} para bater, {Winda} para travar ou {Meshachrer} para dominar a mesa.
+vez: {Winda} deixa cada jogador fazer só uma Invocação-Especial por turno. {Shaddoll Schism} faz outra Fusão e tira um monstro do oponente.
+fraco: Tudo passa pelas Magias de Fusão. {Winda} também limita você, e banir o Cemitério corta os efeitos.
+campo: Lev Shaddoll Fusion; Winda*; Meshachrer*; [Shaddoll Schism]; [El Shaddoll Fusion]
+
+== Snake-Eye
+faz: Serpentinhas de FOGO de Nível 1 se buscam sem parar e colocam monstros na zona de Magias para usar depois.
+1: {Diabellstar the Black Witch} entra descartando uma carta e baixa {Original Sinful Spoils}, que traz {Snake-Eye Ash}.
+2: {Snake-Eye Ash} busca outra peça de FOGO, {Snake-Eyes Poplar} busca uma Magia e {Snake-Eye Oak} recupera do Cemitério.
+3: Troque duas cartas suas por {Flamberge} direto do Deck e deixe monstros guardados na zona de Magias.
+vez: {Flamberge} e {Divine Temple} tiram um monstro da zona de Magias e o invocam no turno do oponente.
+fraco: Quase tudo depende do primeiro monstro de Nível 1. Uma negação em {Snake-Eye Ash} encolhe muito o turno.
+campo: Divine Temple; Flamberge*; Snake-Eyes Diabellstar; Snake-Eyes Poplar@s1; [Splendor of the Winter Raven]
+
+== Voiceless Voice
+faz: Uma sacerdotisa serve sozinha de oferenda para Rituais de LUZ, que negam cartas e trazem dragões de volta para a mão.
+1: {Lo, the Prayers} coloca {Barrier of} em campo direto do Deck, e {Barrier of} busca qualquer outra carta do tema.
+2: {Saffira} descarta para mandar a Magia de Ritual ao Cemitério e buscar um monstro de Ritual.
+3: Ofereça {Lo, the Prayers} e invoque {Skull Guardian}. Ela volta do Cemitério, e ele passa de 4000 de ATK.
+vez: {Skull Guardian} nega e destrói uma ativação. {Sauravis, Dragon Sage} volta para a mão e traz outro Ritual do Deck, que nega de novo.
+fraco: Sem {Lo, the Prayers} em campo, {Skull Guardian} não nega nada.
+campo: Barrier of; Lo, the Prayers; Skull Guardian*; Sauravis, Dragon Sage; [Radiance of]

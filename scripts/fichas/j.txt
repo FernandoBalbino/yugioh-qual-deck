@@ -1,0 +1,206 @@
+== Tenyi
+faz: Espíritos de dragão entram de graça e dão força a guerreiros sem efeito, que ganham proteção total.
+1: Sem monstros de efeito na mesa, os Tenyi descem da mão de graça. Um deles vira {Monk of the Tenyi}, que não tem efeito.
+2: Com um monstro sem efeito, {Tenyi Spirit - Ashuna} se bane do Cemitério e chama outro do Deck. {Tenyi Spirit - Vishuda} devolve uma carta do oponente para a mão.
+3: Suba para {Draco Berserker of the Tenyi} ou {Baxia, Brightness of the Yang Zing}.
+vez: {Fists of the Unrivaled Tenyi} nega qualquer ativação, e {Draco Berserker of the Tenyi} bane o monstro que ativar um efeito.
+fraco: Precisa de um monstro sem efeito na mesa. Tirar {Monk of the Tenyi} desliga quase tudo.
+campo: Draco Berserker of the Tenyi*; Baxia, Brightness of the Yang Zing*; Monk of the Tenyi; Flawless Perfection of the Tenyi; [Fists of the Unrivaled Tenyi]
+
+== The Agent
+faz: Anjos com nomes de planetas enchem a mesa e abrem caminho para os Hyperion, que limpam o campo.
+1: {The Agent of Mystery - Earth} busca outro Agente. {The Sacred Waters in the Sky} coloca {The Sanctuary in the Sky} em jogo ou busca um monstro.
+2: {The Agent of Creation - Venus} paga 500 de vida por vez para chamar {Mystical Shine Ball} da mão ou do Deck.
+3: Bana um Agente para invocar {Master Hyperion}. Junte um Regulador e Fadas para {Masterflare Hyperion}.
+vez: {Masterflare Hyperion} bane uma Fada da mão ou do Cemitério e, junto, uma carta do campo quando o oponente age.
+fraco: Gasta vida e monstros do Cemitério. Banir as Fadas de lá deixa os Hyperion sem munição.
+campo: Masterflare Hyperion*; Master Hyperion*; Protector of The Agents - Moon; The Sanctuary in the Sky; [Divine Punishment]
+
+== The Weather
+faz: Pintores do clima dão poder a cada coluna da mesa: a posição da carta importa tanto quanto a carta.
+1: {The Weather Painter Snow} coloca uma tela do Deck na mesa, e {The Weather Forecast} coloca outra.
+2: Deixe os pintores na coluna da tela ou ao lado dela. {The Weather Snowy Canvas} bane o pintor para buscar uma carta.
+3: O pintor banido volta na Fase de Apoio do turno seguinte. Junte alguns em {The Weather Painter Rainbow}.
+vez: {The Weather Painter Rainbow} sai de cena para negar uma Invocação-Especial. {The Weather Rainy Canvas} devolve uma Magia ou Armadilha para a mão.
+fraco: Precisa de tempo e das colunas certas. Limpar as Magias e Armadilhas apaga as telas.
+campo: The Weather Painter Rainbow*; The Weather Painter Aurora*; The Weather Painter Snow; The Weather Forecast; The Weather Rainy Canvas; The Weather Thundery Canvas
+
+== Time Thief
+faz: Ladrões do tempo guardam cartas do próprio oponente como matéria e respondem conforme o tipo delas.
+1: {Time Thief Regulator} se oferece e chama dois do Deck. {Time Thief Winder} busca uma carta.
+2: Faça {Time Thief Redoer}: em cada Fase de Apoio, a carta do topo do Deck do oponente vira matéria dele.
+3: {Time Thief Perpetua} traz um ladrão do Cemitério e põe uma carta do seu Deck como matéria em outro Xyz.
+vez: {Time Thief Redoer} solta matérias. Monstro: ele some até o fim do turno. Magia: você compra 1 carta. Armadilha: uma carta do oponente volta ao topo do Deck.
+fraco: Cada resposta depende do tipo de matéria. Sem uma Armadilha embaixo, ele não tira nada da mesa.
+campo: Time Thief Redoer*; Time Thief Perpetua*; Time Thief Double Barrel; Time Thief Hack; [Time Thief Retrograde]
+
+== Timelord
+faz: Os Senhores do Tempo têm 0 de ataque, não são destruídos e castigam o oponente depois de cada batalha.
+1: Com a mesa vazia, invoque qualquer Timelord sem Tributo. {Time Maiden} vale por dois Tributos.
+2: Ataque sem medo. No fim da batalha, {Metaion, the Timelord} devolve os outros monstros para a mão, e {Michion, the Timelord} corta a vida do oponente pela metade.
+3: Na sua próxima Fase de Apoio ele volta ao Deck, e você invoca outro. {Sephylon, the Ultimate Timelord} entra com dez monstros no Cemitério.
+vez: {Infinite Light} chama Timelords da mão, do Deck e do Cemitério e não deixa que sejam alvo. {Lazion, the Timelord} causa 1000 de dano quando o oponente compra uma carta.
+fraco: Eles só agem depois da batalha. Negar o efeito ou tirar o Timelord antes disso estraga o plano.
+campo: Metaion, the Timelord*; Michion, the Timelord*; Lazion, the Timelord; Infinite Light
+
+== Tindangle
+faz: Criaturas geométricas se escondem, viram e formam um cão de três cabeças com até 4500 de ataque.
+1: {Tindangle Intruder} manda uma carta do tema ao Cemitério na Invocação-Normal e busca outra quando vira.
+2: {Tindangle Angel} vira e chama outro monstro escondido. {Tindangle Base Gardna} entra de graça se houver um monstro virado para baixo.
+3: Junte três em {Tindangle Acute Cerberus}. Ele ganha 3000 de ataque com três nomes diferentes no Cemitério, um deles {Tindangle Base Gardna}.
+vez: Com três Tindangle na mesa, {Euler's Circuit} impede os ataques do oponente. {Nagel's Protection} evita que eles sejam destruídos.
+fraco: Virar monstros é lento. Destruir {Euler's Circuit} abre a defesa.
+campo: Tindangle Acute Cerberus*; (Tindangle Base Gardna); [Tindangle Intruder]; Euler's Circuit; Nagel's Protection
+
+== Tistina
+faz: Um deus de cristal vira os monstros do oponente para baixo e manda o resto da mesa dele embora.
+1: {Miasma Dragon Tistina} busca outro monstro. {Fallen of the Tistina} coloca {Divine Domain Baatistina} em jogo.
+2: {Divine Domain Baatistina} manda um Tistina do Deck ao Cemitério e, se o oponente tiver três cartas, traz {Crystal God Tistina}.
+3: {Crystal God Tistina} vira os monstros para baixo e manda ao Cemitério o que ficou virado para cima. {Tistina, the Divinity that Defies Darkness} leva as cartas viradas para baixo.
+vez: Com {Crystal God Tistina} na mesa, {Demigod of the Tistina} repete a limpeza no turno do oponente. {Embrace of the Tistina} vira para baixo quem ativar um efeito.
+fraco: Tudo gira em torno de {Crystal God Tistina}. Negá-lo ou tirá-lo na hora certa salva a mesa.
+campo: Tistina, the Divinity that Defies Darkness*; Crystal God Tistina*; Demigod of the Tistina; Divine Domain Baatistina; Embrace of the Tistina
+
+== Triamid
+faz: Exploradores de pirâmides trocam a Magia de Campo no turno do oponente, e cada troca dá um prêmio.
+1: Com {Triamid Cruiser}, cada Triamid invocado deixa comprar uma carta e descartar outra. {Triamid Hunter} dá mais uma Invocação-Normal.
+2: No turno do oponente, troque a Magia de Campo por outra do Deck. {Triamid Cruiser}, ao sair, busca um monstro, e {Triamid Loading} busca uma Magia ou Armadilha.
+3: {Triamid Pulse} bane duas cartas do seu Cemitério para destruir uma carta ou trazer um monstro de pedra.
+vez: {Triamid Fortress} impede que efeitos destruam os Triamid. {Triamid Sphinx} entra da mão se um deles cair e obriga o oponente a atacá-la.
+fraco: Vive da Magia de Campo. Se ela for destruída cedo, os exploradores ficam perdidos.
+campo: Triamid Master*; Triamid Dancer; Triamid Hunter; Triamid Fortress; Triamid Loading; Triamid Pulse
+
+== True Draco
+faz: Guerreiros dragão usam Magias e Armadilhas Contínuas como Tributo, e cada uma que cai destrói algo.
+1: {Dragonic Diagram} destrói outra carta sua e busca qualquer peça. {Draco Awakening} busca um monstro.
+2: Ofereça uma carta Contínua para invocar {Ignis Heat, the True Dracowarrior}. Se for {True Draco Apocalypse}, um monstro é destruído.
+3: {True Draco Heritage} compra uma carta para cada tipo de carta que você mandou ao Cemitério. Suba para {Master Peace, the True Dracoslaying King}.
+vez: {Master Peace, the True Dracoslaying King} destrói uma carta por turno e ignora os tipos de carta usados no Tributo. {Majesty Maiden, the True Dracocaster} busca um monstro quando o oponente age.
+fraco: Sem cartas Contínuas não há Tributo. Bani-las em vez de destruir corta o combustível.
+campo: Master Peace, the True Dracoslaying King*; Ignis Heat, the True Dracowarrior*; Majesty Maiden, the True Dracocaster; Dragonic Diagram; True Draco Heritage; True King's Return
+
+== U.A.
+faz: Um time de superatletas faz substituições o tempo todo: um volta para a mão e outro entra no lugar.
+1: {U.A. Stadium} busca um jogador quando você faz a Invocação-Normal de outro.
+2: Devolva {U.A. Midfielder} para a mão e desça {U.A. Dreadnought Dunker} sem Tributo. {U.A. Player Manager} entra junto e destrói uma carta.
+3: Ataque com {U.A. Dreadnought Dunker}: ele passa pela defesa e destrói uma carta quando causa dano.
+vez: {U.A. Perfect Ace} descarta uma carta para negar qualquer ativação. {U.A. Midfielder} troca os jogadores também no turno do oponente.
+fraco: Precisa de um atleta na mesa para trocar. Parar a primeira invocação deixa o time no banco.
+campo: U.A. Perfect Ace*; U.A. Dreadnought Dunker*; U.A. Player Manager; U.A. Stadium; [U.A. Penalty Box]
+
+== Ursarctic
+faz: Ursos das estrelas usam a diferença entre os Níveis, e não a soma, para chamar as constelações.
+1: {Ursarctic Mikpolar} oferece outro monstro grande da mão, entra e busca um urso. {Ursarctic Departure} busca dois.
+2: Um nível 8 e um nível 7 têm diferença 1: chega {Ursarctic Polari}, que ativa {Ursarctic Big Dipper} do Deck.
+3: Um Regulador de nível 8 e {Ursarctic Polari} têm diferença 7: chega {Ursarctic Grand Chariot}, que destrói duas cartas, ou {Ursarctic Septentrion}.
+vez: {Ursarctic Septentrion} desliga os monstros sem Nível do Deck Adicional, como Xyz e Link. Os ursos também entram da mão no turno do oponente.
+fraco: Cada urso custa outra carta da mão, e depois dele você só invoca monstros com Nível naquele turno.
+campo: Ursarctic Septentrion*; Ursarctic Grand Chariot*; Ursarctic Megapolar; Ursarctic Big Dipper; Ursarctic Radiation
+
+== Valkyrie
+faz: Valquírias chegam em grupo, uma chamando a outra, e enfraquecem o exército do oponente.
+1: {Valkyrie Dritte} busca uma carta. {Valkyrie Sechste}, por Invocação-Especial, chama outra do Deck.
+2: {Valkyrie Sigrun} troca uma Magia ou Armadilha sua pela própria entrada e traz mais uma da mão ou do Cemitério.
+3: {Valkyrie Zweite} destrói um monstro ao chegar, e {Valkyrie Erda} tira 1000 de ataque dos monstros do oponente.
+vez: {Goddess Urd's Verdict} impede que elas sejam alvo dos efeitos do oponente. {Valkyrie Brunhilde} evita que caiam em batalha.
+fraco: Quase não nega nada. Parar {Valkyrie Sechste} ou {Valkyrie Sigrun} acaba com a fila.
+campo: Valkyrie Sigrun*; Valkyrie Erda*; Valkyrie Brunhilde; Valkyrie Zweite; Goddess Urd's Verdict
+
+== Vampire
+faz: Vampiros pagam com a própria vida para voltar do Cemitério e roubar os monstros do oponente.
+1: {Vampire Ghost} manda um vampiro ao Cemitério e busca outro. {Vampire Familiar} paga 500 de vida e também busca.
+2: {Vampire's Domain} dá mais uma Invocação-Normal. {Vampire Scarlet Scourge} traz outro do Cemitério por 1000 de vida.
+3: {Vampire Fascinator} rouba um monstro do Cemitério do oponente, e {Vampire Sucker} compra uma carta quando um zumbi volta.
+vez: {Vampire Domination} nega qualquer ativação. {Dhampir Vampire Sheridan} toma para você um monstro do oponente que cair.
+fraco: Tudo custa vida. Um oponente agressivo aproveita os pontos que você já gastou.
+campo: Dhampir Vampire Sheridan*; Crimson Knight Vampire Bram*; Vampire Fascinator; Vampire's Domain; [Vampire Domination]
+
+== Venom
+faz: Cobras envenenam os monstros até eles caírem, enquanto uma deusa serpente quase imune se prepara.
+1: {Snake Rain} manda quatro répteis do Deck ao Cemitério. Cada um dá 500 de ataque a {Vennominon the King of Poisonous Snakes}.
+2: {Venom Swamp} põe veneno em todos os outros monstros no fim de cada turno: menos 500 de ataque por marcador.
+3: Quando um efeito destrói {Vennominon the King of Poisonous Snakes}, {Rise of the Snake Deity} chama {Vennominaga the Deity of Poisonous Snakes}.
+vez: {Vennominaga the Deity of Poisonous Snakes} ignora os efeitos das outras cartas. {Ambush Fangs} nega um ataque, e {Snake Deity's Command} nega uma Magia.
+fraco: A força vem dos répteis no Cemitério. Se eles forem banidos, a deusa fica com 0 de ataque.
+campo: Vennominaga the Deity of Poisonous Snakes*; Venom Boa; Venom Serpent; Venom Swamp; [Snake Deity's Command]; [Ambush Fangs]
+
+== Virtual World
+faz: Uma cidade virtual joga sempre com três tipos de carta: um vai ao Cemitério e outro vem para a mão.
+1: Escolha uma carta do tema na mesa: {Virtual World Mai-Hime - Lulu} manda outro tipo do Deck ao Cemitério, entra e busca o terceiro tipo.
+2: {Virtual World City - Kauwloon} coloca um portal em jogo, e {Virtual World Gate - Qinglong} desliga um monstro.
+3: Dois de nível 6 fazem {Virtual World Phoenix - Fanfan}, que bane duas cartas. Níveis 3 e 6 fazem {Virtual World Kyubi - Shenshen}.
+vez: Com {Virtual World Kyubi - Shenshen}, tudo o que iria do campo ao Cemitério é banido. {Virtual World Gate - Chuche} destrói uma carta.
+fraco: Precisa de uma carta do tema já na mesa. Negar a primeira deixa a mão parada.
+campo: Virtual World Kyubi - Shenshen*; Virtual World Phoenix - Fanfan*; Virtual World Beast - Jiujiu; Virtual World Gate - Qinglong; Virtual World Gate - Chuche
+
+== Vylon
+faz: Anjos de metal viram equipamentos quando caem, e os gigantes gastam essas peças para destruir e negar.
+1: Use {Vylon Prism} ou {Vylon Stella} em um Sincro: por 500 de vida, eles se equipam em um monstro seu.
+2: {Vylon Cube} busca uma Magia de Equipamento. {Vylon Hept} e {Vylon Polytope} trazem equipamentos de volta como monstros.
+3: Faça {Vylon Epsilon}, que gasta um equipamento para destruir um monstro, e suba até {Vylon Omega}.
+vez: {Vylon Omega} gasta um equipamento para negar um efeito de monstro e destruir quem ativou.
+fraco: Sem equipamentos, os gigantes ficam sem resposta. Também pede vários Reguladores na mesma jogada.
+campo: Vylon Omega*; Vylon Epsilon*; Vylon Alpha; Vylon Element; Vylon Segment
+
+== War Rock
+faz: Guerreiros de TERRA fazem tudo durante a batalha e saem dela cada vez mais fortes.
+1: {War Rock Mountain} busca um guerreiro. {War Rock Gactos} entra de graça quando você faz uma Invocação-Normal.
+2: Ataque: {War Rock Fortia} busca uma carta depois do dano e dá 200 de ataque ao time.
+3: {War Rock Skyler} traz um guerreiro de volta no meio da batalha. {War Rock Meteoragon} ataca dois monstros, e {War Rock Bashileos} ataca direto.
+vez: Se um efeito do oponente mandar {War Rock Fortia} ou {War Rock Gactos} ao Cemitério, um guerreiro grande chega do Deck. {War Rock Dignity} nega um monstro.
+fraco: Quase nada acontece fora da batalha. Quem impede ataques trava o clã.
+campo: War Rock Meteoragon*; War Rock Bashileos*; War Rock Skyler; War Rock Mountain; War Rock Medium; [War Rock Dignity]
+
+== Watt
+faz: Bichinhos elétricos atacam direto todo turno e vão tirando as cartas da mão do oponente.
+1: {Wattcobra} ataca direto e busca outro Watt. {Wattrain} busca várias cartas de uma vez.
+2: {Wattkingdom} chama um Watt do Deck. {Wattsychic Fighting Porter} invoca dois monstros pequenos da mão.
+3: Faça {Wattchimera}, que ataca direto e devolve uma carta da mão do oponente ao topo do Deck dele.
+vez: Se o oponente destruir {Wattfox}, ele não invoca nem ativa mais nada naquele turno. {Solemn Judgment} segura o resto.
+fraco: Os monstros têm pouco ataque. Uma mesa forte passa por cima deles em um turno.
+campo: Wattchimera*; Watthydra*; Wattfox; Wattkingdom; [Solemn Judgment]
+
+== Wind-Up
+faz: Brinquedos de corda têm um truque cada um, e um truque puxa o próximo até encher a mesa.
+1: {Wind-Up Magician} chama outro brinquedo do Deck quando um truque é usado. {Wind-Up Shark} entra de graça ao lado de outro.
+2: {Wind-Up Factory} busca um brinquedo por turno. Dois de nível 3 fazem {Wind-Up Carrier Zenmaity}, que traz mais um.
+3: Dois de nível 5 fazem {Wind-Up Arsenal Zenmaioh}, que destrói duas cartas viradas para baixo.
+vez: {Wind-Up Rabbit} tira um brinquedo de campo para salvá-lo, {Wind-Up Knight} nega um ataque e {Wind-Up Zenmaines} gasta uma matéria para não cair.
+fraco: A maioria dos truques só funciona uma vez. Negar {Wind-Up Magician} acaba com a corda.
+campo: Wind-Up Arsenal Zenmaioh*; Wind-Up Carrier Zenmaity*; Wind-Up Zenmaines; Wind-Up Factory; Zenmaiday
+
+== World Chalice
+faz: Jovens aventureiros sobem de Link em Link, e cada um que sai chama outro da mão.
+1: {Unexpected Dai} traz um monstro comum do Deck. {Lee the World Chalice Fairy} busca outra peça.
+2: O monstro comum vira {Imduk the World Chalice Dragon}, que dá mais uma Invocação-Normal e, ao sair, chama outro da mão.
+3: Faça {Auram the World Chalice Blademaster} e suba para {Ningirsu the World Chalice Warrior}, que compra cartas e manda uma de cada lado ao Cemitério.
+vez: {World Legacy - "World Chalice"} se oferece e manda embora os monstros que vieram do Deck Adicional. {Ib the World Chalice Priestess}, ligada a outro monstro, não cai.
+fraco: Os Links dependem da posição e das cartas na mão. Parar {Imduk the World Chalice Dragon} trava a subida.
+campo: Ningirsu the World Chalice Warrior*; Auram the World Chalice Blademaster*; (World Legacy - "World Chalice"); World Legacy Discovery
+
+== X-Saber
+faz: Espadachins de TERRA enchem a mesa em um turno e arrancam cartas da mão do oponente.
+1: {XX-Saber Boggart Knight} invoca outro da mão. Com dois X-Saber na mesa, {XX-Saber Faultroll} entra de graça e traz um do Cemitério.
+2: {X-Saber Pellina} se troca por dois do Deck. {XX-Saber Darksoul} busca outro no fim do turno.
+3: {X-Saber Gottoms} busca uma Magia ou Armadilha e descarta cartas do oponente. {XX-Saber Hyunlei} destrói até três Magias e Armadilhas.
+vez: {Commander Souza, Swordmaster} oferece um X-Saber para destruir uma carta quando o oponente age. {Saber Hole} nega uma invocação.
+fraco: Precisa de vários monstros na mesa. Uma limpeza total no começo tira o ritmo.
+campo: Commander Souza, Swordmaster*; X-Saber Gottoms*; XX-Saber Faultroll; Saber Combination; [Saber Hole]
+
+== Yang Zing
+faz: Dragões chineses gostam de cair: cada um destruído chama outro do Deck, até no turno do oponente.
+1: Invoque um Yang Zing e deixe que ele seja destruído: outro chega do Deck. {Yang Zing Path} devolve três ao Deck e compra duas cartas.
+2: No turno do oponente, os dragões na mesa fazem um Sincro na hora, e o Atributo de cada um dá um bônus.
+3: {Baxia, Brightness of the Yang Zing} embaralha no Deck uma carta do campo para cada Atributo usado. {Denglong, First of the Yang Zing} busca qualquer carta do tema.
+vez: {Chaofeng, Phantom of the Yang Zing} trava os monstros dos Atributos usados no Sincro. {Nine Pillars of Yang Zing} nega qualquer ativação.
+fraco: Os dragões só se repõem quando são destruídos. Bani-los ou devolvê-los para a mão quebra a corrente.
+campo: Chaofeng, Phantom of the Yang Zing*; Baxia, Brightness of the Yang Zing*; Bi'an, Earth of the Yang Zing; Yang Zing Creation; [Nine Pillars of Yang Zing]
+
+== Yosenju
+faz: Espíritos do vento atacam em sequência, devolvem as cartas do oponente e voltam para a mão no fim do turno.
+1: {Yosenju Kama 1}, {Yosenju Kama 2} e {Yosenju Kama 3} se invocam em fila, um chamando o outro da mão.
+2: {Yosenju Kama 1} devolve uma carta do oponente para a mão, e {Yosenju Misak} destrói quem não for de VENTO.
+3: {Yosenju Shinchu R} e {Yosenju Shinchu L} nas escalas abrem a Invocação-Pêndulo de {Mayosenju Daibak}, que devolve duas cartas.
+vez: {Yosenjus' Secret Move} nega qualquer ativação. Com a mesa vazia, {Yosenjus' Sword Sting} devolve até duas cartas do oponente.
+fraco: No fim do turno a mesa esvazia, e o deck depende da Invocação-Normal.
+campo: Mayosenju Daibak*; Yosenju Kama 1*; Yosenju Shinchu R@p; Yosenju Shinchu L@p; Yosen Training Grounds; [Yosenjus' Secret Move]

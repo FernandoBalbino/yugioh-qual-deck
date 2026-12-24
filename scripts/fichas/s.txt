@@ -1,0 +1,395 @@
+== Chaos Ritual
+faz: Rituais do Caos trazem o Soldado do Lustro Negro e o Mago Negro do Caos junto de {Black Chaos=}, que bane duas cartas por turno.
+1: {Ragged Records} busca o monstro que o Ritual menciona. {Griffoh} vale como Tributo inteiro para um Ritual de Nível 8.
+2: {Light and Darkness Ritual} oferece monstros ou bane do Cemitério para fazer o Ritual, e depois volta para a mão.
+3: Devolva um Ritual ao Deck para invocar {Black Chaos=} e bana duas cartas do oponente.
+vez: {Mind Shuffle} devolve um monstro grande para a mão e chama outro no lugar quando o oponente age. {Griffoh} baixa uma Armadilha do Deck.
+fraco: Precisa de uma Magia de Ritual no Cemitério para {Black Chaos=} ficar imune. Limpar o Cemitério abre a defesa.
+campo: Soldier of Light and Darkness*; Magician of Dark Chaos*; Black Chaos=; Mind Shuffle
+
+== Chaos Ritual Pile
+faz: O núcleo dos Rituais do Caos recheado de boas cartas avulsas, para sempre ter um plano diferente na mão.
+1: {Ragged Records} busca a peça do Ritual. {Celtic Mystic} mostra a mão para comprar três cartas e descartar duas.
+2: {Light and Darkness Ritual} usa a mão, o campo ou o Cemitério, e {Griffoh} paga o Ritual sozinho.
+3: Devolva um Ritual ao Deck para trazer {Black Chaos=} e bana duas cartas do oponente.
+vez: {Mind Shuffle} busca um monstro do Caos e troca um chefe por outro no meio da jogada do oponente.
+fraco: Com tantas cartas soltas, algumas mãos não combinam. Sem o Ritual cedo, falta defesa.
+campo: Soldier of Light and Darkness*; Magician of Dark Chaos*; Black Chaos=; Mind Shuffle
+
+== Azamina Chaos Ritual
+faz: Rituais do Caos com um caminho extra: cartas do Espólio do Pecado viram Fusões que negam e buscam.
+1: {Ragged Records} busca a peça do Ritual. {WANTED} e {Deception of the Sinful Spoils} abrem o caminho das Fusões.
+2: {The Hallowed Azamina} traz {Azamina Mu Rcielago}, que busca outra carta do Espólio.
+3: Faça o Ritual com {Griffoh} e devolva um Ritual ao Deck para chamar {Black Chaos=}.
+vez: {Azamina Ilia Silvia} se oferece para negar um efeito. {Mind Shuffle} troca um chefe por outro quando o oponente age.
+fraco: Os dois pacotes disputam espaço na mão. Sem {Light and Darkness Ritual}, sobra pouca força.
+campo: Soldier of Light and Darkness*; Magician of Dark Chaos*; Azamina Ilia Silvia; Mind Shuffle
+
+== Dark Magician Chaos Ritual
+faz: O Mago Negro clássico ganha uma versão do Caos e divide o palco com o Soldado do Lustro Negro.
+1: {Magician's Rod} e {Illusion of Chaos} buscam as peças do Mago. {Ragged Records} busca as do Ritual.
+2: {Pharaoh's Servant} entra mostrando uma Magia e baixa outra. {Dark Magical Curtain} e {The Gaze of Timaeus} levam à Fusão.
+3: {Light and Darkness Ritual} faz o Ritual, e {Black Chaos=} entra devolvendo um Ritual ao Deck.
+vez: {Mind Shuffle} troca um chefe por outro no turno do oponente. {Illusion of Chaos} nega um monstro voltando para a mão.
+fraco: Usa muitas cartas que só funcionam com o Mago Negro. Uma mão sem ele fica lenta.
+campo: Dark Magician of Destruction*; Magician of Dark Chaos*; Pharaoh's Servant; Mind Shuffle
+
+== Ars Magna Chaos Ritual
+faz: Invoca deuses que apagam a mesa e usa os Rituais do Caos como segunda onda de ataque.
+1: {Medius the Pure} busca ou invoca um Power Patron. {Prohibited Power Patron Portal} manda outro para o Cemitério e busca mais um.
+2: Junte Fusão, Sincro e Link para fazer {Mediclius} apontando para outros monstros.
+3: {Ragged Records} e {Griffoh} fazem o Ritual, e {Black Chaos=} bane mais duas cartas.
+vez: {Mediclius} nega todos os monstros do oponente e, com três setas ocupadas, bane a mesa inteira. {Mind Shuffle} troca os chefes.
+fraco: O combo é longo e depende de {Medius the Pure}. Uma negação ali derruba quase tudo.
+campo: Citrinitas; Mediclius*; Junora@m2; Magician of Dark Chaos*; Mind Shuffle
+
+== Artmage
+faz: Pintores de tipos diferentes fazem Fusões no turno de qualquer um e apagam a mesa do oponente.
+1: {Medius the Pure} busca outro Power Patron. {Varnish -Alteration-} coloca a academia em campo.
+2: {Artmage Power Patron} faz a Fusão usando ele mesmo. {Non-Finito} baixa uma Magia ou Armadilha do tema.
+3: Junte três tipos de monstro e faça {Nerva}, que transforma o efeito de um Artmage em destruição total.
+vez: {Artmage Diactorus} nega e destrói uma ativação com três tipos em campo. {Impasto -Recapture-} nega um monstro.
+fraco: Precisa de três tipos diferentes para ligar as melhores defesas. Só faz Fusões na maior parte do turno.
+campo: Academic Arcane; Nerva*; Artmage Diactorus*; Medius the Pure; [Impasto -Recapture-]
+
+== Elfnote
+faz: Elfas músicas disputam a zona do centro: quem está ali fica mais forte e muda as regras da batalha.
+1: {Elfnote Lucina} entra no centro e busca outra elfa. {Elfnote Fortuna} coloca {Rhapsodia of Madness} em campo.
+2: {Elfnote Regina} entra mandando outra carta do tema para o Cemitério e chama mais uma do Deck.
+3: {Elfnote Power Patron} aumenta um Nível e faz o Sincro na hora. Termine com {Elfnote June Pride} no centro.
+vez: {Elfnote June Pride} volta para o Deck Adicional e traz três elfas. {Elfnote Lucina} e {Elfnote Fortuna} devolvem cartas para a mão.
+fraco: Tudo gira em torno de uma única zona. Se o oponente tirar quem está no centro, a formação perde força.
+campo: June Pride*@m2; Strelitzia*; Elfnote Lucina; Elfnote Regina; Rhapsodia of Madness
+
+== Power Patron Elfnote
+faz: As elfas do centro fazem os Sincros que faltam para os deuses Power Patron apagarem a mesa.
+1: {Medius the Pure} busca ou invoca um Power Patron. {Elfnote Lucina} entra no centro e busca outra elfa.
+2: {Elfnote Power Patron} faz o Sincro no meio do turno. {Terminus} manda uma peça para o Cemitério e busca outra.
+3: Com Fusão, Sincro e Link prontos, faça {Mediclius} apontando para outros monstros.
+vez: {Mediclius} nega todos os monstros do oponente e pode banir a mesa inteira. {June Pride} chama três elfas de uma vez.
+fraco: São muitas etapas até o fim. Negar {Medius the Pure} ou {Elfnote Lucina} corta metade do plano.
+campo: Citrinitas; June Pride*@m2; Mediclius*; Elfnote Regina; Rhapsodia of Madness
+
+== Angelechy
+faz: Um jogo de xadrez: as peças banem o que está na mesma coluna e também jogam na zona de Magias.
+1: {Angelechy Opening to e4} coloca o tabuleiro em campo, invoca uma peça e guarda outra na zona de Magias.
+2: {Angelechy Problem} descarta uma Magia ou Armadilha e traz mais uma peça. {Angelechy Strategy Score} busca o que faltar.
+3: Guarde {Angelechy Bastion} para trazer {Angelechy Shatranga}, que limita o oponente a cinco efeitos de monstro por turno.
+vez: {Angelechy Disturbance} nega as cartas vizinhas, {Angelechy Castellan} bane uma carta e {Angelechy Verdict} pode banir tudo com cinco peças.
+fraco: As peças dependem de posição. Um oponente que muda de coluna escapa, e destruir Magias desmonta o tabuleiro.
+campo: Angelechy Problem; Angelechy Castellan*; Angelechy Destrier*; Angelechy Bastion@s1; Angelechy Shatranga@s2; [Angelechy Verdict]
+
+== Primite Angelechy
+faz: As peças de xadrez recebem ajuda dos dragões Primite, que usam Monstros Normais para negar.
+1: {Primite Dragon Ether Beryl} e {Primite Lordly Lode} buscam as peças Primite e mostram {Cosmo Queen}.
+2: {Angelechy Opening to e4} põe o tabuleiro em campo, invoca uma peça e guarda outra na zona de Magias.
+3: Com {Angelechy Bastion} guardado, coloque {Angelechy Shatranga} ao lado e junte duas Sincros em {Crystron Phoenix}.
+vez: {Primite Drillbeam} nega e bane uma carta. {Angelechy Disturbance} nega as cartas vizinhas da peça que você empresta.
+fraco: Sem um Monstro Normal à vista, a parte Primite não funciona. Destruir as Magias desmonta as peças guardadas.
+campo: Angelechy Problem; Angelechy Destrier*; Crystron Phoenix*; Angelechy Bastion@s1; Angelechy Shatranga@s2; [Angelechy Disturbance]
+
+== Angelechy Toon
+faz: Peças de xadrez que banem colunas e desenhos animados que fogem da página quando alguém tenta acertá-los.
+1: {Perfect Toon World} busca um desenho por turno. {Funny Dark Rabbit} coloca esse mundo em campo.
+2: {Angelechy Opening to e4} invoca uma peça e guarda outra na zona de Magias.
+3: {Evil Box} entra de graça e baixa uma Armadilha Toon. {Angelechy Opposition} traz mais duas peças.
+vez: {Animimicat} oferece um monstro do oponente como Tributo e traz outro do Deck. {Angelechy Verdict} nega ou bane.
+fraco: Os dois temas querem a mesma zona de Campo: só um mundo fica aberto por vez.
+campo: Perfect Toon World; Angelechy Destrier*; Evil Box*; Angelechy Shatranga@s2; [Angelechy Verdict]
+
+== Ashtra Angelechy
+faz: Guerreiros que entram devolvendo cartas baixadas se juntam às peças de xadrez que banem colunas.
+1: Devolva uma carta virada para baixo e invoque {Mikumari the Banisher}, que busca outro guerreiro.
+2: {Angelechy Opening to e4} invoca uma peça e guarda outra na zona de Magias.
+3: {Ashtra's Domain} vira Regulador e faz {Ashtraya Mikumari} ou {Ashtraja Susanoo} em qualquer turno.
+vez: {Akasuna} vira para baixo todos os monstros do oponente. {Angelechy Verdict} nega ou bane, e {Angelechy Castellan} tira mais uma carta.
+fraco: Precisa de cartas baixadas e de peças na zona de Magias. Destruir essa fileira atrapalha os dois lados.
+campo: Angelechy Problem; Akasuna; Ashtraya Mikumari*; Angelechy Castellan*; Angelechy Shatranga@s2; [Ashtra's Domain]
+
+== Angelechy Chaos Ritual
+faz: O tabuleiro de xadrez controla a mesa enquanto os Rituais do Caos preparam o ataque final.
+1: {Angelechy Opening to e4} põe o tabuleiro em campo, invoca uma peça e guarda outra.
+2: {Ragged Records} busca a peça do Ritual, e {Griffoh} vale como Tributo inteiro.
+3: Faça {Magician of Dark Chaos} e devolva um Ritual ao Deck para chamar {Black Chaos=}.
+vez: {Angelechy Disturbance} nega as cartas vizinhas, {Angelechy Verdict} nega ou bane e {Mind Shuffle} troca de chefe.
+fraco: São muitas Magias e poucos monstros no Deck Principal. Destruir a zona de Magias tira quase toda a defesa.
+campo: Angelechy Problem; Magician of Dark Chaos*; Angelechy Destrier*; Angelechy Shatranga@s1; Mind Shuffle; [Angelechy Verdict]
+
+== Angelechy Elfnote
+faz: Elfas do centro e peças de xadrez dividem o tabuleiro: as duas famílias jogam com a posição das cartas.
+1: {Elfnote Lucina} entra no centro e busca outra elfa. {Elfnote Regina} traz mais uma do Deck.
+2: {Elfnote Power Patron} faz um Sincro na hora. {Witness of the Ancient} coloca até três Sincros na zona de Magias.
+3: {Angelechy Opening to e4} traz uma peça e guarda outra. Feche com {June Pride} no centro.
+vez: {June Pride} traz três elfas de uma vez. {Angelechy Enlisted} bane um monstro ao lado e troca de lugar com outra peça.
+fraco: Só faz Sincros e ocupa zonas certas. Perder o monstro do centro ou o tabuleiro quebra o ritmo.
+campo: Angelechy Problem; June Pride*@m2; Angelechy Destrier*; Elfnote Lucina; Angelechy Shatranga@s1; Rhapsodia of Madness
+
+== Angelechy White Forest
+faz: Bruxas pagam efeitos com Magias, e as peças de xadrez ganham força com as Magias que ficam em campo.
+1: {Elzette of} entra descartando uma Magia e busca outra bruxa. {Silvy} busca uma carta da floresta.
+2: Junte Reguladores em {Rciela, Sinister Soul} e suba até {Diabell, Queen}.
+3: {Angelechy Opening to e4} invoca uma peça e guarda outra na zona de Magias.
+vez: {Diabell, Queen} paga uma Magia e traz outra Sincro. {Silvera} vira os monstros do oponente para baixo e {Angelechy Verdict} nega ou bane.
+fraco: Gasta muitas Magias e Armadilhas por turno. Sem elas, nem as bruxas nem as peças andam.
+campo: Witch of the White Forest; Diabell, Queen*; Angelechy Destrier*; Rciela, Sinister Soul; Angelechy Shatranga@s1; [Angelechy Verdict]
+
+== Blitzclique
+faz: Uma gangue de raios que mora na mão: mostre a carta, destrua algo e coloque um amigo em campo.
+1: {Hideout in the Sky} dá uma ficha ao oponente e busca um membro da gangue. {Emi Blitzclique} já destrói quando é buscada.
+2: {Surge Blitzclique} destrói um monstro e {Grain Blitzclique} destrói uma Magia ou Armadilha, e cada um traz outro da mão.
+3: Depois de uma destruição, mostre {Whisker Blitzclique} para invocar até três monstros e destruir mais cartas.
+vez: {Crackle Blitzclique} destrói da mão o monstro que ativou um efeito. {Whisker Blitzclique} devolve um colega para negar outro.
+fraco: Depois de agir, você só pode invocar monstros da mão naquele turno. Com a mão vazia, a gangue para.
+campo: Hideout in the Sky; Whisker Blitzclique*; Crackle Blitzclique; Surge Blitzclique; Blitzclique Alternator
+
+== Angelechy Blitzclique
+faz: A gangue dos raios destrói cartas direto da mão e guarda uma peça de xadrez no Deck Adicional para banir.
+1: {Hideout in the Sky} busca um membro da gangue, e {Emi Blitzclique} já destrói uma carta quando é buscada.
+2: {Surge Blitzclique} e {Grain Blitzclique} destroem mais uma carta cada e trazem colegas da mão.
+3: {Whisker Blitzclique} invoca até três monstros. Se sobrar espaço, um Sincro vira {Angelechy Enlisted}.
+vez: {Crackle Blitzclique} destrói o monstro que ativou um efeito, e {Whisker Blitzclique} nega outro devolvendo um colega.
+fraco: Os efeitos da gangue impedem invocar do Deck Adicional no mesmo turno, então a peça de xadrez só entra em turnos calmos.
+campo: Hideout in the Sky; Whisker Blitzclique*; Angelechy Enlisted; Surge Blitzclique; Blitzclique Alternator
+
+== Ashtra Blitzclique
+faz: Raios que destroem direto da mão. A lista mais recente aposta quase tudo na gangue Blitzclique.
+1: {Hideout in the Sky} busca um membro da gangue. {Blitzclique - Breakaway} coloca uma Armadilha Contínua em campo.
+2: Mostre {Surge Blitzclique} ou {Grain Blitzclique} para destruir uma carta e trazer outro raio da mão.
+3: Com algo já destruído no turno, {Whisker Blitzclique} invoca até três monstros e destrói mais.
+vez: {Crackle Blitzclique} responde da mão a um monstro. {Blitzclique Alternator} tira ATK dos monstros do oponente e busca outro raio.
+fraco: Vive das cartas na mão. Fazer você descartar é o pior castigo para a gangue.
+campo: Hideout in the Sky; Whisker Blitzclique*; Crackle Blitzclique; Grain Blitzclique; Blitzclique Alternator
+
+== Ryzeal Blitzclique
+faz: Raios destroem cartas da mão, e os Ryzeal de Nível 4 aproveitam a mesa limpa para fazer Xyz.
+1: {Hideout in the Sky} busca um membro da gangue. {Ext Ryzeal} e {Ice Ryzeal} buscam outro Ryzeal.
+2: Dois monstros de Nível 4 viram {Ryzeal Detonator}. Faça isso antes de usar os efeitos da gangue.
+3: Depois destrua cartas com {Surge Blitzclique} e {Grain Blitzclique} e encha a mesa com {Whisker Blitzclique}.
+vez: {Ryzeal Detonator} destrói uma carta quando outra é ativada. {Crackle Blitzclique} responde da mão e {Return Stroke} nega uma Magia.
+fraco: A ordem importa muito: usar a gangue primeiro impede os Xyz naquele turno.
+campo: Hideout in the Sky; Ryzeal Detonator*; Whisker Blitzclique*; Crackle Blitzclique; Return Stroke
+
+== Zenet Chaos Ritual
+faz: Dois estilos de Ritual juntos: a esfinge de 5000 de ATK e os guerreiros do Caos.
+1: {Zenet Per Aarkh} busca um Zenet. {Nefertari} mostra Monstros Normais e baixa Magias do tema.
+2: {Pere-Zenet Em Heru} faz {Zenet-Nakhte Sphinx} usando Monstros Normais do próprio Deck e equipa um deles.
+3: {Griffoh} paga o Ritual do Caos sozinho, e {Black Chaos=} entra devolvendo um Ritual ao Deck.
+vez: {Zenet-Nakhte Sphinx} vira para baixo todos os monstros do oponente. {Mind Shuffle} troca um chefe por outro.
+fraco: Os Monstros Normais atrapalham quando vêm na mão, e são dois Rituais diferentes para montar.
+campo: Pere-Zenet Em Heru; Zenet-Nakhte Sphinx*; Magician of Dark Chaos*; Mind Shuffle
+
+== Mitsurugi Chaos Ritual
+faz: Espadas serpentes que voltam quando oferecidas se juntam aos Rituais do Caos: todo turno é dia de Ritual.
+1: {Ame no Habakiri} se mostra na mão para chamar um Mitsurugi do Deck. {Aramasa} busca mais um monstro.
+2: {Mitsurugi Ritual} oferece as espadas, que buscam uma carta e voltam. {Ragged Records} busca a peça do Caos.
+3: Faça {Magician of Dark Chaos} e devolva um Ritual ao Deck para trazer {Black Chaos=}.
+vez: {Ame no Murakumo} faz o oponente descartar ou perder o efeito. {Mind Shuffle} troca de chefe e {Mitsurugi Great Purification} nega.
+fraco: Proibir Tributos ou banir o Cemitério machuca os dois temas ao mesmo tempo.
+campo: Ame no Murakumo*; Magician of Dark Chaos*; Ame no Habakiri; Mind Shuffle; [Mitsurugi Great Purification]
+
+== Adventure Mitsurugi Chaos Ritual
+faz: Uma aventureira com seu grifo protege a montagem dos Rituais das espadas e do Caos.
+1: {Rite of Aramesir} cria a aventureira e coloca {Fateful Adventure}, que busca {Wandering Gryphon Rider}.
+2: {Aramasa} e {Saji} buscam as peças. {Mitsurugi Ritual} oferece as espadas, que voltam buscando mais.
+3: {Ragged Records} e {Griffoh} fazem o Ritual do Caos, seguido de {Black Chaos=}.
+vez: {Wandering Gryphon Rider} volta ao Deck para negar e destruir. {Ame no Murakumo} trava um efeito e {Mind Shuffle} troca de chefe.
+fraco: São três pacotes na mesma mão. No turno da aventureira, os efeitos de monstros invocados por Especial ficam limitados.
+campo: Fateful Adventure@s1; Wandering Gryphon Rider*; Ame no Murakumo*; Magician of Dark Chaos*; Mind Shuffle; [Mitsurugi Great Purification]
+
+== Mitsurugi Yummy
+faz: Espadas serpentes e doces fofinhos: um lado faz Rituais e o outro sobe e desce Sincros em qualquer turno.
+1: {Marshmao} entra com o campo vazio e vira {Yummy★Snatchy}, que coloca {Yummyusment☆Mignon} em campo.
+2: {Cupsy☆Yummy} busca outro doce. {Aramasa} e {Saji} buscam as espadas.
+3: {Mitsurugi Prayers} e {Mitsurugi Ritual} trazem {Ame no Murakumo} do fundo do Deck.
+vez: {Ame no Murakumo} faz o oponente descartar ou perder o efeito. {Yummy★Snatchy} faz um Sincro no turno dele.
+fraco: Os doces têm pouco ATK, e as espadas dependem do Cemitério. Banir as cartas de lá atrapalha os dois.
+campo: Yummyusment☆Mignon; Ame no Murakumo*; Cooky★Yummy Way*; Yummy★Snatchy; [Yummy☆Surprise]
+
+== Yummy
+faz: Doces de LUZ viram Sincros pequenos, voltam para o Deck Adicional e repetem tudo no turno do oponente.
+1: {Marshmao} entra com o campo vazio e vira {Yummy★Snatchy}, que coloca {Yummyusment☆Mignon} em campo.
+2: {Cupsy☆Yummy} busca outro doce. Dois doces viram {Cupsy★Yummy Way}, que busca mais dois.
+3: Troque os Sincros por doces do Cemitério e deixe {Yummy☆Surprise} baixada.
+vez: {Yummy★Snatchy} paga 100 pontos e faz um Sincro na hora. {Cooky★Yummy Way} vira dois monstros para baixo ao chegar.
+fraco: Quase nenhum monstro passa de 1600 de ATK. Um chefe que ignore efeitos resiste ao vai e vem.
+campo: Yummyusment☆Mignon; Yummy★Snatchy; Cooky★Yummy Way*; Lollipo★Yummy Way; [Yummy☆Surprise]
+
+== Clown Crew Chaos Ritual
+faz: O circo invoca monstros do Deck só para oferecer, e os Rituais do Caos aproveitam o Cemitério cheio.
+1: {Malabarisme} e {Rehearsal} trazem palhaços do Deck. {Ragged Records} busca a peça do Ritual.
+2: Ofereça os palhaços para {Biancaviso}, que compra cartas ou nega as do oponente.
+3: {Light and Darkness Ritual} bane monstros do Cemitério para fazer o Ritual, e {Black Chaos=} entra depois.
+vez: {Biancaviso} pode chegar no turno do oponente e negar as cartas dele. {Mind Shuffle} troca um chefe por outro.
+fraco: Sem {Biancaviso}, os palhaços não fazem muito. Banir o seu Cemitério tira a força do Ritual.
+campo: Matinee; Biancaviso*; Magician of Dark Chaos*; Meteor; Mind Shuffle; [Finale]
+
+== Red Dragon Archfiend Chaos Ritual
+faz: O Dragão Vermelho Arquidemônio e seus ressonadores fazem Sincros enormes, com os Rituais do Caos de reserva.
+1: {Soul Resonator} busca uma peça. {Bone Archfiend} e {Power Vice Dragon} entram e ajustam os Níveis.
+2: {Crimson Gaia} busca uma carta do tema. {Red Rising Dragon} revive um ressonador para seguir subindo.
+3: Faça {Red Dragon Archfiend=} e suba até {Red Nova Dragon - Burning Soul}. {Griffoh} paga o Ritual do Caos.
+vez: {Hot Red Dragon Archfiend Abyss} nega uma carta e {The Crimson King} vira um dragão com o dobro de ATK. {Mind Shuffle} troca de chefe.
+fraco: Várias etapas só permitem dragões de TREVAS do Deck Adicional. Parar o primeiro ressonador atrasa tudo.
+campo: Crimson Gaia; Hot Red Dragon Archfiend Abyss*; Red Nova Dragon - Burning Soul*; The Crimson King; [Red Dragon Archfiend's Chains]
+
+== Toon
+faz: Desenhos animados que somem da página quando alguém ataca e roubam monstros do oponente para sair do Deck.
+1: {Toon Bookmark} e {Toon Table of Contents} buscam {Perfect Toon World}, que busca mais uma carta por turno.
+2: {Funny Dark Rabbit} dá uma invocação extra. {Evil Box} entra de graça e baixa uma Armadilha do tema.
+3: {Faceless Mage} se descarta para colocar {Mind Scan}, que deixa a mão do oponente sempre à mostra.
+vez: {Animimicat} oferece um monstro do oponente e traz outro do Deck. {Toon Terror} nega qualquer ativação.
+fraco: Sem {Perfect Toon World} os desenhos viram monstros comuns. Destruir essa carta é o melhor ataque contra eles.
+campo: Perfect Toon World; Evil Box*; Animimicat; Funny Dark Rabbit; Mind Scan; [Toon Terror]
+
+== Ryzeal Toon
+faz: Desenhos animados que roubam monstros, com um motor Ryzeal que faz Xyz e destrói uma carta por ativação.
+1: {Perfect Toon World} busca um desenho por turno. {Ext Ryzeal} e {Ice Ryzeal} buscam outro Ryzeal.
+2: {Sword Ryzeal} e {Node Ryzeal} completam o par, que vira {Ryzeal Duo Drive} ou {Ryzeal Detonator}.
+3: {Evil Box} entra de graça e baixa {Toon Terror}. {Faceless Mage} coloca {Mind Scan} em campo.
+vez: {Ryzeal Detonator} destrói uma carta a cada ativação do oponente. {Toon Terror} nega outra e {Animimicat} leva um monstro embora.
+fraco: Depende de {Perfect Toon World} e dos materiais do Xyz. Sem eles, a defesa some.
+campo: Perfect Toon World; Ryzeal Detonator*; Evil Box*; Ryzeal Duo Drive; Mind Scan; [Toon Terror]
+
+== Toon Tri-Brigade
+faz: Feras da brigada banem o Cemitério para fazer Links, e os desenhos animados dão defesa e buscas.
+1: {Tri-Brigade Fraktall} vai para o Cemitério e leva outra fera. {Perfect Toon World} busca um desenho.
+2: {Tri-Brigade Nervall} e {Tri-Brigade Kitt=} buscam mais peças quando caem.
+3: Bana três feras para invocar {Shuraig} do Deck Adicional, e use {Evil Box} para baixar {Toon Terror}.
+vez: {Shuraig} bane uma carta quando outra fera chega. {Toon Terror} nega uma ativação e {Animimicat} rouba um monstro.
+fraco: A brigada quer o Cemitério cheio, e os desenhos querem o campo cheio. Algumas mãos servem só para um lado.
+campo: Perfect Toon World; Shuraig*; Bearbrumm; Evil Box*; Mind Scan; [Toon Terror]
+
+== Raise Moon
+faz: Um cassino de coelhas: compre uma carta certa, mostre e ela entra em campo de graça.
+1: {Stars of Raise Moon} coloca a carta que você quer no topo do Deck, e {Squeeze, the New Moon} compra na hora.
+2: Quando você compra uma coelha, ela entra de graça. {Kulshe} e {Sharna} ainda tiram uma carta do oponente.
+3: Duas coelhas de Nível 7 viram {Squeeze, the Full Moon}, que manda cartas do oponente para o fundo do Deck.
+vez: {Cielo, the Night Sky} transforma uma busca do oponente em comprar uma carta. {Bright Lights} invoca um Xyz direto do Deck Adicional.
+fraco: Você não pode buscar cartas do jeito normal, só comprar. Se a sorte falhar, o turno termina cedo.
+campo: Squeeze, the Full Moon*; Cielo, the Night Sky*; Kulshe; Sharna; [Bright Lights]
+
+== Harpie/Amazoness
+faz: Harpias e Amazonas lutam juntas: cada golpe busca reforço, e as Fusões aparecem a partir da mão.
+1: {Harpie Lady - Alluring Dance} busca uma carta que a menciona. {Forbidden Spell Dance} busca uma Amazona e já funde.
+2: {Amazoness Fighter} e {War Chief} entram de graça e baixam Magias e Armadilhas do tema.
+3: Faça {Amazoness Swordmaster}, que chama outra Amazona do Deck. {Rakshasa Formation} pode roubar ou destruir monstros.
+vez: {Amazoness Dramatic Rescue} devolve um monstro para a mão e traz uma guerreira. {Amazoness Swordmaster} oferece um monstro para negar outro.
+fraco: Precisa manter várias guerreiras em campo para as melhores Magias. Uma limpeza de mesa atrasa muito.
+campo: Amazoness Swordmaster*; Harpie Lady - Alluring Dance*; Forbidden Spell Dance; War Chief; [Dramatic Rescue]; [Rakshasa Formation]
+
+== Harpie/Amazoness Dracotail
+faz: Dançarinas e dragões de Fusão: o que vai da mão para o Cemitério ainda baixa uma Magia ou Armadilha.
+1: {Harpie Lady - Alluring Dance} busca {Elegant Tri-Mirror}. {Dracotail Lukias} busca outro dragão.
+2: {Dracotail Faimena} se descarta e funde na hora. Cada Dracotail usado baixa uma carta do Deck.
+3: Faça {Dracotail Arthalion}, que devolve monstros para a mão, e {Amazoness Swordmaster}.
+vez: {Dracotail Mululu} e {Dracotail Faimena} fundem no turno do oponente. {Dracotail Gulamel} destrói uma carta e {Dracotail Flame} nega uma Magia.
+fraco: Gasta muitas cartas da mão por Fusão. Negar a primeira Fusão deixa você sem recursos.
+campo: Dracotail Arthalion*; Amazoness Swordmaster*; Dracotail Gulamel; [Dracotail Flame]; [Dramatic Rescue]
+
+== Dracotail
+faz: Dragões e magos fazem Fusões com a mão no turno do oponente, e cada material baixa outra carta.
+1: {Dracotail Lukias} busca outro Dracotail. {Rahu Dracotail} funde usando até um monstro do Deck.
+2: {Dracotail Urgula} e {Dracotail Pan} destroem uma carta quando viram material.
+3: Passe o turno com {Dracotail Mululu} e {Dracotail Faimena} prontos para fundir na vez do oponente.
+vez: {Dracotail Arthalion} devolve vários monstros para a mão, {Dracotail Gulamel} destrói uma carta e {Mirrorjade} bane um monstro.
+fraco: Depende de ter monstros na mão. Um oponente que não ativa nada deixa as suas respostas paradas.
+campo: Dracotail Arthalion*; Mirrorjade*; Dracotail Gulamel; Dracotail Mululu; [Dracotail Flame]; [Dracotail Sting]
+
+== Invoked Dracotail
+faz: Aleister e os dragões Dracotail dividem a mesma ideia: fundir com a mão, em qualquer turno.
+1: {Aleister the Reminiscent} busca {Invocation=}. {Dracotail Lukias} busca outro dragão.
+2: {Dracotail Faimena} se descarta e funde na hora. Cada Dracotail usado baixa uma Magia ou Armadilha.
+3: Faça {Dracotail Arthalion} e junte Fusões de Atributos diferentes em {Hyperinvoked Aeon}.
+vez: {Dracotail Arthalion} devolve monstros para a mão, {Dracotail Gulamel} destrói uma carta e {Dracotail Horn} tira mais uma.
+fraco: Só faz Fusões na maior parte do turno e gasta a mão depressa.
+campo: Hyperinvoked Aeon*; Dracotail Arthalion*; Dracotail Gulamel; [Dracotail Flame]; [Dracotail Horn]
+
+== Fairy Tail Dracotail
+faz: Magos de contos de fadas negam cartas enquanto dragões Dracotail fundem com a mão.
+1: {Fairy Tail - Luna} busca outro mago de 1850. {Matchgiru} entra de graça e busca uma Magia do conto.
+2: {Dracotail Faimena} se descarta e funde na hora, e o material Dracotail baixa uma carta do Deck.
+3: Deixe {Teller of Fairy Tails} e {Fairy Tail - Wiccat} em campo com {Fairy Tail Ball}.
+vez: {Teller of Fairy Tails} bane uma carta do conto para negar e destruir. {Dracotail Arthalion} devolve monstros para a mão.
+fraco: As negações gastam cartas do conto. Quando o Cemitério acaba, a defesa acaba junto.
+campo: Fairy Tail Ball; Teller of Fairy Tails*; Dracotail Arthalion*; Fairy Tail - Wiccat; [Dracotail Flame]
+
+== Predaplant Dracotail
+faz: Plantas carnívoras e dragões Dracotail lotam o Cemitério e fazem Fusões grandes em qualquer turno.
+1: {Longinephila} busca uma planta, e {Predaprimitive} manda uma para o Cemitério e busca outra peça.
+2: {Dracotail Lukias} busca outro dragão. {Dracotail Faimena} funde na hora e baixa uma carta do Deck.
+3: {Branded Fusion} usa materiais do Deck para {Albion the Branded Dragon}, que leva a {Mirrorjade}.
+vez: {Dragostapelia} marca um monstro e nega os efeitos dele. {Mirrorjade} bane outro e {Dracotail Arthalion} devolve mais um para a mão.
+fraco: Tem muitas peças diferentes, e negar a primeira Fusão deixa a mão travada.
+campo: Dragostapelia*; Dracotail Arthalion*; Mirrorjade*; [Dracotail Flame]; [Dracotail Horn]
+
+== Branded
+faz: Albaz funde com monstros do oponente, e cada dragão que cai no Cemitério busca outra carta no fim do turno.
+1: {Aluber} busca uma Magia ou Armadilha Branded. {Nadir Servant} manda um dragão para o Cemitério e busca uma peça.
+2: {Branded Fusion} usa materiais do Deck para fazer {Lubellion}, que já faz outra Fusão.
+3: Termine em {Mirrorjade}. {Branded in High Spirits} e {Titaniklad} buscam mais cartas no fim do turno.
+vez: {Mirrorjade} bane um monstro por turno. {Rindbrumm} e {Mercourier} negam, e {Branded Retribution} impede uma invocação.
+fraco: {Branded Fusion} é o coração do deck. Se ela for negada, o turno fica bem mais fraco.
+campo: Mirrorjade*; Rindbrumm*; The Dragon that Devours the Dogma; Guiding Quem; [Branded Retribution]
+
+== Branded Chaos Ritual
+faz: As Fusões de Albaz limpam a mesa, e os Rituais do Caos usam o Cemitério cheio para bater forte.
+1: {Fallen of the White Dragon} manda uma Fusão para o Cemitério e chama uma Ecclesia do Deck.
+2: {Branded Fusion} usa materiais do Deck. {Celtic Mystic} mostra a mão, compra três cartas e descarta duas.
+3: {Light and Darkness Ritual} bane monstros do Cemitério para o Ritual, e {Black Chaos=} entra depois.
+vez: {Mirrorjade} bane um monstro por turno, {Rindbrumm} nega outro e {Mind Shuffle} troca um chefe por outro.
+fraco: {Branded Fusion} impede outros tipos de invocação do Deck Adicional no turno, e o Cemitério é a base de tudo.
+campo: Mirrorjade*; Magician of Dark Chaos*; Rindbrumm; Mind Shuffle; [The Fallen & The Virtuous]
+
+== Sacred Beast
+faz: Três bestas sagradas de Nível 10 entram pagando com três cartas do mesmo tipo e ignoram Magias e Armadilhas.
+1: {Raviel}, {Hamon} e {Uria} se mostram na mão para buscar um monstro, uma Magia ou uma Armadilha.
+2: {Sacred Beasts Thunderclap} coloca {Fallen Paradise} em campo e já reúne três Magias para o pagamento.
+3: Com {Fallen Paradise}, troque três cartas do mesmo tipo por uma besta, até três vezes, e compre duas cartas.
+vez: {Raviel} oferece duas bestas para destruir todos os monstros. {Uria} destrói uma Magia ou Armadilha sem resposta, e {Chaotic Phantasmal} nega até três monstros.
+fraco: Gasta muitas cartas para montar a mesa. Destruir {Fallen Paradise} cedo deixa as bestas presas na mão.
+campo: Fallen Paradise; Raviel*; Hamon*; Uria*; Thunderclap; [Combined Assault]
+
+== Sacred Beast Chaos Ritual
+faz: Bestas sagradas de Nível 10 e Rituais do Caos na mesma mesa: quase todo monstro aqui é um chefe.
+1: {Raviel}, {Hamon} e {Uria} se mostram na mão para buscar um monstro, uma Magia ou uma Armadilha.
+2: {Fallen Paradise} troca três cartas do mesmo tipo por uma besta e deixa você comprar duas cartas.
+3: {Griffoh} paga o Ritual sozinho, e {Black Chaos=} entra devolvendo um Ritual ao Deck.
+vez: {Uria} destrói uma Magia ou Armadilha sem resposta. {Chaotic Phantasmal} nega até três monstros e {Mind Shuffle} troca de chefe.
+fraco: As mãos podem vir pesadas, só com monstros grandes. Sem {Fallen Paradise}, falta como invocá-los.
+campo: Fallen Paradise; Raviel*; Hamon*; Magician of Dark Chaos*; Thunderclap; Mind Shuffle
+
+== Unchained
+faz: Demônios acorrentados querem ser destruídos: cada um que quebra solta outro do Deck.
+1: {Oni of Shyma} e {Reincarnation of the Unchained} buscam as peças. {Kamra} destrói até três cartas suas e entra.
+2: Quando {Aruha}, {Rakea} ou {Sarama} são destruídos, chamam outro acorrentado do Deck.
+3: Faça {Unchained Soul Lord of Yama}, que busca mais um, e suba até {Unchained Abomination}.
+vez: {Unchained Soul of Rage} usa um monstro do oponente como material de Link. {Sharvara} e {Rakea} destroem cartas para disparar tudo de novo.
+fraco: Sem cartas para destruir, os efeitos não começam. Banir em vez de destruir corta a corrente.
+campo: Reincarnation of the Unchained; Unchained Abomination*; Unchained Soul of Rage*; Rakea; [Escape of the Unchained]
+
+== Rikka
+faz: Fadas da neve oferecem plantas, suas ou do oponente, para buscar cartas e tirar monstros da mesa.
+1: {Rikka Petal} busca uma fada. {Rikka Glamour} busca duas se você oferecer uma planta.
+2: {Primrose} e {Snowdrop} entram em dupla. {Rikka Konkon} deixa oferecer um monstro do oponente no lugar do seu.
+3: Duas plantas viram {Rikka Queen Strenna}, que recupera cartas e abre caminho para {Teardrop the Rikka Sacred Queen}.
+vez: {Teardrop the Rikka Sacred Queen} oferece um monstro de qualquer lado e limpa Magias. {Rikka Princess} e {Hellebore} negam monstros.
+fraco: Em quase todo turno você só pode invocar plantas. Cartas que proíbem Tributos desligam o tema.
+campo: Rikka Konkon; Teardrop the Rikka Sacred Queen*; Teardrop the Rikka Queen*; Primrose; [Rikka Tranquility]
+
+== Synchrons
+faz: Reguladores Synchron sobem uma escada de Sincros até o Dragão da Poeira Estelar e seus guerreiros.
+1: {Junk Meister} entra mostrando um Sincro e busca uma carta Junk. {Assault Sonic Warrior} busca um Synchron.
+2: {Junk Speeder} chama vários Synchrons do Deck de uma vez, um de cada Nível.
+3: Suba com {T.G. Hyper Librarian}, que compra uma carta a cada Sincro, até {Accel Synchro Stardust Dragon}.
+vez: {Accel Synchro Stardust Dragon} vira {Stardust Dragon=} e faz outro Sincro no turno do oponente. {Stardust Dragon=} nega destruições.
+fraco: O combo é longo e só permite Sincros. Negar {Junk Speeder} costuma encurtar bastante o turno.
+campo: Duel Evolution; Accel Synchro Stardust Dragon*; Stardust Dragon=*; T.G. Hyper Librarian; [Junk Signal]
+
+== Elfnote Kewl Tune
+faz: Uma orquestra de elfas e uma banda de Reguladores tocam Sincros nos dois turnos.
+1: {Elfnote Lucina} entra no centro e busca outra elfa. {Kewl Tune Cue} chama outro Regulador do Deck.
+2: {Elfnote Power Patron} aumenta um Nível e faz o Sincro na hora. {Track Maker} busca uma peça da banda.
+3: Coloque {June Pride} no centro e suba a banda até {Loudness War} e {Kewl Tune B2B}.
+vez: {June Pride} traz três elfas de uma vez. {Loudness War} repete o efeito de uma peça do Cemitério quando o oponente age.
+fraco: Quase tudo é Sincro, e o monstro do centro é o alvo certo. Tirar ele da mesa atrapalha as elfas.
+campo: JJ; June Pride*@m2; Loudness War*; Kewl Tune B2B; Rhapsodia of Madness
