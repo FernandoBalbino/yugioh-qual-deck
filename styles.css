@@ -421,6 +421,11 @@ h1, h2, h3 { margin: 0; letter-spacing: -.025em; line-height: 1.08; text-wrap: b
 .print-btn svg { width: 22px; height: 22px; flex: none; }
 .print-btn:disabled { opacity: .55; cursor: progress; }
 .print-note { margin-top: 10px; text-align: center; }
+.list-btns { display: grid; gap: 10px; margin-top: 26px; }
+.list-btns .cta { height: 54px; margin-top: 0; box-shadow: none; }
+.list-btns .cta.outline { box-shadow: inset 0 0 0 2px var(--ink); }
+.list-btns svg { width: 22px; height: 22px; flex: none; }
+@media (min-width: 600px) { .list-btns { grid-template-columns: 1fr 1fr; } .list-btns .cta { font-size: 16px; } }
 .printing { border: 0; border-radius: 28px; padding: 30px 22px 22px; width: min(92vw, 420px); background: var(--card); color: var(--ink); text-align: center; box-shadow: 0 30px 80px rgba(0, 0, 0, .35); }
 .printing::backdrop { background: rgba(10, 10, 12, .72); }
 .printing h2 { font-size: 25px; font-weight: 800; letter-spacing: -.03em; margin: 18px 0 6px; }

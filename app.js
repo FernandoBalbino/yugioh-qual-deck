@@ -1,6 +1,7 @@
 // Qual Deck? — quiz simples em 7 passos ou detalhado (quiz.js), revelação 3D, resultado e página do deck com lista de exemplo
 import { PROXIES, printableRows, buildDeckPdf } from './print.js';
 import * as det from './quiz.js';
+import EDOPRO from './edopro.js';
 import { carregar, adiantar } from './baixar.js';
 import { FAZ, HD, loadGuide, fazHTML, comoHTML, bindRefs, hdArt, openCard, mountField, closeField, tint } from './ficha.js';
 const DECKS = window.DECKS || [];
@@ -477,8 +478,20 @@ function listHTML(l) {
     <h3>Main Deck <span>${count(l.main)}</span></h3>${grid(l.main)}
     ${l.extra.length ? `<h3>Extra Deck <span>${count(l.extra)}</span></h3>${grid(l.extra)}` : ''}
     ${l.side.length ? `<details><summary>Side Deck <span>${count(l.side)}</span></summary>${grid(l.side)}</details>` : ''}
-    <a class="cta outline" href="${esc(l.url)}" target="_blank" rel="noopener">Ver esta lista no site <span aria-hidden="true">↗</span></a>`;
+    <div class="list-btns"><button type="button" class="cta" id="copyDeck">${COPY}<span aria-live="polite">Copiar para o EDOPro</span></button>
+    <a class="cta outline" href="${esc(l.url)}" target="_blank" rel="noopener">Ver esta lista no site <span aria-hidden="true">↗</span></a></div>
+    <p class="src print-note">Copia Main, Extra e Side Deck. No EDOPro, abra <b>Decks</b>, aperte <b>Ctrl + V</b> e salve. No celular, use <b>YDKE → Import</b>.</p>`;
 }
+/* ---------- copiar para o EDOPro: o editor de decks dele só cola link ydke:// (três blocos base64 de códigos uint32), não o texto do .ydk ---------- */
+const COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></svg>';
+const ydke = l => `ydke://${[l.main, l.extra, l.side].map(a => btoa(String.fromCharCode(...new Uint8Array(Uint32Array.from(a.flatMap(([, , n, code]) => Array(n).fill(EDOPRO[code] || code))).buffer)))).join('!')}!`;
+document.addEventListener('click', async e => {
+  const label = e.target.closest('#copyDeck')?.querySelector('span');
+  if (!label) return;
+  const ok = await (async () => navigator.clipboard.writeText(ydke(shownList)))().then(() => true, () => false);
+  label.textContent = ok ? 'Deck copiado!' : 'Não deu para copiar';
+  setTimeout(() => { label.textContent = 'Copiar para o EDOPro'; }, 2500);
+});
 /* ---------- imprimir deck: PDF Full HD montado com o motor do YGO Proxies ---------- */
 const PRINTER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/></svg>';
 function printHTML(l) {

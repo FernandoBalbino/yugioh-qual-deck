@@ -27,6 +27,10 @@ Na página do deck, o botão **Imprimir deck** baixa um PDF A4 com o Main e o Ex
 
 Para isso cada linha de `lists/<deck>.json` tem o código oficial da carta como 4º campo: `[id, nome, cópias, código, nome em PT, 1 se a tradução é nossa]`. O `scripts/decks.mjs` já grava; para completar listas existentes sem refazer tudo: `node scripts/passcodes.mjs`.
 
+## Copiar para o EDOPro
+
+No fim da lista de exemplo, **Copiar para o EDOPro** põe na área de transferência um link `ydke://` com Main, Extra e Side Deck: é o que o editor de decks do EDOPro aceita colar (Ctrl + V, ou YDKE → Import no celular); o texto de um arquivo `.ydk` colado ali não faz nada. Cartas muito novas têm código provisório no EDOPro, e com o código oficial sumiriam do deck sem aviso: `edopro.js` troca um pelo outro. **Sempre que as listas mudarem**, com o EDOPro atualizado, rode `node scripts/edopro.mjs C:/ProjectIgnis` (o script para com erro se alguma carta não existir lá).
+
 ## Vídeo de abertura
 
 Depois do carregamento abre um modal com `assets/tutorial.mp4` (25 s, 1080 × 1920): página inicial → Tier list → um deck → Imprimir deck → tela "Baixando deck…". Ele só fecha no X. O vídeo é feito com capturas reais do site, sem gravação de tela:
